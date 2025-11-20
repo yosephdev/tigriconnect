@@ -16,7 +16,7 @@ const app = new Hono<{ Bindings: Bindings }>();
 app.use("/api/*", cors());
 
 // Serve static files from public directory
-app.use("/static/*", serveStatic({ root: "./public" }));
+app.use("/static/*", serveStatic({ root: "./public", manifest: {} }));
 
 // API routes
 app.route("/api/auth", auth);

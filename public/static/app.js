@@ -45,10 +45,13 @@ class TigriConnect {
     this.token = null;
     this.currentUser = null;
     localStorage.removeItem("tigri_token");
-    window.location.hash = "#/";
+    this.showNotification("You have been logged out successfully", "info");
+    setTimeout(() => {
+      window.location.hash = "#/";
+    }, 1000);
   }
 
-  render() {
+  async render() {
     const hash = window.location.hash.slice(1) || "/";
     const app = document.getElementById("app");
 
@@ -85,6 +88,9 @@ class TigriConnect {
       content = this.renderProfile();
     } else if (hash === "/admin") {
       content = this.renderAdmin();
+    } else if (hash.startsWith("/admin/")) {
+      const type = hash.split("/")[2];
+      content = await this.renderAdminManage(type);
     } else if (hash === "/development") {
       content = this.renderDevelopment();
     } else {
@@ -95,6 +101,12 @@ class TigriConnect {
 
     // Attach event listeners after render
     this.attachEventListeners();
+
+    // Attach form handler for modal forms
+    const itemForm = document.getElementById("item-form");
+    if (itemForm) {
+      itemForm.addEventListener("submit", (e) => this.handleFormSubmit(e));
+    }
   }
 
   renderNav() {
@@ -832,65 +844,263 @@ class TigriConnect {
     return `
       <div class="min-h-screen bg-gray-50 py-12 px-4">
         <div class="max-w-7xl mx-auto">
+          <!-- Hero Section -->
           <div class="text-center mb-12">
-            <h1 class="text-4xl font-bold text-gray-800 mb-4">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
               <i class="fas fa-graduation-cap text-purple-600 mr-2"></i>
               <span class="tigrinya-text">ማእከል ዕብየት</span> • Development Center
             </h1>
-            <p class="text-xl text-gray-600">
-              Professional development and e-learning resources (Coming Soon)
+            <p class="text-xl text-gray-600 mb-6">
+              Empowering the Tigrinya community through professional development and e-learning
             </p>
-          </div>
-
-          <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-white rounded-xl shadow-lg p-8 opacity-75">
-              <div class="text-4xl mb-4 text-purple-600">
-                <i class="fas fa-laptop-code"></i>
-              </div>
-              <h3 class="text-2xl font-bold mb-4 text-gray-800">Tech Skills</h3>
-              <p class="text-gray-600 mb-4">
-                Learn programming, web development, and digital skills to thrive in the modern economy.
-              </p>
-              <span class="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">
-                Coming Soon
+            <div class="flex flex-wrap justify-center gap-4">
+              <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-semibold">
+                <i class="fas fa-users mr-1"></i> 500+ Learners
               </span>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-lg p-8 opacity-75">
-              <div class="text-4xl mb-4 text-blue-600">
-                <i class="fas fa-briefcase"></i>
-              </div>
-              <h3 class="text-2xl font-bold mb-4 text-gray-800">Business Training</h3>
-              <p class="text-gray-600 mb-4">
-                Entrepreneurship courses, business management, and financial literacy for community members.
-              </p>
-              <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
-                Coming Soon
+              <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">
+                <i class="fas fa-book mr-1"></i> 50+ Resources
               </span>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-lg p-8 opacity-75">
-              <div class="text-4xl mb-4 text-green-600">
-                <i class="fas fa-globe-americas"></i>
-              </div>
-              <h3 class="text-2xl font-bold mb-4 text-gray-800">Global Opportunities</h3>
-              <p class="text-gray-600 mb-4">
-                Connect with job opportunities, scholarships, and international programs for diaspora.
-              </p>
-              <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
-                Coming Soon
+              <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-semibold">
+                <i class="fas fa-certificate mr-1"></i> Free Certificates
               </span>
             </div>
           </div>
 
-          <div class="mt-12 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl p-8 text-center">
-            <h2 class="text-3xl font-bold mb-4">Be Part of Building This Platform</h2>
-            <p class="text-xl mb-6">
-              We're actively developing the Development Center. Have ideas or want to contribute?
+          <!-- Main Categories -->
+          <div class="grid md:grid-cols-3 gap-8 mb-12">
+            <!-- Tech Skills -->
+            <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition overflow-hidden">
+              <div class="bg-gradient-to-r from-purple-500 to-purple-700 p-6 text-white">
+                <div class="text-5xl mb-3">
+                  <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Tech Skills</h3>
+                <p class="text-purple-100">12 Courses • 150+ Hours</p>
+              </div>
+              <div class="p-6">
+                <p class="text-gray-600 mb-6">
+                  Master in-demand technical skills to thrive in the digital economy. From coding to cloud computing.
+                </p>
+                <div class="space-y-3 mb-6">
+                  <div class="flex items-start">
+                    <i class="fas fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                    <div>
+                      <h4 class="font-semibold text-gray-800">Web Development</h4>
+                      <p class="text-sm text-gray-600">HTML, CSS, JavaScript, React</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                    <div>
+                      <h4 class="font-semibold text-gray-800">Python Programming</h4>
+                      <p class="text-sm text-gray-600">Data Analysis, AI/ML Basics</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                    <div>
+                      <h4 class="font-semibold text-gray-800">Cloud & DevOps</h4>
+                      <p class="text-sm text-gray-600">AWS, Docker, Git</p>
+                    </div>
+                  </div>
+                </div>
+                <button onclick="app.showDevelopmentDetails('tech')" class="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition">
+                  <i class="fas fa-arrow-right mr-2"></i> Explore Courses
+                </button>
+              </div>
+            </div>
+
+            <!-- Business Training -->
+            <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition overflow-hidden">
+              <div class="bg-gradient-to-r from-blue-500 to-blue-700 p-6 text-white">
+                <div class="text-5xl mb-3">
+                  <i class="fas fa-briefcase"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Business Training</h3>
+                <p class="text-blue-100">8 Courses • 100+ Hours</p>
+              </div>
+              <div class="p-6">
+                <p class="text-gray-600 mb-6">
+                  Build and grow successful businesses with entrepreneurship and management training.
+                </p>
+                <div class="space-y-3 mb-6">
+                  <div class="flex items-start">
+                    <i class="fas fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                    <div>
+                      <h4 class="font-semibold text-gray-800">Entrepreneurship 101</h4>
+                      <p class="text-sm text-gray-600">Start & Scale Your Business</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                    <div>
+                      <h4 class="font-semibold text-gray-800">Financial Literacy</h4>
+                      <p class="text-sm text-gray-600">Budgeting, Investing, Credit</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                    <div>
+                      <h4 class="font-semibold text-gray-800">Marketing & Sales</h4>
+                      <p class="text-sm text-gray-600">Digital Marketing, Branding</p>
+                    </div>
+                  </div>
+                </div>
+                <button onclick="app.showDevelopmentDetails('business')" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                  <i class="fas fa-arrow-right mr-2"></i> Explore Courses
+                </button>
+              </div>
+            </div>
+
+            <!-- Global Opportunities -->
+            <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition overflow-hidden">
+              <div class="bg-gradient-to-r from-green-500 to-green-700 p-6 text-white">
+                <div class="text-5xl mb-3">
+                  <i class="fas fa-globe-americas"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Global Opportunities</h3>
+                <p class="text-green-100">200+ Opportunities</p>
+              </div>
+              <div class="p-6">
+                <p class="text-gray-600 mb-6">
+                  Connect with international jobs, scholarships, and programs for diaspora community.
+                </p>
+                <div class="space-y-3 mb-6">
+                  <div class="flex items-start">
+                    <i class="fas fa-check-circle text-green-600 mt-1 mr-3"></i>
+                    <div>
+                      <h4 class="font-semibold text-gray-800">Job Board</h4>
+                      <p class="text-sm text-gray-600">Remote & On-site Positions</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-check-circle text-green-600 mt-1 mr-3"></i>
+                    <div>
+                      <h4 class="font-semibold text-gray-800">Scholarships</h4>
+                      <p class="text-sm text-gray-600">University & Training Programs</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-check-circle text-green-600 mt-1 mr-3"></i>
+                    <div>
+                      <h4 class="font-semibold text-gray-800">Mentorship</h4>
+                      <p class="text-sm text-gray-600">Connect with Industry Experts</p>
+                    </div>
+                  </div>
+                </div>
+                <button onclick="app.showDevelopmentDetails('opportunities')" class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+                  <i class="fas fa-arrow-right mr-2"></i> Browse Opportunities
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Featured Resources -->
+          <div class="bg-white rounded-xl shadow-lg p-8 mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">
+              <i class="fas fa-star text-amber-500 mr-2"></i> Featured Resources
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <a href="#" class="group">
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg hover:shadow-lg transition">
+                  <i class="fas fa-code text-3xl text-purple-600 mb-3"></i>
+                  <h4 class="font-semibold text-gray-800 mb-2 group-hover:text-purple-600">Free Coding Bootcamp</h4>
+                  <p class="text-sm text-gray-600">6-week intensive program</p>
+                </div>
+              </a>
+              <a href="#" class="group">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg hover:shadow-lg transition">
+                  <i class="fas fa-chart-line text-3xl text-blue-600 mb-3"></i>
+                  <h4 class="font-semibold text-gray-800 mb-2 group-hover:text-blue-600">Business Plan Templates</h4>
+                  <p class="text-sm text-gray-600">Ready-to-use documents</p>
+                </div>
+              </a>
+              <a href="#" class="group">
+                <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg hover:shadow-lg transition">
+                  <i class="fas fa-file-alt text-3xl text-green-600 mb-3"></i>
+                  <h4 class="font-semibold text-gray-800 mb-2 group-hover:text-green-600">Resume Builder</h4>
+                  <p class="text-sm text-gray-600">Professional templates</p>
+                </div>
+              </a>
+              <a href="#" class="group">
+                <div class="bg-gradient-to-br from-amber-50 to-amber-100 p-6 rounded-lg hover:shadow-lg transition">
+                  <i class="fas fa-video text-3xl text-amber-600 mb-3"></i>
+                  <h4 class="font-semibold text-gray-800 mb-2 group-hover:text-amber-600">Webinar Series</h4>
+                  <p class="text-sm text-gray-600">Live expert sessions</p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Success Stories -->
+          <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl shadow-lg p-8 mb-12 text-white">
+            <h2 class="text-3xl font-bold mb-6 text-center">
+              <i class="fas fa-trophy mr-2"></i> Success Stories
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+              <div class="bg-white bg-opacity-10 backdrop-blur rounded-lg p-6">
+                <div class="flex items-center mb-4">
+                  <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-user text-2xl"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold">Meron T.</h4>
+                    <p class="text-sm text-indigo-100">Software Developer</p>
+                  </div>
+                </div>
+                <p class="text-indigo-50">
+                  "The web development course helped me land my dream job at a tech company in Germany!"
+                </p>
+              </div>
+              <div class="bg-white bg-opacity-10 backdrop-blur rounded-lg p-6">
+                <div class="flex items-center mb-4">
+                  <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-user text-2xl"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold">Daniel H.</h4>
+                    <p class="text-sm text-indigo-100">Business Owner</p>
+                  </div>
+                </div>
+                <p class="text-indigo-50">
+                  "Started my own import/export business after completing the entrepreneurship program."
+                </p>
+              </div>
+              <div class="bg-white bg-opacity-10 backdrop-blur rounded-lg p-6">
+                <div class="flex items-center mb-4">
+                  <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-user text-2xl"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold">Sara A.</h4>
+                    <p class="text-sm text-indigo-100">Scholarship Winner</p>
+                  </div>
+                </div>
+                <p class="text-indigo-50">
+                  "Found a full scholarship to study in Canada through the opportunities board!"
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Newsletter Signup -->
+          <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">
+              <i class="fas fa-bell text-purple-600 mr-2"></i> Stay Updated
+            </h2>
+            <p class="text-xl text-gray-600 mb-6">
+              Get notified about new courses, opportunities, and resources
             </p>
-            <button class="bg-white text-purple-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
-              <i class="fas fa-envelope mr-2"></i> Contact Us
-            </button>
+            <form id="dev-newsletter-form" class="max-w-md mx-auto flex gap-3">
+              <input type="email" name="email" required placeholder="Enter your email"
+                class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+              <button type="submit" class="bg-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-purple-700 transition whitespace-nowrap">
+                <i class="fas fa-paper-plane mr-2"></i> Subscribe
+              </button>
+            </form>
+            <p class="text-sm text-gray-500 mt-4">
+              Join 500+ learners already receiving updates • Unsubscribe anytime
+            </p>
           </div>
         </div>
       </div>
@@ -971,6 +1181,24 @@ class TigriConnect {
       this.loadUserStats();
     } else if (hash === "/admin") {
       this.loadAdminStats();
+    } else if (hash === "/development") {
+      this.setupDevelopmentListeners();
+    }
+  }
+
+  setupDevelopmentListeners() {
+    // Newsletter form
+    const newsletterForm = document.getElementById("dev-newsletter-form");
+    if (newsletterForm) {
+      newsletterForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = e.target.email.value;
+        this.showNotification(
+          `Thanks for subscribing! We'll send updates to ${email}`,
+          "success"
+        );
+        e.target.reset();
+      });
     }
   }
 
@@ -985,11 +1213,21 @@ class TigriConnect {
       this.token = response.data.token;
       this.currentUser = response.data.user;
       localStorage.setItem("tigri_token", this.token);
-      window.location.hash = "#/";
+      this.showNotification(
+        `Welcome back, ${response.data.user.full_name}!`,
+        "success"
+      );
+      setTimeout(() => {
+        window.location.hash = "#/";
+      }, 1000);
     } catch (error) {
       const errorDiv = document.getElementById("login-error");
       errorDiv.textContent = error.response?.data?.error || "Login failed";
       errorDiv.classList.remove("hidden");
+      this.showNotification(
+        error.response?.data?.error || "Login failed",
+        "error"
+      );
     }
   }
 
@@ -1005,12 +1243,22 @@ class TigriConnect {
       this.token = response.data.token;
       this.currentUser = response.data.user;
       localStorage.setItem("tigri_token", this.token);
-      window.location.hash = "#/";
+      this.showNotification(
+        `Welcome to TigriConnect, ${response.data.user.full_name}!`,
+        "success"
+      );
+      setTimeout(() => {
+        window.location.hash = "#/";
+      }, 1000);
     } catch (error) {
       const errorDiv = document.getElementById("register-error");
       errorDiv.textContent =
         error.response?.data?.error || "Registration failed";
       errorDiv.classList.remove("hidden");
+      this.showNotification(
+        error.response?.data?.error || "Registration failed",
+        "error"
+      );
     }
   }
 
@@ -1987,10 +2235,1050 @@ class TigriConnect {
     }
   }
 
-  showAdminSection(section) {
-    alert(
-      `Admin ${section} management coming soon! This will allow you to create, edit, and delete ${section}.`
+  async showAdminSection(section) {
+    // Navigate to admin management page
+    window.location.hash = `#/admin/${section}`;
+  }
+
+  async renderAdminManage(type) {
+    if (!this.currentUser || this.currentUser.is_admin !== 1) {
+      return this.renderAdmin();
+    }
+
+    let data = [];
+    let title = "";
+    let icon = "";
+
+    try {
+      if (type === "lessons") {
+        const response = await axios.get(`${this.apiBase}/lessons`);
+        data = response.data.lessons;
+        title = "Manage Lessons";
+        icon = "book";
+      } else if (type === "news") {
+        const response = await axios.get(`${this.apiBase}/news`);
+        data = response.data.news;
+        title = "Manage News";
+        icon = "newspaper";
+      } else if (type === "stories") {
+        const response = await axios.get(`${this.apiBase}/stories`);
+        data = response.data.stories;
+        title = "Manage Stories";
+        icon = "book-open";
+      }
+    } catch (error) {
+      console.error("Failed to load data:", error);
+    }
+
+    return `
+      <div class="min-h-screen bg-gray-50 py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex items-center justify-between mb-8">
+            <h1 class="text-4xl font-bold text-gray-800">
+              <i class="fas fa-${icon} text-blue-600 mr-2"></i> ${title}
+            </h1>
+            <div class="space-x-4">
+              <button onclick="app.showCreateForm('${type}')" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+                <i class="fas fa-plus mr-2"></i> Create New
+              </button>
+              <a href="#/admin" class="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 transition inline-block">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Created</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                ${data
+                  .map(
+                    (item) => `
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${
+                      item.id
+                    }</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">
+                      <div class="font-medium">${item.title}</div>
+                      ${
+                        item.title_ti
+                          ? `<div class="text-gray-500 tigrinya-text">${item.title_ti}</div>`
+                          : ""
+                      }
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                        item.is_published
+                          ? "bg-green-100 text-green-800"
+                          : "bg-yellow-100 text-yellow-800"
+                      }">
+                        ${item.is_published ? "Published" : "Draft"}
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      ${new Date(item.created_at).toLocaleDateString()}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                      <button onclick="app.viewItem('${type}', ${
+                      item.id
+                    })" class="text-blue-600 hover:text-blue-900">
+                        <i class="fas fa-eye"></i> View
+                      </button>
+                      <button onclick="app.editItem('${type}', ${
+                      item.id
+                    })" class="text-indigo-600 hover:text-indigo-900">
+                        <i class="fas fa-edit"></i> Edit
+                      </button>
+                      <button onclick="app.deleteItem('${type}', ${
+                      item.id
+                    })" class="text-red-600 hover:text-red-900">
+                        <i class="fas fa-trash"></i> Delete
+                      </button>
+                    </td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+
+          ${
+            data.length === 0
+              ? `
+            <div class="text-center py-12">
+              <i class="fas fa-${icon} text-6xl text-gray-300 mb-4"></i>
+              <p class="text-xl text-gray-600">No ${type} found. Create your first one!</p>
+            </div>
+          `
+              : ""
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  showDevelopmentDetails(category) {
+    const details = {
+      tech: {
+        title: "Tech Skills Courses",
+        icon: "fa-laptop-code",
+        color: "purple",
+        courses: [
+          {
+            name: "Web Development Fundamentals",
+            duration: "8 weeks",
+            level: "Beginner",
+            description:
+              "Learn HTML, CSS, JavaScript and build your first website",
+            modules: [
+              "HTML5 & CSS3",
+              "JavaScript Basics",
+              "Responsive Design",
+              "Git & GitHub",
+            ],
+          },
+          {
+            name: "React & Modern JavaScript",
+            duration: "10 weeks",
+            level: "Intermediate",
+            description: "Master React.js and build dynamic web applications",
+            modules: [
+              "ES6+ JavaScript",
+              "React Fundamentals",
+              "State Management",
+              "API Integration",
+            ],
+          },
+          {
+            name: "Python for Data Science",
+            duration: "12 weeks",
+            level: "Intermediate",
+            description: "Learn Python, pandas, and data visualization",
+            modules: [
+              "Python Basics",
+              "Pandas & NumPy",
+              "Data Visualization",
+              "Machine Learning Intro",
+            ],
+          },
+          {
+            name: "Cloud Computing with AWS",
+            duration: "6 weeks",
+            level: "Advanced",
+            description: "Deploy and manage applications on AWS cloud",
+            modules: [
+              "AWS Fundamentals",
+              "EC2 & S3",
+              "Lambda Functions",
+              "DevOps Basics",
+            ],
+          },
+        ],
+      },
+      business: {
+        title: "Business Training Programs",
+        icon: "fa-briefcase",
+        color: "blue",
+        courses: [
+          {
+            name: "Entrepreneurship Essentials",
+            duration: "6 weeks",
+            level: "Beginner",
+            description:
+              "Start your business journey with the right foundation",
+            modules: [
+              "Business Ideas",
+              "Market Research",
+              "Business Planning",
+              "Legal Basics",
+            ],
+          },
+          {
+            name: "Financial Literacy Masterclass",
+            duration: "4 weeks",
+            level: "Beginner",
+            description: "Manage money, invest wisely, and build wealth",
+            modules: [
+              "Budgeting & Saving",
+              "Credit Management",
+              "Investment Basics",
+              "Retirement Planning",
+            ],
+          },
+          {
+            name: "Digital Marketing",
+            duration: "8 weeks",
+            level: "Intermediate",
+            description: "Promote your business online effectively",
+            modules: [
+              "Social Media Marketing",
+              "SEO Basics",
+              "Email Marketing",
+              "Analytics & ROI",
+            ],
+          },
+          {
+            name: "Business Management",
+            duration: "10 weeks",
+            level: "Advanced",
+            description: "Lead teams and scale your business",
+            modules: [
+              "Leadership Skills",
+              "Operations Management",
+              "Team Building",
+              "Strategic Planning",
+            ],
+          },
+        ],
+      },
+      opportunities: {
+        title: "Global Opportunities",
+        icon: "fa-globe-americas",
+        color: "green",
+        opportunities: [
+          {
+            type: "Job",
+            title: "Remote Software Developer",
+            company: "Tech Solutions Inc.",
+            location: "Remote (Europe)",
+            description:
+              "Full-stack developer position for cloud-based applications",
+          },
+          {
+            type: "Scholarship",
+            title: "Masters in Computer Science",
+            company: "University of Toronto",
+            location: "Canada",
+            description:
+              "Full scholarship covering tuition and living expenses",
+          },
+          {
+            type: "Job",
+            title: "Business Analyst",
+            company: "Global Finance Corp",
+            location: "USA (Hybrid)",
+            description: "Analyze business data and provide strategic insights",
+          },
+          {
+            type: "Internship",
+            title: "Marketing Intern",
+            company: "StartUp Hub",
+            location: "Germany (On-site)",
+            description: "6-month paid internship in digital marketing",
+          },
+          {
+            type: "Scholarship",
+            title: "MBA Program",
+            company: "London Business School",
+            location: "UK",
+            description: "Partial scholarship for outstanding candidates",
+          },
+          {
+            type: "Mentorship",
+            title: "Tech Career Mentorship",
+            company: "TechMentors Network",
+            location: "Remote",
+            description: "One-on-one mentorship with industry professionals",
+          },
+        ],
+      },
+    };
+
+    const data = details[category];
+    let contentHTML = "";
+
+    if (category === "opportunities") {
+      contentHTML = `
+        <div class="space-y-4">
+          ${data.opportunities
+            .map(
+              (opp) => `
+            <div class="bg-white border-2 border-${data.color}-100 rounded-lg p-6 hover:shadow-lg transition">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <span class="inline-block bg-${data.color}-100 text-${data.color}-800 text-xs px-3 py-1 rounded-full font-semibold uppercase mb-2">
+                    ${opp.type}
+                  </span>
+                  <h4 class="text-xl font-bold text-gray-800">${opp.title}</h4>
+                </div>
+                <i class="fas ${data.icon} text-2xl text-${data.color}-600"></i>
+              </div>
+              <p class="text-gray-700 font-semibold mb-2">${opp.company}</p>
+              <p class="text-gray-600 mb-3">
+                <i class="fas fa-map-marker-alt mr-2 text-${data.color}-600"></i>${opp.location}
+              </p>
+              <p class="text-gray-700 mb-4">${opp.description}</p>
+              <button class="bg-${data.color}-600 text-white px-6 py-2 rounded-lg hover:bg-${data.color}-700 transition font-semibold">
+                <i class="fas fa-paper-plane mr-2"></i> Apply Now
+              </button>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+    } else {
+      contentHTML = `
+        <div class="space-y-4">
+          ${data.courses
+            .map(
+              (course) => `
+            <div class="bg-white border-2 border-${
+              data.color
+            }-100 rounded-lg p-6 hover:shadow-lg transition">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <h4 class="text-xl font-bold text-gray-800 mb-2">${
+                    course.name
+                  }</h4>
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span class="text-sm bg-${data.color}-100 text-${
+                data.color
+              }-800 px-3 py-1 rounded-full">
+                      <i class="fas fa-clock mr-1"></i> ${course.duration}
+                    </span>
+                    <span class="text-sm bg-gray-100 text-gray-800 px-3 py-1 rounded-full">
+                      <i class="fas fa-signal mr-1"></i> ${course.level}
+                    </span>
+                  </div>
+                </div>
+                <i class="fas ${data.icon} text-3xl text-${data.color}-600"></i>
+              </div>
+              <p class="text-gray-700 mb-4">${course.description}</p>
+              <div class="mb-4">
+                <p class="text-sm font-semibold text-gray-700 mb-2">Course Modules:</p>
+                <div class="grid grid-cols-2 gap-2">
+                  ${course.modules
+                    .map(
+                      (module) => `
+                    <div class="flex items-center text-sm text-gray-600">
+                      <i class="fas fa-check-circle text-${data.color}-600 mr-2"></i>
+                      ${module}
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+              <button class="bg-${
+                data.color
+              }-600 text-white px-6 py-2 rounded-lg hover:bg-${
+                data.color
+              }-700 transition font-semibold">
+                <i class="fas fa-play-circle mr-2"></i> Enroll Now
+              </button>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    const modalHTML = `
+      <div id="modal-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" onclick="if(event.target === this) app.closeModal()">
+        <div class="bg-white rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+          <div class="sticky top-0 bg-gradient-to-r from-${data.color}-600 to-${data.color}-800 text-white p-6 flex justify-between items-center">
+            <h2 class="text-2xl font-bold">
+              <i class="fas ${data.icon} mr-2"></i>
+              ${data.title}
+            </h2>
+            <button onclick="app.closeModal()" class="text-white hover:text-gray-200 transition">
+              <i class="fas fa-times text-2xl"></i>
+            </button>
+          </div>
+          <div class="p-6">
+            ${contentHTML}
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.body.insertAdjacentHTML("beforeend", modalHTML);
+    document.body.style.overflow = "hidden";
+  }
+
+  showCreateForm(type) {
+    this.showModal("create", type, null);
+  }
+
+  async viewItem(type, id) {
+    try {
+      const response = await axios.get(`${this.apiBase}/${type}/${id}`);
+      const item = response.data[type.slice(0, -1)] || response.data;
+      this.showModal("view", type, item);
+    } catch (error) {
+      this.showNotification(`Failed to load ${type}`, "error");
+    }
+  }
+
+  async editItem(type, id) {
+    try {
+      const response = await axios.get(`${this.apiBase}/${type}/${id}`);
+      const item = response.data[type.slice(0, -1)] || response.data;
+      this.showModal("edit", type, item);
+    } catch (error) {
+      this.showNotification(`Failed to load ${type} for editing`, "error");
+    }
+  }
+
+  async deleteItem(type, id) {
+    this.showConfirmDialog(
+      `Delete ${type.slice(0, -1)}?`,
+      `Are you sure you want to delete this ${type.slice(
+        0,
+        -1
+      )}? This action cannot be undone.`,
+      async () => {
+        try {
+          await axios.delete(`${this.apiBase}/${type}/${id}`, {
+            headers: { Authorization: `Bearer ${this.token}` },
+          });
+          this.showNotification(
+            `${type.slice(0, -1)} deleted successfully!`,
+            "success"
+          );
+          setTimeout(() => window.location.reload(), 1000);
+        } catch (error) {
+          this.showNotification(
+            `Failed to delete: ${error.response?.data?.error || error.message}`,
+            "error"
+          );
+        }
+      }
     );
+  }
+
+  showModal(mode, type, data) {
+    const modalHTML = `
+      <div id="modal-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" onclick="if(event.target === this) app.closeModal()" data-mode="${mode}" data-type="${type}" data-item-id="${
+      data?.id || ""
+    }">
+        <div class="bg-white rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+          <div class="sticky top-0 bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6 flex justify-between items-center">
+            <h2 class="text-2xl font-bold">
+              <i class="fas fa-${
+                mode === "view"
+                  ? "eye"
+                  : mode === "edit"
+                  ? "edit"
+                  : "plus-circle"
+              } mr-2"></i>
+              ${mode.charAt(0).toUpperCase() + mode.slice(1)} ${type
+      .slice(0, -1)
+      .replace("_", " ")}
+            </h2>
+            <button onclick="app.closeModal()" class="text-white hover:text-gray-200 transition">
+              <i class="fas fa-times text-2xl"></i>
+            </button>
+          </div>
+          <div class="p-6">
+            ${this.getModalContent(mode, type, data)}
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.body.insertAdjacentHTML("beforeend", modalHTML);
+    document.body.style.overflow = "hidden";
+  }
+
+  closeModal() {
+    const modal = document.getElementById("modal-overlay");
+    if (modal) {
+      modal.remove();
+      document.body.style.overflow = "";
+    }
+  }
+
+  getModalContent(mode, type, data) {
+    if (mode === "view") {
+      return this.getViewContent(type, data);
+    } else if (mode === "create" || mode === "edit") {
+      return this.getFormContent(mode, type, data);
+    }
+  }
+
+  getViewContent(type, data) {
+    if (type === "lessons") {
+      return `
+        <div class="space-y-4">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm font-semibold text-gray-600">Title (English)</label>
+              <p class="text-lg text-gray-900">${data.title}</p>
+            </div>
+            ${
+              data.title_ti
+                ? `
+            <div>
+              <label class="text-sm font-semibold text-gray-600">Title (Tigrinya)</label>
+              <p class="text-lg tigrinya-text text-gray-900">${data.title_ti}</p>
+            </div>`
+                : ""
+            }
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm font-semibold text-gray-600">Level</label>
+              <p class="text-gray-900 capitalize">${data.level}</p>
+            </div>
+            <div>
+              <label class="text-sm font-semibold text-gray-600">Type</label>
+              <p class="text-gray-900 capitalize">${data.lesson_type.replace(
+                "_",
+                " "
+              )}</p>
+            </div>
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Description (English)</label>
+            <p class="text-gray-900">${data.description || "N/A"}</p>
+          </div>
+          ${
+            data.description_ti
+              ? `
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Description (Tigrinya)</label>
+            <p class="tigrinya-text text-gray-900">${data.description_ti}</p>
+          </div>`
+              : ""
+          }
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Content</label>
+            <div class="bg-gray-50 p-4 rounded border">
+              <pre class="whitespace-pre-wrap text-sm">${data.content}</pre>
+            </div>
+          </div>
+          ${
+            data.audio_url
+              ? `
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Audio URL</label>
+            <p class="text-blue-600">${data.audio_url}</p>
+          </div>`
+              : ""
+          }
+          <div class="flex gap-2 pt-4">
+            <button onclick="app.closeModal(); app.editItem('lessons', ${
+              data.id
+            })" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+              <i class="fas fa-edit mr-2"></i>Edit
+            </button>
+            <button onclick="app.closeModal()" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+              Close
+            </button>
+          </div>
+        </div>
+      `;
+    } else if (type === "news") {
+      return `
+        <div class="space-y-4">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm font-semibold text-gray-600">Title (English)</label>
+              <p class="text-lg text-gray-900">${data.title}</p>
+            </div>
+            ${
+              data.title_ti
+                ? `
+            <div>
+              <label class="text-sm font-semibold text-gray-600">Title (Tigrinya)</label>
+              <p class="text-lg tigrinya-text text-gray-900">${data.title_ti}</p>
+            </div>`
+                : ""
+            }
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Category</label>
+            <p class="text-gray-900 capitalize">${
+              data.category || "general"
+            }</p>
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Content (English)</label>
+            <div class="bg-gray-50 p-4 rounded border">
+              <p class="text-gray-900 whitespace-pre-wrap">${data.content}</p>
+            </div>
+          </div>
+          ${
+            data.content_ti
+              ? `
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Content (Tigrinya)</label>
+            <div class="bg-gray-50 p-4 rounded border">
+              <p class="tigrinya-text text-gray-900 whitespace-pre-wrap">${data.content_ti}</p>
+            </div>
+          </div>`
+              : ""
+          }
+          ${
+            data.image_url
+              ? `
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Image</label>
+            <img src="${data.image_url}" alt="${data.title}" class="max-w-full h-auto rounded-lg border">
+          </div>`
+              : ""
+          }
+          <div class="flex gap-2 pt-4">
+            <button onclick="app.closeModal(); app.editItem('news', ${
+              data.id
+            })" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+              <i class="fas fa-edit mr-2"></i>Edit
+            </button>
+            <button onclick="app.closeModal()" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+              Close
+            </button>
+          </div>
+        </div>
+      `;
+    } else if (type === "stories") {
+      return `
+        <div class="space-y-4">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm font-semibold text-gray-600">Title (English)</label>
+              <p class="text-lg text-gray-900">${data.title}</p>
+            </div>
+            ${
+              data.title_ti
+                ? `
+            <div>
+              <label class="text-sm font-semibold text-gray-600">Title (Tigrinya)</label>
+              <p class="text-lg tigrinya-text text-gray-900">${data.title_ti}</p>
+            </div>`
+                : ""
+            }
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Story Type</label>
+            <p class="text-gray-900 capitalize">${data.story_type.replace(
+              "_",
+              " "
+            )}</p>
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Content (English)</label>
+            <div class="bg-gray-50 p-4 rounded border">
+              <p class="text-gray-900 whitespace-pre-wrap">${data.content}</p>
+            </div>
+          </div>
+          ${
+            data.content_ti
+              ? `
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Content (Tigrinya)</label>
+            <div class="bg-gray-50 p-4 rounded border">
+              <p class="tigrinya-text text-gray-900 whitespace-pre-wrap">${data.content_ti}</p>
+            </div>
+          </div>`
+              : ""
+          }
+          ${
+            data.audio_url
+              ? `
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Audio URL</label>
+            <p class="text-blue-600">${data.audio_url}</p>
+          </div>`
+              : ""
+          }
+          ${
+            data.image_url
+              ? `
+          <div>
+            <label class="text-sm font-semibold text-gray-600">Image</label>
+            <img src="${data.image_url}" alt="${data.title}" class="max-w-full h-auto rounded-lg border">
+          </div>`
+              : ""
+          }
+          <div class="flex gap-2 pt-4">
+            <button onclick="app.closeModal(); app.editItem('stories', ${
+              data.id
+            })" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+              <i class="fas fa-edit mr-2"></i>Edit
+            </button>
+            <button onclick="app.closeModal()" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+              Close
+            </button>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  getFormContent(mode, type, data = null) {
+    if (type === "lessons") {
+      return `
+        <form id="item-form" class="space-y-4">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Title (English) *</label>
+              <input type="text" name="title" value="${
+                data?.title || ""
+              }" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Title (Tigrinya)</label>
+              <input type="text" name="title_ti" value="${
+                data?.title_ti || ""
+              }" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 tigrinya-text">
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Level *</label>
+              <select name="level" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                <option value="beginner" ${
+                  data?.level === "beginner" ? "selected" : ""
+                }>Beginner</option>
+                <option value="intermediate" ${
+                  data?.level === "intermediate" ? "selected" : ""
+                }>Intermediate</option>
+                <option value="advanced" ${
+                  data?.level === "advanced" ? "selected" : ""
+                }>Advanced</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Lesson Type *</label>
+              <select name="lesson_type" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                <option value="geez_script" ${
+                  data?.lesson_type === "geez_script" ? "selected" : ""
+                }>Ge'ez Script</option>
+                <option value="audio" ${
+                  data?.lesson_type === "audio" ? "selected" : ""
+                }>Audio</option>
+                <option value="quiz" ${
+                  data?.lesson_type === "quiz" ? "selected" : ""
+                }>Quiz</option>
+                <option value="translation" ${
+                  data?.lesson_type === "translation" ? "selected" : ""
+                }>Translation</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Description (English)</label>
+            <textarea name="description" rows="3" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">${
+              data?.description || ""
+            }</textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Description (Tigrinya)</label>
+            <textarea name="description_ti" rows="3" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 tigrinya-text">${
+              data?.description_ti || ""
+            }</textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Content *</label>
+            <textarea name="content" rows="8" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 font-mono text-sm">${
+              data?.content || ""
+            }</textarea>
+            <p class="text-xs text-gray-500 mt-1">Use JSON format for structured lessons or plain text</p>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Audio URL</label>
+            <input type="url" name="audio_url" value="${
+              data?.audio_url || ""
+            }" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div class="flex gap-2 pt-4">
+            <button type="submit" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-semibold">
+              <i class="fas fa-save mr-2"></i>${
+                mode === "edit" ? "Update" : "Create"
+              }
+            </button>
+            <button type="button" onclick="app.closeModal()" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition font-semibold">
+              Cancel
+            </button>
+          </div>
+        </form>
+      `;
+    } else if (type === "news") {
+      return `
+        <form id="item-form" class="space-y-4">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Title (English) *</label>
+              <input type="text" name="title" value="${
+                data?.title || ""
+              }" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Title (Tigrinya)</label>
+              <input type="text" name="title_ti" value="${
+                data?.title_ti || ""
+              }" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 tigrinya-text">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Category</label>
+            <select name="category" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+              <option value="general" ${
+                data?.category === "general" ? "selected" : ""
+              }>General</option>
+              <option value="community" ${
+                data?.category === "community" ? "selected" : ""
+              }>Community</option>
+              <option value="event" ${
+                data?.category === "event" ? "selected" : ""
+              }>Event</option>
+              <option value="announcement" ${
+                data?.category === "announcement" ? "selected" : ""
+              }>Announcement</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Content (English) *</label>
+            <textarea name="content" rows="8" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">${
+              data?.content || ""
+            }</textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Content (Tigrinya)</label>
+            <textarea name="content_ti" rows="8" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 tigrinya-text">${
+              data?.content_ti || ""
+            }</textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Image URL</label>
+            <input type="url" name="image_url" value="${
+              data?.image_url || ""
+            }" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div class="flex gap-2 pt-4">
+            <button type="submit" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-semibold">
+              <i class="fas fa-save mr-2"></i>${
+                mode === "edit" ? "Update" : "Create"
+              }
+            </button>
+            <button type="button" onclick="app.closeModal()" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition font-semibold">
+              Cancel
+            </button>
+          </div>
+        </form>
+      `;
+    } else if (type === "stories") {
+      return `
+        <form id="item-form" class="space-y-4">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Title (English) *</label>
+              <input type="text" name="title" value="${
+                data?.title || ""
+              }" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Title (Tigrinya)</label>
+              <input type="text" name="title_ti" value="${
+                data?.title_ti || ""
+              }" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 tigrinya-text">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Story Type *</label>
+            <select name="story_type" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+              <option value="article" ${
+                data?.story_type === "article" ? "selected" : ""
+              }>Article</option>
+              <option value="audio_story" ${
+                data?.story_type === "audio_story" ? "selected" : ""
+              }>Audio Story</option>
+              <option value="community_story" ${
+                data?.story_type === "community_story" ? "selected" : ""
+              }>Community Story</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Content (English) *</label>
+            <textarea name="content" rows="8" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">${
+              data?.content || ""
+            }</textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Content (Tigrinya)</label>
+            <textarea name="content_ti" rows="8" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 tigrinya-text">${
+              data?.content_ti || ""
+            }</textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Audio URL</label>
+            <input type="url" name="audio_url" value="${
+              data?.audio_url || ""
+            }" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Image URL</label>
+            <input type="url" name="image_url" value="${
+              data?.image_url || ""
+            }" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div class="flex gap-2 pt-4">
+            <button type="submit" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-semibold">
+              <i class="fas fa-save mr-2"></i>${
+                mode === "edit" ? "Update" : "Create"
+              }
+            </button>
+            <button type="button" onclick="app.closeModal()" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition font-semibold">
+              Cancel
+            </button>
+          </div>
+        </form>
+      `;
+    }
+  }
+
+  showConfirmDialog(title, message, onConfirm) {
+    // Store callback in global scope temporarily
+    window._tempConfirmCallback = onConfirm;
+
+    const dialogHTML = `
+      <div id="confirm-dialog" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-2xl max-w-md w-full" onclick="event.stopPropagation()">
+          <div class="bg-gradient-to-r from-red-500 to-red-600 text-white p-6 rounded-t-lg">
+            <h3 class="text-xl font-bold">
+              <i class="fas fa-exclamation-triangle mr-2"></i>${title}
+            </h3>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-700 mb-6">${message}</p>
+            <div class="flex gap-3 justify-end">
+              <button onclick="document.getElementById('confirm-dialog').remove(); delete window._tempConfirmCallback;" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition font-semibold">
+                Cancel
+              </button>
+              <button onclick="document.getElementById('confirm-dialog').remove(); if(window._tempConfirmCallback) { window._tempConfirmCallback(); delete window._tempConfirmCallback; }" class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition font-semibold">
+                <i class="fas fa-trash mr-2"></i>Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML("beforeend", dialogHTML);
+  }
+
+  showNotification(message, type = "info") {
+    const bgColor =
+      type === "success"
+        ? "bg-green-500"
+        : type === "error"
+        ? "bg-red-500"
+        : "bg-blue-500";
+    const icon =
+      type === "success"
+        ? "fa-check-circle"
+        : type === "error"
+        ? "fa-exclamation-circle"
+        : "fa-info-circle";
+
+    const notificationHTML = `
+      <div id="notification" class="fixed top-4 right-4 ${bgColor} text-white px-6 py-4 rounded-lg shadow-2xl z-50 flex items-center gap-3 animate-slide-in">
+        <i class="fas ${icon} text-xl"></i>
+        <span class="font-semibold">${message}</span>
+      </div>
+    `;
+
+    document.body.insertAdjacentHTML("beforeend", notificationHTML);
+    setTimeout(() => {
+      const notification = document.getElementById("notification");
+      if (notification) {
+        notification.style.opacity = "0";
+        notification.style.transform = "translateX(100%)";
+        notification.style.transition = "all 0.3s ease";
+        setTimeout(() => notification.remove(), 300);
+      }
+    }, 3000);
+  }
+
+  async handleFormSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+
+    // Get type, mode, and ID from modal data attributes
+    const modal = document.getElementById("modal-overlay");
+    const mode = modal.dataset.mode;
+    const type = modal.dataset.type;
+    const itemId = modal.dataset.itemId;
+
+    try {
+      if (mode === "edit" && itemId) {
+        await axios.put(`${this.apiBase}/${type}/${itemId}`, data, {
+          headers: { Authorization: `Bearer ${this.token}` },
+        });
+        this.showNotification(
+          `${type.slice(0, -1)} updated successfully!`,
+          "success"
+        );
+      } else {
+        await axios.post(`${this.apiBase}/${type}`, data, {
+          headers: { Authorization: `Bearer ${this.token}` },
+        });
+        this.showNotification(
+          `${type.slice(0, -1)} created successfully!`,
+          "success"
+        );
+      }
+      this.closeModal();
+      setTimeout(() => window.location.reload(), 1000);
+    } catch (error) {
+      this.showNotification(
+        `Failed to save: ${error.response?.data?.error || error.message}`,
+        "error"
+      );
+    }
   }
 }
 

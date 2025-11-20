@@ -1,6 +1,8 @@
+import type { D1Database } from "@cloudflare/workers-types";
+
 export type Bindings = {
   DB: D1Database;
-}
+};
 
 export type User = {
   id: number;
@@ -13,7 +15,7 @@ export type User = {
   profile_image?: string;
   created_at: string;
   updated_at: string;
-}
+};
 
 export type Lesson = {
   id: number;
@@ -29,7 +31,7 @@ export type Lesson = {
   is_published: number;
   created_at: string;
   updated_at: string;
-}
+};
 
 export type News = {
   id: number;
@@ -44,7 +46,7 @@ export type News = {
   published_at: string;
   created_at: string;
   updated_at: string;
-}
+};
 
 export type Story = {
   id: number;
@@ -60,7 +62,7 @@ export type Story = {
   published_at: string;
   created_at: string;
   updated_at: string;
-}
+};
 
 export type QuizResult = {
   id: number;
@@ -69,7 +71,7 @@ export type QuizResult = {
   score: number;
   total_questions: number;
   completed_at: string;
-}
+};
 
 export type Comment = {
   id: number;
@@ -78,4 +80,4 @@ export type Comment = {
   content_id: number;
   comment_text: string;
   created_at: string;
-}
+};
