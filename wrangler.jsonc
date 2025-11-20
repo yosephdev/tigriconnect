@@ -1,7 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tigriconnect",
-  "main": "src/index.tsx",
   "compatibility_date": "2025-11-20",
   "compatibility_flags": ["nodejs_compat"],
   "pages_build_output_dir": "./dist",
@@ -9,7 +8,7 @@
     {
       "binding": "DB",
       "database_name": "tigriconnect-production",
-      "database_id": "local-db"
+      "database_id": "b0cf2a28-cfd8-4e97-bf1e-ab21981c6018"
     }
   ]
 }

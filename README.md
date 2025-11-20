@@ -8,7 +8,8 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 
 **Goal**: Create a digital hub for the Tigrinya-speaking community worldwide to learn the language, connect with diaspora members, and preserve cultural heritage.
 
-**Tech Stack**: 
+**Tech Stack**:
+
 - Frontend: Vanilla JavaScript with Tailwind CSS
 - Backend: Hono (TypeScript)
 - Database: Cloudflare D1 (SQLite)
@@ -18,10 +19,12 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 ## 🚀 URLs
 
 ### Development
-- **Local Development**: http://localhost:3000
-- **Sandbox URL**: https://3000-ik10mzlm9yfyr2x1uon1r-c07dda5e.sandbox.novita.ai
+
+- **Local Development**: <http://localhost:3000>
+- **Sandbox URL**: <https://3000-ik10mzlm9yfyr2x1uon1r-c07dda5e.sandbox.novita.ai>
 
 ### API Endpoints
+
 - Health Check: `/api/health`
 - Authentication: `/api/auth/login`, `/api/auth/register`, `/api/auth/me`
 - Lessons: `/api/lessons`, `/api/lessons/:id`, `/api/lessons/:id/quiz`
@@ -32,6 +35,7 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 ## ✅ Completed Features
 
 ### 1. Language & Literacy Tools
+
 - ✅ Interactive Ge'ez script lessons with character variations
 - ✅ Audio-based pronunciation lessons (phrases and numbers)
 - ✅ Quiz system with score tracking and progress monitoring
@@ -40,12 +44,14 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 - ✅ Tigrinya ↔ English translation placeholders (ready for API integration)
 
 **Entry Points:**
+
 - `GET /api/lessons` - Get all lessons (query: level, type)
 - `GET /api/lessons/:id` - Get single lesson with content
 - `POST /api/lessons/:id/quiz` - Submit quiz results (requires auth)
 - `GET /api/lessons/results/me` - Get user's quiz history (requires auth)
 
 ### 2. Diaspora Community Hub
+
 - ✅ User registration and authentication system
 - ✅ User profiles with bio, location, and diaspora status
 - ✅ Community directory with filtering (all members, diaspora only, local only)
@@ -54,6 +60,7 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 - ✅ User statistics dashboard
 
 **Entry Points:**
+
 - `POST /api/auth/register` - Register new user
 - `POST /api/auth/login` - Login and get JWT token
 - `GET /api/auth/me` - Get current user profile (requires auth)
@@ -65,6 +72,7 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 - `POST /api/news/:id/comments` - Add comment (requires auth)
 
 ### 3. Culture & Story Hub
+
 - ✅ Cultural articles section
 - ✅ Audio story support (URLs for audio content)
 - ✅ Community story submissions
@@ -77,6 +85,7 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 - ✅ Comments system for stories
 
 **Entry Points:**
+
 - `GET /api/stories` - Get all stories (query: type)
 - `GET /api/stories/:id` - Get single story with comments
 - `POST /api/stories` - Create story (requires auth)
@@ -85,6 +94,7 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 - `POST /api/stories/:id/comments` - Add comment (requires auth)
 
 ### 4. Admin Dashboard
+
 - ✅ Admin access control (is_admin flag in users table)
 - ✅ Dashboard with statistics (users, lessons, news, stories count)
 - ✅ Content management interface placeholders for:
@@ -93,6 +103,7 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
   - Story moderation (approve, edit, delete)
 
 **Entry Points:**
+
 - Admin routes use same endpoints as above with permission checks
 - `POST /api/lessons` - Create lesson (admin only)
 - `PUT /api/lessons/:id` - Update lesson (admin only)
@@ -102,6 +113,7 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 - `DELETE /api/news/:id` - Delete news (admin only)
 
 ### 5. Development Center (Placeholder)
+
 - ✅ Placeholder page with coming soon sections:
   - Tech Skills training
   - Business Training
@@ -113,12 +125,14 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 ### Database Schema (Cloudflare D1)
 
 **Users Table**
+
 - id, email, password_hash, full_name, location, bio
 - is_admin (admin privileges)
 - is_diaspora (diaspora member flag)
 - profile_image, created_at, updated_at
 
 **Lessons Table**
+
 - id, title, title_ti (Tigrinya translation)
 - description, description_ti
 - level (beginner, intermediate, advanced)
@@ -127,32 +141,38 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 - audio_url, order_index, is_published
 
 **Quiz Results Table**
+
 - id, user_id, lesson_id
 - score, total_questions
 - completed_at
 
 **News Table**
+
 - id, title, title_ti, content, content_ti
 - author_id, category, image_url
 - is_published, published_at, created_at, updated_at
 
 **Stories Table**
+
 - id, title, title_ti, content, content_ti
 - author_id, story_type (article, audio_story, community_story)
 - audio_url, image_url
 - is_published, published_at, created_at, updated_at
 
 **Comments Table**
+
 - id, user_id, content_type (news/story)
 - content_id, comment_text
 - created_at
 
 ### Storage Services
+
 - **Cloudflare D1**: SQLite database for all relational data
 - **Local Development**: Uses `--local` flag with automatic local SQLite creation
 - **Production**: Ready for deployment to Cloudflare D1 production database
 
 ### Data Flow
+
 1. User authentication generates JWT tokens stored in localStorage
 2. API requests include Bearer token in Authorization header
 3. Database queries use D1 prepared statements for security
@@ -164,11 +184,13 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 ### For Community Members
 
 1. **Getting Started**
+
    - Visit the homepage
    - Click "Register" to create a free account
    - Fill in your details and indicate if you're part of the diaspora
 
 2. **Learning Tigrinya**
+
    - Navigate to "Learn" section
    - Choose lessons by level or type
    - Complete interactive lessons with Ge'ez script
@@ -176,11 +198,13 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
    - Track your progress on your profile
 
 3. **Connecting with Community**
+
    - Visit "Community" to see member directory
    - Filter by diaspora or local members
    - View member profiles and locations
 
 4. **Reading News & Stories**
+
    - Check "News" for community updates
    - Read "Stories" for cultural articles
    - Add comments to engage with content
@@ -194,6 +218,7 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
 ### For Administrators
 
 1. **Admin Access**
+
    - Login with admin credentials
    - Access "Admin" dashboard
 
@@ -203,9 +228,13 @@ A comprehensive full-stack web application designed for Tigrinya-speaking people
    - Moderate community stories
    - View platform statistics
 
-**Demo Admin Credentials:**
-- Email: admin@tigriconnect.com
-- Password: admin123
+**Setting Up Admin Access:**
+
+1. Register a new user through the application UI
+2. Promote the user to admin using Wrangler:
+   ```bash
+   npx wrangler d1 execute tigriconnect-production --remote --command="UPDATE users SET is_admin = 1 WHERE email = 'your-email@example.com';"
+   ```
 
 ## 🛠️ Development
 
@@ -273,20 +302,22 @@ npm run git:log
 
 ### Prerequisites
 
-1. **Cloudflare Account**: Sign up at https://cloudflare.com
+1. **Cloudflare Account**: Sign up at <https://cloudflare.com>
 2. **Cloudflare API Token**: Get from Cloudflare dashboard
 3. **GitHub Account**: For code repository (optional)
 
 ### Production Deployment Steps
 
 1. **Create Production Database**
+
 ```bash
 npx wrangler d1 create tigriconnect-production
 # Copy the database_id from output and update wrangler.jsonc
 ```
 
 2. **Update Configuration**
-Edit `wrangler.jsonc` with your production database_id:
+   Edit `wrangler.jsonc` with your production database_id:
+
 ```jsonc
 {
   "d1_databases": [
@@ -300,17 +331,20 @@ Edit `wrangler.jsonc` with your production database_id:
 ```
 
 3. **Apply Migrations to Production**
+
 ```bash
 npm run db:migrate:prod
 ```
 
 4. **Build and Deploy**
+
 ```bash
 npm run build
 npm run deploy:prod
 ```
 
 5. **Set Environment Variables** (if needed)
+
 ```bash
 npx wrangler pages secret put API_KEY --project-name tigriconnect
 ```
@@ -319,7 +353,7 @@ npx wrangler pages secret put API_KEY --project-name tigriconnect
 
 ```bash
 # Initialize git (already done)
-git remote add origin https://github.com/yourusername/tigriconnect.git
+git remote add origin https://github.com/yosephdev/tigriconnect.git
 git push -u origin main
 ```
 
@@ -332,6 +366,7 @@ npx wrangler pages domain add yourdomain.com --project-name tigriconnect
 ## 📝 Features Not Yet Implemented
 
 ### Phase 2 - Enhanced Features
+
 - [ ] Real-time audio pronunciation for lessons
 - [ ] Voice recording for pronunciation practice
 - [ ] Advanced translation API integration
@@ -340,6 +375,7 @@ npx wrangler pages domain add yourdomain.com --project-name tigriconnect
 - [ ] Mobile app (React Native or Flutter)
 
 ### Phase 3 - Development Center
+
 - [ ] Tech skills courses (programming, web dev)
 - [ ] Business training modules
 - [ ] Job board and opportunities
@@ -348,6 +384,7 @@ npx wrangler pages domain add yourdomain.com --project-name tigriconnect
 - [ ] Certificate generation
 
 ### Phase 4 - Advanced Features
+
 - [ ] AI-powered language tutoring
 - [ ] Speech recognition for pronunciation
 - [ ] Gamification with badges and leaderboards
@@ -358,6 +395,7 @@ npx wrangler pages domain add yourdomain.com --project-name tigriconnect
 ## 🎯 Recommended Next Steps
 
 ### Immediate (Week 1-2)
+
 1. ✅ Complete core MVP features
 2. ✅ Set up production database
 3. ✅ Test all API endpoints
@@ -366,6 +404,7 @@ npx wrangler pages domain add yourdomain.com --project-name tigriconnect
 6. 📋 Add real Tigrinya audio files
 
 ### Short-term (Month 1)
+
 1. 📋 Integrate real translation API
 2. 📋 Add more lesson content (50+ lessons)
 3. 📋 Implement file upload for profile images
@@ -374,6 +413,7 @@ npx wrangler pages domain add yourdomain.com --project-name tigriconnect
 6. 📋 Collect user feedback
 
 ### Medium-term (Months 2-3)
+
 1. 📋 Build mobile-responsive enhancements
 2. 📋 Add social sharing features
 3. 📋 Implement search functionality
@@ -382,6 +422,7 @@ npx wrangler pages domain add yourdomain.com --project-name tigriconnect
 6. 📋 Launch marketing campaign
 
 ### Long-term (Months 4-6)
+
 1. 📋 Start Development Center modules
 2. 📋 Build mobile applications
 3. 📋 Add video content support
@@ -444,6 +485,7 @@ tigriconnect/
 ## 🤝 Contributing
 
 TigriConnect is designed to grow with community input. Future contributions welcome for:
+
 - Additional lesson content
 - Translations
 - Cultural stories
@@ -457,6 +499,7 @@ This project is built for the Tigrinya-speaking community. License terms to be d
 ## 🙏 Acknowledgments
 
 Built with:
+
 - Hono framework for lightweight backend
 - Cloudflare Workers/Pages for edge deployment
 - Tailwind CSS for responsive design
@@ -465,11 +508,11 @@ Built with:
 
 ---
 
-**Created**: November 2025  
-**Last Updated**: November 2025  
-**Status**: ✅ MVP Complete - Ready for Production Deployment  
-**Platform**: Cloudflare Pages + D1 Database  
+**Created**: November 2025
+**Last Updated**: November 2025
+**Status**: ✅ MVP Complete - Ready for Production Deployment
+**Platform**: Cloudflare Pages + D1 Database
 **Version**: 1.0.0
 
-**ትግሪኮነክት - ንቋንቋ ትግርኛን ባህልን ንምሕላው**  
+**ትግሪኮነክት - ንቋንቋ ትግርኛን ባህልን ንምሕላው**
 **TigriConnect - Preserving Tigrinya Language & Culture**

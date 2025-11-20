@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Tigrinya Font Support */
+.tigrinya-text {
+  font-family: "Noto Sans Ethiopic", "Noto Sans", sans-serif;
+}
+
+/* Custom styles */
+body {
+  font-family: "Noto Sans", system-ui, -apple-system, sans-serif;
+}

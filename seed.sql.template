@@ -1,0 +1,20 @@
+-- TigriConnect Database Seed Template
+-- Copy this file to seed.sql and customize with your data
+-- DO NOT commit seed.sql to version control
+
+-- IMPORTANT: Replace the password hashes below with your own
+-- Use the password hash format: $2a$10$ + base64(password).slice(0, 53)
+-- Or use proper bcrypt hashing in production
+
+-- Insert admin user
+-- Replace email, password_hash, and personal details
+INSERT OR IGNORE INTO users (id, email, password_hash, full_name, location, bio, is_admin, is_diaspora) VALUES
+  (1, 'your-admin@example.com', 'YOUR_HASHED_PASSWORD_HERE', 'Admin Name', 'Your Location', 'Administrator', 1, 0);
+
+-- Insert sample lessons (customize as needed)
+INSERT OR IGNORE INTO lessons (title, title_ti, description, description_ti, level, lesson_type, content, order_index) VALUES
+  ('Introduction to Ge''ez Script', 'መእተዊ ናብ ፊደል ግእዝ', 'Learn the basics of the Ge''ez alphabet', 'መሰረታዊ ፊደላት ግእዝ ተማሃር', 'beginner', 'geez_script',
+   '{"characters": [{"char": "ሀ", "sound": "ha", "example": "ሀገር (country)"}, {"char": "ለ", "sound": "le", "example": "ለባም (wise)"}]}', 1);
+
+-- Add more lessons, news, and stories as needed
+-- See migrations/0001_initial_schema.sql for table structures
