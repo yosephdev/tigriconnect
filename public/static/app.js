@@ -818,14 +818,14 @@ class TigriConnect {
             <!-- Filters -->
             <div class="bg-stone-50 dark:bg-stone-800 rounded-lg shadow-soft border border-stone-200 dark:border-stone-700 p-6 mb-8">
               <div class="flex flex-wrap gap-4">
-                <select id="level-filter" class="px-4 py-2 border border-stone-300 dark:border-stone-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100">
+                <select id="level-filter" class="px-4 py-2 border border-stone-300 dark:border-stone-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-white text-stone-900">
                   <option value="">All Levels</option>
                   <option value="beginner">Beginner</option>
                   <option value="intermediate">Intermediate</option>
                   <option value="advanced">Advanced</option>
                 </select>
 
-                <select id="type-filter" class="px-4 py-2 border border-stone-300 dark:border-stone-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100">
+                <select id="type-filter" class="px-4 py-2 border border-stone-300 dark:border-stone-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-white text-stone-900">
                   <option value="">All Types</option>
                   <option value="geez_script">Ge'ez Script</option>
                   <option value="audio">Audio Lessons</option>
@@ -2554,7 +2554,7 @@ class TigriConnect {
             }</h3>
             ${
               lesson.title_ti
-                ? `<p class="tigrinya-text text-stone-600 dark:text-stone-400 mb-3">${lesson.title_ti}</p>`
+                ? `<p class="tigrinya-text text-stone-600 dark:text-stone-300 mb-3">${lesson.title_ti}</p>`
                 : ""
             }
             <p class="text-stone-600 dark:text-stone-400 mb-4">${lesson.description}</p>
