@@ -7,14 +7,13 @@ const crawl = new Hono<{ Bindings: Bindings }>();
 
 // Firecrawl API configuration
 const FIRECRAWL_API_URL = 'https://api.firecrawl.dev/v1';
-const FIRECRAWL_API_KEY = 'fc-2cedba36e3ba4dc7ac37229c5fa5138b';
 
 // Helper function to call Firecrawl API
-async function firecrawlScrape(url: string): Promise<any> {
+async function firecrawlScrape(url: string, apiKey: string): Promise<any> {
   const response = await fetch(`${FIRECRAWL_API_URL}/scrape`, {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${FIRECRAWL_API_KEY}`,
+      'Authorization': `Bearer ${apiKey}`,
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
@@ -209,7 +208,7 @@ crawl.post('/scrape', async (c) => {
     }
 
     // Call Firecrawl API
-    const crawlResult = await firecrawlScrape(url);
+    const crawlResult = await firecrawlScrape(url, c.env.FIRECRAWL_API_KEY);
 
     if (!crawlResult.success || !crawlResult.data) {
       return c.json({ error: 'Failed to crawl URL' }, 500);
@@ -277,7 +276,7 @@ crawl.post('/batch', async (c) => {
         }
 
         // Crawl the URL
-        const crawlResult = await firecrawlScrape(source.url);
+        const crawlResult = await firecrawlScrape(source.url, c.env.FIRECRAWL_API_KEY);
 
         if (!crawlResult.success || !crawlResult.data) {
           results.push({ url: source.url, status: 'failed', error: 'Crawl failed' });
