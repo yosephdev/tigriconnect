@@ -41,3 +41,5 @@ DEPLOYMENT_SUCCESS.md
 .idea/
 *.swp
 *.swo
+
+.env
