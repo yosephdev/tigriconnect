@@ -1,0 +1,76 @@
+{
+  "name": "TigriConnect - ትግሪኮነክት",
+  "short_name": "TigriConnect",
+  "description": "Learn Tigrinya language and connect with the global Tigrinya-speaking community",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f4",
+  "theme_color": "#d97706",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["education", "social"],
+  "icons": [
+    {
+      "src": "/static/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/static/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/static/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+    {
+      "src": "/static/images/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "/static/images/screenshot-mobile.png",
+      "sizes": "375x812",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start Learning",
+      "short_name": "Lessons",
+      "description": "Jump to language lessons",
+      "url": "/#/lessons",
+      "icons": [{ "src": "/static/images/icon-lessons.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Read Stories",
+      "short_name": "Stories",
+      "description": "Explore cultural stories",
+      "url": "/#/stories",
+      "icons": [{ "src": "/static/images/icon-stories.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Community",
+      "short_name": "Community",
+      "description": "Connect with members",
+      "url": "/#/community",
+      "icons": [{ "src": "/static/images/icon-community.png", "sizes": "96x96" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

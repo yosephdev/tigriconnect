@@ -1,14 +1,16 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "tigriconnect",
-  "compatibility_date": "2025-11-20",
-  "compatibility_flags": ["nodejs_compat"],
-  "pages_build_output_dir": "./dist",
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "tigriconnect-production",
-      "database_id": "b0cf2a28-cfd8-4e97-bf1e-ab21981c6018"
-    }
-  ]
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "tigriconnect",
+	"compatibility_date": "2025-11-20",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"pages_build_output_dir": "./dist",
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "tigriconnect-production",
+			"database_id": "748f64e5-c70c-4c68-9019-6bd22d0d7c20"
+		}
+	]
 }

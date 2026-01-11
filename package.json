@@ -24,6 +24,7 @@
     "git:log": "git log --oneline"
   },
   "dependencies": {
+    "better-sqlite3": "^12.5.0",
     "hono": "^4.10.6"
   },
   "devDependencies": {

@@ -1,6 +1,23 @@
 # TigriConnect API Documentation
 
-Base URL: `https://tigriconnect.pages.dev/api` (or your deployment URL)
+**Version:** 2.0.0  
+**Base URL:** `https://tigriconnect.pages.dev/api` (or your deployment URL)
+
+## Overview
+
+TigriConnect provides a RESTful API for the Tigrinya language learning and cultural preservation platform. The API supports user authentication, language lessons, cultural stories, news, community features, and more.
+
+### Rate Limiting
+
+All API endpoints are rate-limited:
+- **Authentication endpoints:** 10 requests/minute
+- **Standard API endpoints:** 100 requests/minute
+- **Heavy operations (crawling, batch):** 5 requests/minute
+
+Rate limit headers are included in all responses:
+- `X-RateLimit-Limit`: Maximum requests allowed
+- `X-RateLimit-Remaining`: Requests remaining
+- `X-RateLimit-Reset`: Unix timestamp when limit resets
 
 ## Authentication
 
@@ -533,6 +550,9 @@ curl https://tigriconnect.pages.dev/api/news
 
 # Get stories
 curl https://tigriconnect.pages.dev/api/stories
+
+# Search across all content
+curl "https://tigriconnect.pages.dev/api/search?q=tigrinya"
 ```
 
 ### Authenticated Requests
@@ -552,6 +572,200 @@ curl -X POST https://tigriconnect.pages.dev/api/lessons/5/quiz \
 
 # Create story
 curl -X POST https://tigriconnect.pages.dev/api/stories \
+
+---
+
+## Progress Tracking Endpoints (NEW)
+
+### Get User Stats
+`GET /api/progress/stats`
+
+**Headers:** `Authorization: Bearer <token>`
+
+**Response:** `200 OK`
+```json
+{
+  "stats": {
+    "lessons": {
+      "total_available": 20,
+      "started": 5,
+      "completed": 3,
+      "in_progress": 2,
+      "total_time_spent_minutes": 120
+    },
+    "quizzes": {
+      "taken": 10,
+      "average_score": 85,
+      "best_score": 100
+    }
+  },
+  "recent_activity": [...]
+}
+```
+
+### Get/Update Lesson Progress
+`GET /api/progress/lessons/:lessonId`
+`POST /api/progress/lessons/:lessonId`
+
+**Request Body (POST):**
+```json
+{
+  "status": "in_progress",
+  "progress_percentage": 50,
+  "time_spent_seconds": 300
+}
+```
+
+### Bookmarks
+`GET /api/progress/bookmarks?type={type}`
+`POST /api/progress/bookmarks`
+`DELETE /api/progress/bookmarks/:type/:contentId`
+
+**Request Body (POST):**
+```json
+{
+  "content_type": "lesson",
+  "content_id": 5
+}
+```
+
+---
+
+## Comments Endpoints (NEW)
+
+### Get Comments
+`GET /api/comments/:type/:contentId`
+
+**Parameters:**
+- `type`: `story` or `news`
+- `contentId`: ID of the content
+
+### Add Comment
+`POST /api/comments/:type/:contentId`
+
+**Headers:** `Authorization: Bearer <token>`
+
+**Request Body:**
+```json
+{
+  "comment_text": "Great article!"
+}
+```
+
+### Delete Comment
+`DELETE /api/comments/:commentId`
+
+**Headers:** `Authorization: Bearer <token>`
+
+---
+
+## Search Endpoints (NEW)
+
+### Global Search
+`GET /api/search?q={query}&type={type}&limit={limit}`
+
+**Query Parameters:**
+- `q` (required): Search query (min 2 characters)
+- `type` (optional): `lessons`, `stories`, `news`, `users`, `all`
+- `limit` (optional): Max results per category (default: 20)
+
+**Response:** `200 OK`
+```json
+{
+  "query": "tigrinya",
+  "total_results": 25,
+  "results": {
+    "lessons": [...],
+    "stories": [...],
+    "news": [...],
+    "users": [...],
+    "crawled": [...]
+  }
+}
+```
+
+### Search Suggestions
+`GET /api/search/suggestions?q={query}`
+
+---
+
+## Settings Endpoints (NEW)
+
+### Get User Settings
+`GET /api/settings`
+
+### Update User Settings
+`PUT /api/settings`
+
+**Request Body:**
+```json
+{
+  "dark_mode": 1,
+  "preferred_language": "both",
+  "notifications_enabled": 1,
+  "audio_autoplay": 0
+}
+```
+
+### Toggle Dark Mode
+`POST /api/settings/dark-mode`
+
+**Request Body:**
+```json
+{
+  "enabled": true
+}
+```
+
+---
+
+## Content Crawl Endpoints (Admin Only - NEW)
+
+### Get Crawled Content
+`GET /api/crawl?type={type}&published={true|false}`
+
+### Crawl Single URL
+`POST /api/crawl/scrape`
+
+**Request Body:**
+```json
+{
+  "url": "https://en.wikipedia.org/wiki/Tigrinya_language",
+  "content_type": "educational",
+  "source_name": "Wikipedia"
+}
+```
+
+### Batch Crawl Predefined Sources
+`POST /api/crawl/batch`
+
+Crawls predefined Tigrinya-related sources from Wikipedia.
+
+### Publish/Update Crawled Content
+`PATCH /api/crawl/:id`
+
+**Request Body:**
+```json
+{
+  "is_published": 1,
+  "title_ti": "ትግርኛ ቋንቋ"
+}
+```
+
+---
+
+## Health Check
+
+`GET /api/health`
+
+**Response:** `200 OK`
+```json
+{
+  "status": "ok",
+  "timestamp": "2025-01-08T00:00:00.000Z",
+  "service": "TigriConnect API",
+  "version": "2.0.0"
+}
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"title":"My Story","content":"...","story_type":"community_story"}'
