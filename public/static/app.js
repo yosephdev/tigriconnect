@@ -551,7 +551,7 @@ class TigriConnect {
         <section class="py-16 bg-gradient-to-r from-stone-800 to-stone-900 text-white">
           <div class="max-w-4xl mx-auto px-4 text-center">
             <h2 class="text-3xl md:text-4xl font-bold mb-6 tigrinya-text">
-              እንቋዕ ብደሓን መፃእኩም • Join Us Today
+              እንኳዕብደሓን መፃእኩም • Join Us Today
             </h2>
             <p class="text-xl mb-8 text-stone-200">
               Become part of the global movement preserving and promoting Tigrinya language and culture
@@ -660,7 +660,7 @@ class TigriConnect {
         <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23f5f5f4" fill-opacity="0.1"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-40"></div>
         <div class="max-w-4xl mx-auto text-center relative z-10">
           <h1 class="text-4xl md:text-5xl font-bold text-stone-900 mb-4 tigrinya-text">
-            መግቢ • Login
+            እቶ • Login
           </h1>
           <p class="text-xl text-stone-600 max-w-2xl mx-auto">
             Welcome back! Access your Tigrinya learning journey
@@ -715,7 +715,7 @@ class TigriConnect {
         <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23f5f5f4" fill-opacity="0.1"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-40"></div>
         <div class="max-w-4xl mx-auto text-center relative z-10">
           <h1 class="text-4xl md:text-5xl font-bold text-stone-900 mb-4 tigrinya-text">
-            ምዝገባ • Register
+            ተመዝገብ • Register
           </h1>
           <p class="text-xl text-stone-600 max-w-2xl mx-auto">
             Join our community and start your Tigrinya learning journey
@@ -803,7 +803,7 @@ class TigriConnect {
           <div class="relative max-w-7xl mx-auto">
             <div class="text-center mb-12">
               <h1 class="text-4xl font-bold text-stone-900 mb-4">
-                <span class="tigrinya-text">ትምህርቲ ቋንቋ</span> • Language Lessons
+                <span class="tigrinya-text">ትምህርቲ ቋንቋ ትግርኛ</span> • Language Lessons
               </h1>
               <p class="text-xl text-stone-600">
                 Master Tigrinya with interactive lessons, from Ge'ez script to conversational fluency

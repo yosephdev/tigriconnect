@@ -288,7 +288,7 @@ Get token by logging in via `/api/auth/login` or registering via `/api/auth/regi
     {
       "id": 1,
       "title": "Welcome to TigriConnect",
-      "title_ti": "እንቋዕ ናብ ትግሪኮነክት ብደሓን መፃእኩም",
+      "title_ti": "እንኳዕናብ ትግሪኮነክት ብደሓን መፃእኩም",
       "content": "We are excited...",
       "content_ti": "ተሓጒስና...",
       "author_id": 1,
