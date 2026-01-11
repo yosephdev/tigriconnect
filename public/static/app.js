@@ -707,8 +707,8 @@ class TigriConnect {
           <div class="mt-6 p-4 bg-stone-50 rounded-lg">
             <p class="text-sm text-stone-800">
               <strong>Demo Credentials:</strong><br>
-              Email: admin@tigriconnect.com<br>
-              Password: admin123
+              Email: info@ternafit.org<br>
+              Password: TigrayAdey03960896@
             </p>
           </div>
         </div>
