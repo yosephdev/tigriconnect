@@ -793,7 +793,7 @@ class TigriConnect {
     return `
       <div class="min-h-screen">
         <!-- Hero Section -->
-        <section class="relative bg-gradient-to-b from-stone-50 to-white overflow-hidden py-12 px-4">
+        <section class="relative bg-gradient-to-b from-stone-50 to-white dark:from-stone-800 dark:to-stone-900 overflow-hidden py-12 px-4">
           <!-- Subtle pattern overlay -->
           <div
             class="absolute inset-0 opacity-[0.03]"
@@ -802,10 +802,10 @@ class TigriConnect {
 
           <div class="relative max-w-7xl mx-auto">
             <div class="text-center mb-12">
-              <h1 class="text-4xl font-bold text-stone-900 mb-4">
+              <h1 class="text-4xl font-bold text-stone-900 dark:text-stone-100 mb-4">
                 <span class="tigrinya-text">ትምህርቲ ቋንቋ ትግርኛ</span> • Language Lessons
               </h1>
-              <p class="text-xl text-stone-600">
+              <p class="text-xl text-stone-600 dark:text-stone-400">
                 Master Tigrinya with interactive lessons, from Ge'ez script to conversational fluency
               </p>
             </div>
@@ -813,19 +813,19 @@ class TigriConnect {
         </section>
 
         <!-- Content Section -->
-        <section class="py-16 bg-white">
+        <section class="py-16 bg-white dark:bg-stone-900">
           <div class="max-w-7xl mx-auto px-4">
             <!-- Filters -->
-            <div class="bg-stone-50 rounded-lg shadow-soft border border-stone-200 p-6 mb-8">
+            <div class="bg-stone-50 dark:bg-stone-800 rounded-lg shadow-soft border border-stone-200 dark:border-stone-700 p-6 mb-8">
               <div class="flex flex-wrap gap-4">
-                <select id="level-filter" class="px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                <select id="level-filter" class="px-4 py-2 border border-stone-300 dark:border-stone-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100">
                   <option value="">All Levels</option>
                   <option value="beginner">Beginner</option>
                   <option value="intermediate">Intermediate</option>
                   <option value="advanced">Advanced</option>
                 </select>
 
-                <select id="type-filter" class="px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                <select id="type-filter" class="px-4 py-2 border border-stone-300 dark:border-stone-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100">
                   <option value="">All Types</option>
                   <option value="geez_script">Ge'ez Script</option>
                   <option value="audio">Audio Lessons</option>
@@ -839,7 +839,7 @@ class TigriConnect {
             <div id="lessons-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               <div class="text-center py-8">
                 <i class="fas fa-spinner fa-spin text-4xl text-amber-600"></i>
-                <p class="mt-4 text-stone-600">Loading lessons...</p>
+                <p class="mt-4 text-stone-600 dark:text-stone-400">Loading lessons...</p>
               </div>
             </div>
           </div>
@@ -2529,8 +2529,8 @@ class TigriConnect {
       if (lessons.length === 0) {
         container.innerHTML = `
           <div class="col-span-full text-center py-8">
-            <i class="fas fa-book text-6xl text-gray-300 mb-4"></i>
-            <p class="text-gray-600">No lessons found</p>
+            <i class="fas fa-book text-6xl text-gray-300 dark:text-stone-600 mb-4"></i>
+            <p class="text-gray-600 dark:text-stone-400">No lessons found</p>
           </div>
         `;
         return;
@@ -2539,25 +2539,25 @@ class TigriConnect {
       container.innerHTML = lessons
         .map(
           (lesson) => `
-        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition overflow-hidden">
+        <div class="bg-white dark:bg-stone-800 rounded-xl shadow-lg hover:shadow-xl transition overflow-hidden">
           <div class="p-6">
             <div class="flex items-center justify-between mb-4">
               <span class="inline-block bg-amber-100 text-amber-800 text-xs px-3 py-1 rounded-full font-semibold uppercase">
                 ${lesson.level}
               </span>
-              <span class="text-stone-500 text-sm">
+              <span class="text-stone-500 dark:text-stone-400 text-sm">
                 <i class="fas ${this.getLessonIcon(lesson.lesson_type)}"></i>
               </span>
             </div>
-            <h3 class="text-xl font-bold text-stone-800 mb-2">${
+            <h3 class="text-xl font-bold text-stone-800 dark:text-stone-100 mb-2">${
               lesson.title
             }</h3>
             ${
               lesson.title_ti
-                ? `<p class="tigrinya-text text-stone-600 mb-3">${lesson.title_ti}</p>`
+                ? `<p class="tigrinya-text text-stone-600 dark:text-stone-400 mb-3">${lesson.title_ti}</p>`
                 : ""
             }
-            <p class="text-stone-600 mb-4">${lesson.description}</p>
+            <p class="text-stone-600 dark:text-stone-400 mb-4">${lesson.description}</p>
             <a href="#/lesson/${lesson.id}"
               class="block text-center bg-amber-600 text-white py-2 px-4 rounded-lg hover:bg-amber-700 transition">
               <i class="fas fa-arrow-right mr-2"></i> Start Lesson
