@@ -3,7 +3,7 @@
 
 class TigriConnect {
   constructor() {
-    this.apiBase = "https://tigriconnect.pages.dev/api";
+    this.apiBase = "/api";
     this.currentUser = null;
     this.currentView = "home";
     this.token = localStorage.getItem("tigri_token");
