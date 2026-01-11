@@ -703,14 +703,6 @@ class TigriConnect {
               <a href="#/register" class="text-amber-600 font-semibold hover:text-amber-700">Register here</a>
             </p>
           </div>
-
-          <div class="mt-6 p-4 bg-stone-50 rounded-lg">
-            <p class="text-sm text-stone-800">
-              <strong>Demo Credentials:</strong><br>
-              Email: info@ternafit.org<br>
-              Password: TigrayAdey03960896@
-            </p>
-          </div>
         </div>
       </div>
     `;
