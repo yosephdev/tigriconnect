@@ -791,6 +791,16 @@ class TigriConnect {
 
   renderLessons() {
     return `
+      <style>
+        select option {
+          background-color: white !important;
+          color: #1f2937 !important;
+        }
+        .dark select option {
+          background-color: white !important;
+          color: #1f2937 !important;
+        }
+      </style>
       <div class="min-h-screen">
         <!-- Hero Section -->
         <section class="relative bg-gradient-to-b from-stone-50 to-white dark:from-stone-800 dark:to-stone-900 overflow-hidden py-12 px-4">
