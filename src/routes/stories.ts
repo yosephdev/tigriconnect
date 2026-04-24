@@ -88,23 +88,28 @@ stories.post('/', async (c) => {
       return c.json({ error: 'Title, content, and story type are required' }, 400);
     }
 
-    // Check if user is admin for article type, or allow community_story for all users
+    // All registered users can submit any story type.
+    // Admin submissions auto-publish; community submissions go to pending review.
     const user = await DB.prepare('SELECT is_admin FROM users WHERE id = ?')
       .bind(authUser.userId)
       .first<{ is_admin: number }>();
 
-    if (story_type === 'article' && (!user || user.is_admin !== 1)) {
-      return c.json({ error: 'Admin access required for articles' }, 403);
-    }
+    const isAdmin = user?.is_admin === 1;
+    // Admin stories publish immediately; community submissions need review
+    const isPublished     = isAdmin ? 1 : 0;
+    const moderationStatus = isAdmin ? 'approved' : 'pending';
 
     const result = await DB.prepare(`
-      INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).bind(title, title_ti, content, content_ti, authUser.userId, story_type, audio_url, image_url, story_type === 'community_story' ? 1 : 0).run();
+      INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, moderation_status)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).bind(title, title_ti || null, content, content_ti || null, authUser.userId, story_type, audio_url || null, image_url || null, isPublished, moderationStatus).run();
 
-    return c.json({ 
-      message: 'Story created',
-      story_id: result.meta.last_row_id
+    return c.json({
+      message: isAdmin
+        ? 'Story published successfully'
+        : 'Story submitted! It will appear after admin review — usually within 24 hours.',
+      story_id: result.meta.last_row_id,
+      pending_review: !isAdmin
     }, 201);
   } catch (error) {
     console.error('Create story error:', error);

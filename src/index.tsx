@@ -14,6 +14,10 @@ import comments from "./routes/comments";
 import crawl from "./routes/crawl";
 import search from "./routes/search";
 import settings from "./routes/settings";
+import resources from "./routes/resources";
+import words from "./routes/words";
+import stats from "./routes/stats";
+import reports from "./routes/reports";
 
 // Import middleware
 import { authRateLimit, apiRateLimit, heavyRateLimit } from "./utils/rateLimit";
@@ -44,6 +48,10 @@ app.route("/api/comments", comments);
 app.route("/api/crawl", crawl);
 app.route("/api/search", search);
 app.route("/api/settings", settings);
+app.route("/api/resources", resources);
+app.route("/api/words", words);
+app.route("/api/stats", stats);
+app.route("/api/reports", reports);
 
 // Health check endpoint
 app.get("/api/health", (c) => {
@@ -58,7 +66,7 @@ app.get("/api/health", (c) => {
 // HTML template with dark mode, PWA support, and improved accessibility
 const htmlTemplate = `
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="ti" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -168,7 +176,7 @@ app.get("/", (c) => {
 app.get("*", (c) => {
   return c.html(`
     <!DOCTYPE html>
-    <html lang="en">
+    <html lang="ti">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
