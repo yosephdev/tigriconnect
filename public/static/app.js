@@ -164,8 +164,19 @@ class TigriConnect {
     } else if (hash.startsWith("/admin/")) {
       const type = hash.split("/")[2];
       content = await this.renderAdminManage(type);
+    } else if (hash === "/resources") {
+      content = await this.renderResources();
+    } else if (hash === "/about") {
+      content = this.renderAbout();
+    } else if (hash === "/volunteer") {
+      content = this.renderVolunteer();
+    } else if (hash === "/phrasebook") {
+      content = this.renderPhrasebook();
+    } else if (hash === "/news-tip") {
+      content = this.renderNewsTip();
     } else if (hash === "/development") {
-      content = this.renderDevelopment();
+      window.location.hash = '#/resources';
+      return;
     } else {
       content = this.render404();
     }
@@ -215,6 +226,7 @@ class TigriConnect {
               <a href="#/community" class="hover:text-amber-200 transition"><svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg> Community</a>
               <a href="#/news" class="hover:text-amber-200 transition"><svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg> News</a>
               <a href="#/stories" class="hover:text-amber-200 transition"><svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg> Stories</a>
+              <a href="#/resources" class="hover:text-amber-200 transition"><i class="fas fa-archive mr-1"></i> Resources</a>
 
               <!-- Dark Mode Toggle -->
               <button onclick="app.toggleDarkMode()" class="hover:text-amber-200 transition p-2" aria-label="${darkModeTitle}" title="${darkModeTitle}">
@@ -283,7 +295,8 @@ class TigriConnect {
           <a href="#/community" class="block hover:text-amber-200 transition py-2" role="menuitem"><svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg> Community</a>
           <a href="#/news" class="block hover:text-amber-200 transition py-2" role="menuitem"><svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg> News</a>
           <a href="#/stories" class="block hover:text-amber-200 transition py-2" role="menuitem"><svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg> Stories</a>
-          <a href="#/development" class="block hover:text-amber-200 transition py-2" role="menuitem"><svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg> Development</a>
+          <a href="#/resources" class="block hover:text-amber-200 transition py-2" role="menuitem"><i class="fas fa-archive w-4 inline mr-2"></i> Resources</a>
+          <a href="#/phrasebook" class="block hover:text-amber-200 transition py-2" role="menuitem"><i class="fas fa-book-open w-4 inline mr-2"></i> Phrasebook</a>
           ${
             isLoggedIn
               ? `
@@ -312,8 +325,72 @@ class TigriConnect {
   }
 
   renderHome() {
+    // Load live data (Ethiopian calendar, word of day, stats) after DOM renders
+    setTimeout(() => this._loadHomeLiveData(), 0);
+
     return `
       <div class="min-h-screen">
+
+        <!-- ══ ZONE B: Ethiopian Calendar + Word of Day Strip ══ -->
+        <section class="bg-gradient-to-r from-amber-900 via-amber-800 to-stone-800 text-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+
+              <!-- Ethiopian Calendar -->
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="bg-amber-700 bg-opacity-50 rounded-xl p-3 shrink-0">
+                  <svg class="w-6 h-6 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs text-amber-300 uppercase tracking-widest font-medium">ዕለት ሎሚ · Today</div>
+                  <div class="text-base font-bold text-white">
+                    <span class="tigrinya-text" id="eth-date-ti">...</span>
+                    <span class="text-amber-300 mx-1">·</span>
+                    <span id="eth-date-en" class="text-amber-100 font-normal text-sm"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Divider -->
+              <div class="hidden sm:block w-px h-10 bg-amber-600 opacity-50"></div>
+
+              <!-- Word of Day -->
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="bg-amber-700 bg-opacity-50 rounded-xl p-3 shrink-0">
+                  <svg class="w-6 h-6 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-amber-300 uppercase tracking-widest font-medium">ቃል መዓልቲ · Word of the Day</div>
+                  <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span class="tigrinya-text text-xl font-bold text-white" id="wod-word">...</span>
+                    <span class="text-amber-300 text-sm italic" id="wod-translit"></span>
+                    <span class="text-amber-100 text-sm" id="wod-meaning"></span>
+                  </div>
+                  <div class="text-xs text-amber-300 mt-0.5 italic truncate" id="wod-example"></div>
+                </div>
+              </div>
+
+              <!-- Live Stats (desktop) -->
+              <div class="hidden lg:flex items-center gap-4 shrink-0">
+                <div class="text-center">
+                  <div class="text-lg font-bold text-white" id="stat-members">—</div>
+                  <div class="text-xs text-amber-300">Members</div>
+                </div>
+                <div class="w-px h-8 bg-amber-600 opacity-40"></div>
+                <div class="text-center">
+                  <div class="text-lg font-bold text-white" id="stat-resources">—</div>
+                  <div class="text-xs text-amber-300">Resources</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
         <!-- Hero Section -->
         <section class="relative bg-gradient-to-b from-stone-50 to-white overflow-hidden">
           <!-- Subtle pattern overlay -->
@@ -455,202 +532,359 @@ class TigriConnect {
           </div>
         </section>
 
-        <!-- Features Section -->
-        <section class="py-16 bg-white">
+        <!-- 6-Feature Grid -->
+        <section class="py-20 bg-white">
           <div class="max-w-7xl mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-12 text-stone-800">
-              <span class="tigrinya-text">ስራሕና</span> • Our Features
-            </h2>
+            <div class="text-center mb-14">
+              <span class="inline-block bg-amber-100 text-amber-700 text-sm font-semibold px-4 py-1 rounded-full mb-3">Everything You Need</span>
+              <h2 class="text-4xl font-bold text-stone-800 mb-4">
+                <span class="tigrinya-text">ኩሉ ኣብዚ ኣሎ</span> — It's all here
+              </h2>
+              <p class="text-lg text-stone-500 max-w-2xl mx-auto">
+                TigriConnect brings together language learning, cultural heritage, community news, and diaspora resources in one place — built by the community, for the community.
+              </p>
+            </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-              <div class="bg-gradient-to-br from-stone-50 to-stone-100 p-8 rounded-xl shadow-soft hover:shadow-glow transition-shadow border border-stone-200">
-                <div class="text-4xl mb-4 text-amber-600">
-                  <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-9 0V1m10 3V1m0 3l1 1v16a2 2 0 01-2 2H6a2 2 0 01-2-2V5l1-1z"></path>
+            <div class="grid md:grid-cols-3 gap-6">
+              <!-- Lessons -->
+              <a href="#/lessons" class="group block bg-gradient-to-br from-amber-50 to-orange-50 p-7 rounded-2xl border border-amber-100 hover:border-amber-300 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 bg-amber-500 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                   </svg>
                 </div>
-                <h3 class="text-2xl font-bold mb-4 text-stone-800">Language Learning</h3>
-                <p class="text-stone-600 mb-4">
-                  Master Ge'ez script with interactive lessons, audio pronunciation,
-                  and quizzes. Perfect for beginners and advanced learners.
-                </p>
-                <a href="#/lessons" class="text-amber-600 font-semibold hover:text-amber-700 inline-flex items-center">
-                  Explore Lessons 
-                  <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                <h3 class="text-xl font-bold text-stone-800 mb-2">Interactive Lessons</h3>
+                <p class="text-stone-500 text-sm mb-3">12 structured lessons from Ge'ez script basics to intermediate conversation. Each lesson includes audio, quizzes, and cultural context.</p>
+                <span class="text-amber-600 font-semibold text-sm inline-flex items-center">Start learning →</span>
+              </a>
+
+              <!-- Phrasebook -->
+              <a href="#/phrasebook" class="group block bg-gradient-to-br from-stone-50 to-stone-100 p-7 rounded-2xl border border-stone-200 hover:border-amber-300 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 bg-stone-700 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                   </svg>
+                </div>
+                <h3 class="text-xl font-bold text-stone-800 mb-2">Phrasebook</h3>
+                <p class="text-stone-500 text-sm mb-3">200+ essential phrases across 6 categories — greetings, food, travel, emergencies, and more — with Ge'ez script, romanisation, and English.</p>
+                <span class="text-amber-600 font-semibold text-sm inline-flex items-center">Browse phrases →</span>
+              </a>
+
+              <!-- Stories -->
+              <a href="#/stories" class="group block bg-gradient-to-br from-rose-50 to-orange-50 p-7 rounded-2xl border border-rose-100 hover:border-amber-300 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 bg-rose-500 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7 7 0 010 14 7 7 0 010-14zm0 0V2m0 4l-2-2m2 2l2-2"/>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold text-stone-800 mb-2">Cultural Stories</h3>
+                <p class="text-stone-500 text-sm mb-3">Audio stories, folktales, and community-submitted articles preserving the rich oral and written traditions of the Tigrinya-speaking world.</p>
+                <span class="text-amber-600 font-semibold text-sm inline-flex items-center">Read &amp; listen →</span>
+              </a>
+
+              <!-- Community -->
+              <a href="#/community" class="group block bg-gradient-to-br from-sky-50 to-blue-50 p-7 rounded-2xl border border-sky-100 hover:border-amber-300 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 bg-sky-600 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold text-stone-800 mb-2">Diaspora Community</h3>
+                <p class="text-stone-500 text-sm mb-3">Connect with Tigrinya speakers across 9 countries. Find local groups, share your story, and stay linked to the global Eritrean &amp; Ethiopian Tigrinya diaspora.</p>
+                <span class="text-amber-600 font-semibold text-sm inline-flex items-center">Find your community →</span>
+              </a>
+
+              <!-- Resources -->
+              <a href="#/resources" class="group block bg-gradient-to-br from-emerald-50 to-teal-50 p-7 rounded-2xl border border-emerald-100 hover:border-amber-300 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 bg-emerald-600 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold text-stone-800 mb-2">Resource Hub</h3>
+                <p class="text-stone-500 text-sm mb-3">25+ curated resources: legal aid, health services, language tools, media outlets, diaspora organisations — verified and categorised for easy access.</p>
+                <span class="text-amber-600 font-semibold text-sm inline-flex items-center">Browse resources →</span>
+              </a>
+
+              <!-- News -->
+              <a href="#/news" class="group block bg-gradient-to-br from-violet-50 to-purple-50 p-7 rounded-2xl border border-violet-100 hover:border-amber-300 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 bg-violet-600 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold text-stone-800 mb-2">News &amp; Updates</h3>
+                <p class="text-stone-500 text-sm mb-3">Stay informed with curated news from trusted Eritrean and Tigrinya-language media. 8 categories covering politics, culture, business, and diaspora life.</p>
+                <span class="text-amber-600 font-semibold text-sm inline-flex items-center">Read latest news →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Learning Path Preview -->
+        <section class="py-20 bg-stone-50">
+          <div class="max-w-7xl mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-14 items-center">
+              <div>
+                <span class="inline-block bg-amber-100 text-amber-700 text-sm font-semibold px-4 py-1 rounded-full mb-4">Structured Curriculum</span>
+                <h2 class="text-3xl font-bold text-stone-800 mb-5">
+                  From zero to fluent — <span class="text-amber-600">step by step</span>
+                </h2>
+                <p class="text-stone-500 mb-6">
+                  Our 12-lesson curriculum was designed by Tigrinya educators and native speakers. Start with the Ge'ez alphabet and build all the way to real conversation.
+                </p>
+                <div class="space-y-3 mb-8">
+                  <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
+                    <span class="text-stone-700 font-medium">Ge'ez Script — the alphabet of Tigrinya</span>
+                    <span class="ml-auto text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Beginner</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
+                    <span class="text-stone-700 font-medium">Essential Greetings &amp; Introductions</span>
+                    <span class="ml-auto text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Beginner</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
+                    <span class="text-stone-700 font-medium">Numbers 1–100 &amp; Telling Time</span>
+                    <span class="ml-auto text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Beginner</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full bg-amber-400 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">4</span>
+                    <span class="text-stone-700 font-medium">Family, Colours &amp; Common Objects</span>
+                    <span class="ml-auto text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">Elementary</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full bg-amber-400 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">5</span>
+                    <span class="text-stone-700 font-medium">Food, Cuisine &amp; Eritrean culture</span>
+                    <span class="ml-auto text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">Elementary</span>
+                  </div>
+                  <div class="flex items-center gap-3 opacity-60">
+                    <span class="w-7 h-7 rounded-full bg-stone-400 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">…</span>
+                    <span class="text-stone-600 font-medium">7 more lessons through Intermediate level</span>
+                    <span class="ml-auto text-xs bg-stone-100 text-stone-600 px-2 py-0.5 rounded-full">Up to Intermediate</span>
+                  </div>
+                </div>
+                <a href="#/lessons" class="inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 rounded-xl transition-colors">
+                  View all 12 lessons
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </a>
               </div>
-
-              <div class="bg-gradient-to-br from-amber-50 to-amber-100 p-8 rounded-xl shadow-soft hover:shadow-glow transition-shadow border border-amber-200">
-                <div class="text-4xl mb-4 text-amber-600">
-                  <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                  </svg>
+              <div class="bg-white rounded-2xl border border-stone-200 shadow-soft p-8">
+                <div class="text-center mb-6">
+                  <div class="tigrinya-text text-5xl font-bold text-amber-600 mb-1">ሀ ሁ ሂ ሃ ሄ ህ ሆ</div>
+                  <div class="text-stone-400 text-sm">Ha · Hu · Hi · Ha · Hē · Hi · Ho</div>
                 </div>
-                <h3 class="text-2xl font-bold mb-4 text-stone-800">Diaspora Hub</h3>
-                <p class="text-stone-600 mb-4">
-                  Connect with Tigrinya speakers worldwide. Share experiences,
-                  find community members, and stay updated with news.
-                </p>
-                <a href="#/community" class="text-amber-600 font-semibold hover:text-amber-700 inline-flex items-center">
-                  Join Community 
-                  <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                  </svg>
-                </a>
-              </div>
-
-              <div class="bg-gradient-to-br from-stone-50 to-stone-100 p-8 rounded-xl shadow-soft hover:shadow-glow transition-shadow border border-stone-200">
-                <div class="text-4xl mb-4 text-amber-600">
-                  <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                  </svg>
+                <div class="bg-amber-50 rounded-xl p-5 mb-5">
+                  <div class="text-xs font-bold text-amber-700 uppercase tracking-wide mb-3">Today's Word</div>
+                  <div class="tigrinya-text text-3xl font-bold text-stone-800 mb-1" id="wod-word-card">ሰላም</div>
+                  <div class="text-amber-600 font-mono text-sm mb-1" id="wod-translit-card">/ selam /</div>
+                  <div class="text-stone-700 font-semibold mb-2" id="wod-meaning-card">Peace · Hello</div>
+                  <div class="text-stone-500 text-sm italic" id="wod-example-card">ሰላም፣ ከመይ ኣለኻ? — Hello, how are you?</div>
                 </div>
-                <h3 class="text-2xl font-bold mb-4 text-stone-800">Cultural Stories</h3>
-                <p class="text-stone-600 mb-4">
-                  Discover rich Tigrinya culture through articles, audio stories,
-                  and community contributions. Preserve our heritage.
-                </p>
-                <a href="#/stories" class="text-amber-600 font-semibold hover:text-amber-700 inline-flex items-center">
-                  Read Stories 
-                  <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                  </svg>
-                </a>
+                <div class="grid grid-cols-3 gap-3 text-center">
+                  <div class="bg-stone-50 rounded-lg p-3">
+                    <div class="text-2xl font-bold text-amber-600" id="stat-members-card">—</div>
+                    <div class="text-xs text-stone-500 mt-0.5">Members</div>
+                  </div>
+                  <div class="bg-stone-50 rounded-lg p-3">
+                    <div class="text-2xl font-bold text-amber-600">12</div>
+                    <div class="text-xs text-stone-500 mt-0.5">Lessons</div>
+                  </div>
+                  <div class="bg-stone-50 rounded-lg p-3">
+                    <div class="text-2xl font-bold text-amber-600" id="stat-resources-card">25+</div>
+                    <div class="text-xs text-stone-500 mt-0.5">Resources</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Stats Section -->
-        <section class="py-16 bg-stone-50">
+        <!-- Why Tigrinya Facts -->
+        <section class="py-16 bg-amber-600 text-white">
           <div class="max-w-7xl mx-auto px-4">
-            <div class="grid md:grid-cols-4 gap-8 text-center">
-              <div>
-                <div class="text-4xl font-bold text-amber-600 mb-2">15+</div>
-                <div class="text-stone-600">Interactive Lessons</div>
+            <div class="text-center mb-10">
+              <h2 class="text-3xl font-bold mb-2">Why Tigrinya matters</h2>
+              <p class="text-amber-100">The language of millions — spoken across continents</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="bg-white bg-opacity-10 rounded-2xl p-6 text-center">
+                <div class="text-4xl font-bold mb-1">9M+</div>
+                <div class="text-amber-100 text-sm">Native Tigrinya speakers worldwide</div>
               </div>
-              <div>
-                <div class="text-4xl font-bold text-amber-600 mb-2" id="user-count">Loading...</div>
-                <div class="text-stone-600">Community Members</div>
+              <div class="bg-white bg-opacity-10 rounded-2xl p-6 text-center">
+                <div class="text-4xl font-bold mb-1">2</div>
+                <div class="text-amber-100 text-sm">Countries where Tigrinya is an official language</div>
               </div>
-              <div>
-                <div class="text-4xl font-bold text-amber-600 mb-2" id="story-count">Loading...</div>
-                <div class="text-stone-600">Cultural Stories</div>
+              <div class="bg-white bg-opacity-10 rounded-2xl p-6 text-center">
+                <div class="text-4xl font-bold mb-1">2,500+</div>
+                <div class="text-amber-100 text-sm">Years of Ge'ez script literary tradition</div>
               </div>
+              <div class="bg-white bg-opacity-10 rounded-2xl p-6 text-center">
+                <div class="text-4xl font-bold mb-1">500k+</div>
+                <div class="text-amber-100 text-sm">Tigrinya diaspora in Europe, USA &amp; Australia</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Diaspora Resource Callout -->
+        <section class="py-16 bg-stone-900 text-white">
+          <div class="max-w-5xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
               <div>
-                <div class="text-4xl font-bold text-amber-600 mb-2">Global</div>
-                <div class="text-stone-600">Diaspora Network</div>
+                <span class="inline-block bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-4">For the Diaspora</span>
+                <h2 class="text-3xl font-bold mb-4">New to a country? We've got you.</h2>
+                <p class="text-stone-300 mb-6">
+                  The Resource Hub has verified links to legal aid, immigration support, mental health services, and community organisations — curated for Tigrinya speakers in the US, UK, Europe, Australia, and Canada.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-7">
+                  <span class="bg-stone-700 text-stone-200 px-3 py-1 rounded-full text-xs">🇺🇸 United States</span>
+                  <span class="bg-stone-700 text-stone-200 px-3 py-1 rounded-full text-xs">🇬🇧 United Kingdom</span>
+                  <span class="bg-stone-700 text-stone-200 px-3 py-1 rounded-full text-xs">🇩🇪 Germany</span>
+                  <span class="bg-stone-700 text-stone-200 px-3 py-1 rounded-full text-xs">🇸🇪 Sweden</span>
+                  <span class="bg-stone-700 text-stone-200 px-3 py-1 rounded-full text-xs">🇦🇺 Australia</span>
+                  <span class="bg-stone-700 text-stone-200 px-3 py-1 rounded-full text-xs">🇨🇦 Canada</span>
+                </div>
+                <a href="#/resources" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-xl transition-colors">
+                  Visit Resource Hub
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-stone-800 rounded-xl p-5 border border-stone-700">
+                  <div class="text-2xl mb-2">⚖️</div>
+                  <div class="font-bold text-sm mb-1">Legal Aid</div>
+                  <div class="text-stone-400 text-xs">Immigration lawyers &amp; advocacy groups</div>
+                </div>
+                <div class="bg-stone-800 rounded-xl p-5 border border-stone-700">
+                  <div class="text-2xl mb-2">🏥</div>
+                  <div class="font-bold text-sm mb-1">Health Services</div>
+                  <div class="text-stone-400 text-xs">Mental health, MSF, and community clinics</div>
+                </div>
+                <div class="bg-stone-800 rounded-xl p-5 border border-stone-700">
+                  <div class="text-2xl mb-2">🎓</div>
+                  <div class="font-bold text-sm mb-1">Education</div>
+                  <div class="text-stone-400 text-xs">Free courses, Khan Academy, MIT OCW</div>
+                </div>
+                <div class="bg-stone-800 rounded-xl p-5 border border-stone-700">
+                  <div class="text-2xl mb-2">🌐</div>
+                  <div class="font-bold text-sm mb-1">Media &amp; News</div>
+                  <div class="text-stone-400 text-xs">Asmarino, Awate, Shabait &amp; more</div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         <!-- CTA Section -->
-        <section class="py-16 bg-gradient-to-r from-stone-800 to-stone-900 text-white">
+        <section class="py-20 bg-gradient-to-br from-amber-500 via-amber-600 to-orange-600 text-white">
           <div class="max-w-4xl mx-auto px-4 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-6 tigrinya-text">
-              እንኳዕብደሓን መፃእኩም • Join Us Today
-            </h2>
-            <p class="text-xl mb-8 text-stone-200">
-              Become part of the global movement preserving and promoting Tigrinya language and culture
+            <div class="tigrinya-text text-2xl mb-4 opacity-80">እንኳዕ ብደሓን መፃእኩም</div>
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Join the TigriConnect community</h2>
+            <p class="text-xl mb-10 text-amber-100 max-w-2xl mx-auto">
+              Free forever. No ads. Built by and for the Tigrinya-speaking diaspora worldwide.
             </p>
-            <a href="#/register" class="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition-colors inline-flex items-center">
-              <svg class="mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
-              </svg>
-              Create Free Account
-            </a>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="#/register" class="bg-white text-amber-700 hover:bg-amber-50 px-8 py-4 rounded-xl font-bold text-lg transition-colors inline-flex items-center justify-center gap-2 shadow-lg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                </svg>
+                Create free account
+              </a>
+              <a href="#/lessons" class="bg-amber-700 bg-opacity-50 hover:bg-opacity-70 border border-white border-opacity-30 text-white px-8 py-4 rounded-xl font-bold text-lg transition-colors inline-flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Start lesson 1 — free
+              </a>
+            </div>
+            <p class="mt-6 text-amber-200 text-sm">
+              Already have an account? <a href="#/login" class="underline font-semibold hover:text-white">Sign in</a>
+            </p>
           </div>
         </section>
 
-        <!-- Footer -->
-        <footer class="bg-stone-900 text-stone-300 py-12">
-          <div class="max-w-7xl mx-auto px-4">
-            <div class="grid md:grid-cols-4 gap-8">
-              <div class="md:col-span-2">
-                <div class="flex items-center space-x-2 mb-4">
-                  <img src="/static/logo.svg" alt="TigriConnect Logo" class="w-10 h-10">
-                  <div>
-                    <div class="text-xl font-bold text-white">TigriConnect</div>
-                    <div class="text-sm text-stone-400">ትግሪኮነክት</div>
-                  </div>
-                </div>
-                <p class="text-stone-400 mb-4">
-                  Learn Tigrinya, explore culture, and connect with the global diaspora community. Free and accessible to all.
-                </p>
-                <div class="flex items-center gap-2 text-xs text-stone-400 mb-4">
-                  <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                  </svg>
-                  <span>A Ternafit.org Initiative</span>
-                </div>
-                <a href="mailto:connect@ternafit.org" class="inline-flex items-center gap-2 text-sm text-stone-400 hover:text-white transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                  </svg>
-                  connect@ternafit.org
-                </a>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Platform</h3>
-                <ul class="space-y-3">
-                  <li><a href="#/lessons" class="text-sm text-stone-400 hover:text-white transition">Learn Tigrinya</a></li>
-                  <li><a href="#/stories" class="text-sm text-stone-400 hover:text-white transition">Stories & Culture</a></li>
-                  <li><a href="#/community" class="text-sm text-stone-400 hover:text-white transition">Community</a></li>
-                  <li><a href="#/news" class="text-sm text-stone-400 hover:text-white transition">News</a></li>
-                </ul>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Ternafit Ecosystem</h3>
-                <ul class="space-y-3">
-                  <li><a href="https://ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Ternafit.org
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tutor.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tutor Platform
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tigray.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tigray Information
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                </ul>
-                <p class="mt-4 text-xs text-stone-500 leading-relaxed">
-                  Part of a network of platforms serving the Tigrinya-speaking community worldwide.
-                </p>
-              </div>
-            </div>
-            
-            <div class="border-t border-stone-800 mt-8 pt-8">
-              <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-stone-500">
-                  <p>&copy; 2026 Ternafit.org</p>
-                  <span class="hidden sm:inline">•</span>
-                  <p>All rights reserved</p>
-                </div>
-                <div class="flex items-center gap-2 text-sm text-stone-500">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
-                  </svg>
-                  <span>Built for the global Tigrinya community</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </footer>
+        ${this.renderFooter()}
       </div>
     `;
+  }
+
+  // ── Ethiopian Calendar + Word of Day + Live Stats ─────────────────────
+  async _loadHomeLiveData() {
+    // ① Ethiopian Calendar (pure-JS, no external lib)
+    try {
+      const gDate = new Date();
+      const ethMonthsTi = [
+        'መስከረም','ጥቅምቲ','ሕዳር','ታሕሳስ','ጥሪ','የካቲት',
+        'መጋቢት','ሚያዝያ','ግንቦት','ሰነ','ሓምለ','ነሓሰ','ጳጉሜ'
+      ];
+      const ethMonthsEn = [
+        'Meskerem','Tikimit','Hidar','Tahsas','Tir','Yekatit',
+        'Megabit','Miazia','Ginbot','Sene','Hamle','Nehase','Pagume'
+      ];
+      const _jdn = (y, m, d) =>
+        Math.floor((1461 * (y + 4800 + Math.floor((m - 14) / 12))) / 4) +
+        Math.floor((367 * (m - 2 - 12 * Math.floor((m - 14) / 12))) / 12) -
+        Math.floor((3 * Math.floor((y + 4900 + Math.floor((m - 14) / 12)) / 100)) / 4) +
+        d - 32075;
+      const jdn = _jdn(gDate.getFullYear(), gDate.getMonth() + 1, gDate.getDate());
+      const r   = (jdn - 1723856) % 1461;
+      const n   = r % 365 + 365 * Math.floor(r / 1460);
+      const ethYear  = 4 * Math.floor((jdn - 1723856) / 1461) + Math.floor(r / 365) - Math.floor(r / 1460);
+      const ethMonth = Math.floor(n / 30) + 1;
+      const ethDay   = n % 30 + 1;
+      const geezDigits = [
+        '','፩','፪','፫','፬','፭','፮','፯','፰','፱','፲',
+        '፲፩','፲፪','፲፫','፲፬','፲፭','፲፮','፲፯','፲፰','፲፱','፳',
+        '፳፩','፳፪','፳፫','፳፬','፳፭','፳፮','፳፯','፳፰','፳፱','፴'
+      ];
+      const geezDay = geezDigits[ethDay] || String(ethDay);
+      const mIdx = Math.min(ethMonth - 1, 12);
+      const tiEl = document.getElementById('eth-date-ti');
+      const enEl = document.getElementById('eth-date-en');
+      if (tiEl) tiEl.textContent = `${ethMonthsTi[mIdx]} ${geezDay}`;
+      if (enEl) enEl.textContent = `${ethMonthsEn[mIdx]} ${ethDay} · ${ethYear} E.C.`;
+    } catch (e) { /* silent */ }
+
+    // ② Word of the Day
+    try {
+      const res = await axios.get('/api/words/today');
+      const w = res.data?.word;
+      if (w) {
+        const el = id => document.getElementById(id);
+        const ids = ['wod-word','wod-translit','wod-meaning','wod-example'];
+        const vals = [
+          w.tigrinya_word || '',
+          w.transliteration ? `/ ${w.transliteration} /` : '',
+          w.english_meaning || '',
+          w.example_sentence_ti || w.example_sentence || ''
+        ];
+        ids.forEach((id, i) => {
+          ['', '-card'].forEach(sfx => {
+            const node = document.getElementById(id + sfx);
+            if (node) node.textContent = vals[i];
+          });
+        });
+      }
+    } catch (e) { /* silent */ }
+
+    // ③ Live Stats
+    try {
+      const res = await axios.get('/api/stats');
+      const s = res.data?.stats;
+      if (s) {
+        const fmt = n => n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n);
+        ['', '-card'].forEach(sfx => {
+          const mEl = document.getElementById('stat-members' + sfx);
+          const rEl = document.getElementById('stat-resources' + sfx);
+          if (mEl) mEl.textContent = fmt(s.members);
+          if (rEl) rEl.textContent = fmt(s.resources);
+        });
+      }
+    } catch (e) { /* silent */ }
   }
 
   renderLogin() {
@@ -790,666 +1024,308 @@ class TigriConnect {
   }
 
   renderLessons() {
+    const levels = [
+      { key: '', label: 'All Levels', icon: 'fa-layer-group' },
+      { key: 'beginner', label: 'Beginner', icon: 'fa-seedling' },
+      { key: 'intermediate', label: 'Intermediate', icon: 'fa-chart-line' },
+      { key: 'advanced', label: 'Advanced', icon: 'fa-graduation-cap' },
+    ];
+    const typeIcons = { geez_script: 'fa-font', audio_story: 'fa-headphones', quiz: 'fa-question-circle', translation: 'fa-language' };
+    const levelColors = { beginner: 'emerald', intermediate: 'amber', advanced: 'rose' };
+
     return `
-      <style>
-        select option {
-          background-color: white !important;
-          color: #1f2937 !important;
-        }
-        .dark select option {
-          background-color: white !important;
-          color: #1f2937 !important;
-        }
-      </style>
-      <div class="min-h-screen">
-        <!-- Hero Section -->
-        <section class="relative bg-gradient-to-b from-stone-50 to-white dark:from-stone-800 dark:to-stone-900 overflow-hidden py-12 px-4">
-          <!-- Subtle pattern overlay -->
-          <div
-            class="absolute inset-0 opacity-[0.03]"
-            style="background-image: radial-gradient(circle at 1px 1px, #78350f 1px, transparent 0); background-size: 24px 24px;"
-          ></div>
+      <div class="min-h-screen bg-stone-50">
 
-          <div class="relative max-w-7xl mx-auto">
-            <div class="text-center mb-12">
-              <h1 class="text-4xl font-bold text-stone-900 dark:text-stone-100 mb-4">
-                <span class="tigrinya-text">ትምህርቲ ቋንቋ ትግርኛ</span> • Language Lessons
-              </h1>
-              <p class="text-xl text-stone-600 dark:text-stone-400">
-                Master Tigrinya with interactive lessons, from Ge'ez script to conversational fluency
-              </p>
+        <!-- Hero -->
+        <section class="bg-gradient-to-b from-amber-900 to-stone-800 text-white py-16 px-4">
+          <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-amber-800 bg-opacity-60 text-amber-200 px-4 py-1.5 rounded-full text-sm font-medium mb-5">
+              <i class="fas fa-graduation-cap"></i> ትምህርቲ ቋንቋ · Language Lessons
             </div>
-          </div>
-        </section>
-
-        <!-- Content Section -->
-        <section class="py-16 bg-white dark:bg-stone-900">
-          <div class="max-w-7xl mx-auto px-4">
-            <!-- Filters -->
-            <div class="bg-stone-50 dark:bg-stone-800 rounded-lg shadow-soft border border-stone-200 dark:border-stone-700 p-6 mb-8">
-              <div class="flex flex-wrap gap-4">
-                <select id="level-filter" class="px-4 py-2 border border-stone-300 dark:border-stone-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-white text-stone-900">
-                  <option value="">All Levels</option>
-                  <option value="beginner">Beginner</option>
-                  <option value="intermediate">Intermediate</option>
-                  <option value="advanced">Advanced</option>
-                </select>
-
-                <select id="type-filter" class="px-4 py-2 border border-stone-300 dark:border-stone-600 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-white text-stone-900">
-                  <option value="">All Types</option>
-                  <option value="geez_script">Ge'ez Script</option>
-                  <option value="audio">Audio Lessons</option>
-                  <option value="quiz">Quizzes</option>
-                  <option value="translation">Translation</option>
-                </select>
+            <h1 class="text-4xl lg:text-5xl font-bold mb-4">Learn Tigrinya</h1>
+            <p class="text-xl text-amber-100 max-w-2xl mx-auto mb-8">
+              12 structured lessons covering the Ge'ez script, vocabulary, grammar, and real-life conversation — from zero to intermediate.
+            </p>
+            <!-- Learning path pills -->
+            <div class="flex flex-wrap justify-center gap-3 text-sm">
+              <div class="bg-emerald-600 bg-opacity-80 px-4 py-2 rounded-full flex items-center gap-2">
+                <i class="fas fa-seedling"></i> Beginner — Lessons 1–7
               </div>
-            </div>
-
-            <!-- Lessons Grid -->
-            <div id="lessons-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div class="text-center py-8">
-                <i class="fas fa-spinner fa-spin text-4xl text-amber-600"></i>
-                <p class="mt-4 text-stone-600 dark:text-stone-400">Loading lessons...</p>
+              <div class="bg-amber-600 bg-opacity-80 px-4 py-2 rounded-full flex items-center gap-2">
+                <i class="fas fa-chart-line"></i> Intermediate — Lessons 8–12
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Footer -->
-        <footer class="bg-stone-900 text-stone-300 py-12">
-          <div class="max-w-7xl mx-auto px-4">
-            <div class="grid md:grid-cols-4 gap-8">
-              <div class="md:col-span-2">
-                <div class="flex items-center space-x-2 mb-4">
-                  <img src="/static/logo.svg" alt="TigriConnect Logo" class="w-10 h-10">
-                  <div>
-                    <div class="text-xl font-bold text-white">TigriConnect</div>
-                    <div class="text-sm text-stone-400">ትግሪኮነክት</div>
-                  </div>
-                </div>
-                <p class="text-stone-400 mb-4">
-                  Learn Tigrinya, explore culture, and connect with the global diaspora community. Free and accessible to all.
-                </p>
-                <div class="flex items-center gap-2 text-xs text-stone-400 mb-4">
-                  <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                  </svg>
-                  <span>A Ternafit.org Initiative</span>
-                </div>
-                <a href="mailto:connect@ternafit.org" class="inline-flex items-center gap-2 text-sm text-stone-400 hover:text-white transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                  </svg>
-                  connect@ternafit.org
-                </a>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Platform</h3>
-                <ul class="space-y-3">
-                  <li><a href="#/lessons" class="text-sm text-stone-400 hover:text-white transition">Learn Tigrinya</a></li>
-                  <li><a href="#/stories" class="text-sm text-stone-400 hover:text-white transition">Stories & Culture</a></li>
-                  <li><a href="#/community" class="text-sm text-stone-400 hover:text-white transition">Community</a></li>
-                  <li><a href="#/news" class="text-sm text-stone-400 hover:text-white transition">News</a></li>
-                </ul>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Ternafit Ecosystem</h3>
-                <ul class="space-y-3">
-                  <li><a href="https://ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Ternafit.org
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tutor.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tutor Platform
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tigray.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tigray Information
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                </ul>
-                <p class="mt-4 text-xs text-stone-500 leading-relaxed">
-                  Part of a network of platforms serving the Tigrinya-speaking community worldwide.
-                </p>
-              </div>
-            </div>
-            
-            <div class="border-t border-stone-800 mt-8 pt-8">
-              <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-stone-500">
-                  <p>&copy; 2026 Ternafit.org</p>
-                  <span class="hidden sm:inline">•</span>
-                  <p>All rights reserved</p>
-                </div>
-                <div class="flex items-center gap-2 text-sm text-stone-500">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
-                  </svg>
-                  <span>Built for the global Tigrinya community</span>
-                </div>
-              </div>
-            </div>
+        <!-- Why learn Tigrinya callout -->
+        <div class="bg-amber-50 border-b border-amber-200">
+          <div class="max-w-5xl mx-auto px-4 py-5 flex flex-wrap items-center justify-center gap-6 text-sm text-stone-700">
+            <div class="flex items-center gap-2"><i class="fas fa-users text-amber-600"></i> <span>Spoken by <strong>9+ million</strong> people worldwide</span></div>
+            <div class="flex items-center gap-2"><i class="fas fa-globe-africa text-amber-600"></i> <span>Official language of <strong>Eritrea</strong></span></div>
+            <div class="flex items-center gap-2"><i class="fas fa-star text-amber-600"></i> <span>Ancient <strong>Ge'ez script</strong> — one of the world's oldest alphabets</span></div>
+            <div class="flex items-center gap-2"><i class="fas fa-heart text-amber-600"></i> <span>Connect with your <strong>heritage & diaspora</strong></span></div>
           </div>
-        </footer>
+        </div>
+
+        <!-- Filters & Grid -->
+        <div class="max-w-6xl mx-auto px-4 py-10">
+
+          <!-- Level filters -->
+          <div class="flex flex-wrap gap-2 mb-8">
+            ${levels.map(l => `
+              <button onclick="app._filterLessons('${l.key}')"
+                class="lesson-level-btn flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition
+                  ${l.key === '' ? 'bg-amber-600 text-white' : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-50'}"
+                data-level="${l.key}">
+                <i class="fas ${l.icon} text-xs"></i> ${l.label}
+              </button>`).join('')}
+          </div>
+
+          <!-- Lessons grid (loaded async) -->
+          <div id="lessons-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${[1,2,3,4,5,6].map(() => `
+              <div class="bg-white rounded-xl border border-stone-200 p-5 animate-pulse">
+                <div class="h-4 bg-stone-200 rounded w-3/4 mb-3"></div>
+                <div class="h-3 bg-stone-100 rounded w-full mb-2"></div>
+                <div class="h-3 bg-stone-100 rounded w-2/3"></div>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        <!-- Ge'ez script teaser -->
+        <section class="bg-gradient-to-r from-stone-800 to-stone-900 text-white py-12 px-4">
+          <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-2xl font-bold mb-3">The Ge'ez Script — ፊደላት</h2>
+            <p class="text-stone-400 mb-6">One of the world's oldest alphabets, still in active use today. Each character represents a consonant-vowel combination.</p>
+            <div class="flex flex-wrap justify-center gap-3 tigrinya-text text-3xl text-amber-400">
+              ${['ሰ','ላ','ም','•','ት','ግ','ር','ኛ','•','ቋ','ን','ቋ'].map(c => `<span>${c}</span>`).join('')}
+            </div>
+            <p class="mt-4 text-stone-500 text-sm">ሰላም ትግርኛ ቋንቋ · Hello Tigrinya Language</p>
+          </div>
+        </section>
+
+        ${this.renderFooter()}
       </div>
     `;
   }
 
-  renderLessonDetail(id) {
-    return `
-      <div class="min-h-screen">
-        <!-- Hero Section -->
-        <section class="relative bg-gradient-to-b from-stone-50 to-white overflow-hidden py-12 px-4">
-          <!-- Subtle pattern overlay -->
-          <div
-            class="absolute inset-0 opacity-[0.03]"
-            style="background-image: radial-gradient(circle at 1px 1px, #78350f 1px, transparent 0); background-size: 24px 24px;"
-          ></div>
-
-          <div class="relative max-w-4xl mx-auto">
-            <div class="text-center mb-12">
-              <h1 class="text-4xl font-bold text-stone-900 mb-4">
-                <span class="tigrinya-text">ትምህርቲ</span> • Lesson
-              </h1>
-              <p class="text-xl text-stone-600">
-                Interactive Tigrinya language learning experience
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Content Section -->
-        <section class="py-16 bg-white">
-          <div class="max-w-4xl mx-auto px-4">
-            <div id="lesson-detail-container">
-              <div class="text-center py-8">
-                <i class="fas fa-spinner fa-spin text-4xl text-amber-600"></i>
-                <p class="mt-4 text-stone-600">Loading lesson...</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="bg-stone-900 text-stone-300 py-12">
-          <div class="max-w-7xl mx-auto px-4">
-            <div class="grid md:grid-cols-4 gap-8">
-              <div class="md:col-span-2">
-                <div class="flex items-center space-x-2 mb-4">
-                  <img src="/static/logo.svg" alt="TigriConnect Logo" class="w-10 h-10">
-                  <div>
-                    <div class="text-xl font-bold text-white">TigriConnect</div>
-                    <div class="text-sm text-stone-400">ትግሪኮነክት</div>
-                  </div>
-                </div>
-                <p class="text-stone-400 mb-4">
-                  Learn Tigrinya, explore culture, and connect with the global diaspora community. Free and accessible to all.
-                </p>
-                <div class="flex items-center gap-2 text-xs text-stone-400 mb-4">
-                  <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                  </svg>
-                  <span>A Ternafit.org Initiative</span>
-                </div>
-                <a href="mailto:connect@ternafit.org" class="inline-flex items-center gap-2 text-sm text-stone-400 hover:text-white transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                  </svg>
-                  connect@ternafit.org
-                </a>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Platform</h3>
-                <ul class="space-y-3">
-                  <li><a href="#/lessons" class="text-sm text-stone-400 hover:text-white transition">Learn Tigrinya</a></li>
-                  <li><a href="#/stories" class="text-sm text-stone-400 hover:text-white transition">Stories & Culture</a></li>
-                  <li><a href="#/community" class="text-sm text-stone-400 hover:text-white transition">Community</a></li>
-                  <li><a href="#/news" class="text-sm text-stone-400 hover:text-white transition">News</a></li>
-                </ul>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Ternafit Ecosystem</h3>
-                <ul class="space-y-3">
-                  <li><a href="https://ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Ternafit.org
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tutor.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tutor Platform
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tigray.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tigray Information
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                </ul>
-                <p class="mt-4 text-xs text-stone-500 leading-relaxed">
-                  Part of a network of platforms serving the Tigrinya-speaking community worldwide.
-                </p>
-              </div>
-            </div>
-            
-            <div class="border-t border-stone-800 mt-8 pt-8">
-              <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-stone-500">
-                  <p>&copy; 2026 Ternafit.org</p>
-                  <span class="hidden sm:inline">•</span>
-                  <p>All rights reserved</p>
-                </div>
-                <div class="flex items-center gap-2 text-sm text-stone-500">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
-                  </svg>
-                  <span>Built for the global Tigrinya community</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </footer>
-      </div>
-    `;
+  _filterLessons(level) {
+    document.querySelectorAll('.lesson-level-btn').forEach(btn => {
+      const active = btn.dataset.level === level;
+      btn.className = btn.className
+        .replace(/bg-amber-600 text-white|bg-white border border-stone-200 text-stone-600 hover:bg-stone-50/g, '').trim();
+      btn.classList.add(...(active ? ['bg-amber-600','text-white'] : ['bg-white','border','border-stone-200','text-stone-600','hover:bg-stone-50']));
+    });
+    // Re-load with filter
+    const url = level ? `/api/lessons?level=${level}` : '/api/lessons';
+    this._loadLessonsIntoGrid(url);
   }
 
   renderCommunity() {
     return `
-      <div class="min-h-screen">
-        <!-- Hero Section -->
-        <section class="relative bg-gradient-to-b from-stone-50 to-white overflow-hidden py-12 px-4">
-          <!-- Subtle pattern overlay -->
-          <div
-            class="absolute inset-0 opacity-[0.03]"
-            style="background-image: radial-gradient(circle at 1px 1px, #78350f 1px, transparent 0); background-size: 24px 24px;"
-          ></div>
+      <div class="min-h-screen bg-stone-50">
 
-          <div class="relative max-w-7xl mx-auto">
-            <div class="text-center mb-12">
-              <h1 class="text-4xl font-bold text-stone-900 mb-4">
-                <span class="tigrinya-text">ሕብረተሰብ</span> • Community Directory
-              </h1>
-              <p class="text-xl text-stone-600">
-                Connect with Tigrinya speakers around the world
-              </p>
+        <!-- Hero -->
+        <section class="bg-gradient-to-b from-stone-800 to-stone-900 text-white py-16 px-4">
+          <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-stone-700 text-stone-300 px-4 py-1.5 rounded-full text-sm mb-5">
+              <i class="fas fa-globe-africa"></i> ሕብረተሰብ · Global Diaspora
             </div>
+            <h1 class="text-4xl font-bold mb-4">The Tigrinya Diaspora</h1>
+            <p class="text-stone-300 text-xl max-w-2xl mx-auto">
+              Millions of Tigrinya speakers live across six continents. TigriConnect exists to keep this community connected — through language, culture, and shared story.
+            </p>
           </div>
         </section>
 
-        <!-- Content Section -->
-        <section class="py-16 bg-white">
-          <div class="max-w-7xl mx-auto px-4">
-            <!-- Filters -->
-            <div class="bg-stone-50 rounded-lg shadow-soft border border-stone-200 p-6 mb-8">
-              <div class="flex flex-wrap gap-4">
-                <button id="filter-all" class="px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition">
-                  All Members
-                </button>
-                <button id="filter-diaspora" class="px-4 py-2 bg-stone-200 text-stone-700 rounded-lg hover:bg-stone-300 transition">
-                  Diaspora Only
-              </button>
-                <button id="filter-local" class="px-4 py-2 bg-stone-200 text-stone-700 rounded-lg hover:bg-stone-300 transition">
-                  Local Members
-                </button>
-              </div>
-            </div>
-
-            <!-- Community Members Grid -->
-            <div id="community-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div class="text-center py-8">
-                <i class="fas fa-spinner fa-spin text-4xl text-amber-600"></i>
-                <p class="mt-4 text-stone-600">Loading community members...</p>
-              </div>
-            </div>
+        <!-- Diaspora fact strip -->
+        <div class="bg-amber-600 text-white">
+          <div class="max-w-6xl mx-auto px-4 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            <div><div class="text-2xl font-bold">9M+</div><div class="text-xs text-amber-100">Speakers globally</div></div>
+            <div><div class="text-2xl font-bold">50+</div><div class="text-xs text-amber-100">Countries</div></div>
+            <div><div class="text-2xl font-bold">1974</div><div class="text-xs text-amber-100">Years of written history</div></div>
+            <div><div class="text-2xl font-bold">2</div><div class="text-xs text-amber-100">Scripts (Ge'ez + Latin)</div></div>
           </div>
-        </section>
+        </div>
 
-        <!-- Footer -->
-        <footer class="bg-stone-900 text-stone-300 py-12">
-          <div class="max-w-7xl mx-auto px-4">
-            <div class="grid md:grid-cols-4 gap-8">
-              <div class="md:col-span-2">
-                <div class="flex items-center space-x-2 mb-4">
-                  <img src="/static/logo.svg" alt="TigriConnect Logo" class="w-10 h-10">
+        <div class="max-w-6xl mx-auto px-4 py-12 space-y-12">
+
+          <!-- Where we are section -->
+          <div>
+            <h2 class="text-2xl font-bold text-stone-900 mb-6 flex items-center gap-3">
+              <i class="fas fa-map-marker-alt text-amber-600"></i> Where the Diaspora Lives
+            </h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${[
+                { flag: '🇺🇸', country: 'United States', cities: 'Washington DC, Dallas, Atlanta, Minneapolis', est: '~180,000' },
+                { flag: '🇸🇦', country: 'Saudi Arabia', cities: 'Riyadh, Jeddah, Dammam', est: '~150,000' },
+                { flag: '🇸🇩', country: 'Sudan', cities: 'Khartoum, Port Sudan, Kassala', est: '~100,000' },
+                { flag: '🇩🇪', country: 'Germany', cities: 'Frankfurt, Berlin, Munich', est: '~40,000' },
+                { flag: '🇬🇧', country: 'United Kingdom', cities: 'London, Birmingham, Manchester', est: '~30,000' },
+                { flag: '🇮🇹', country: 'Italy', cities: 'Rome, Milan, Catania', est: '~20,000' },
+                { flag: '🇸🇪', country: 'Sweden', cities: 'Stockholm, Gothenburg', est: '~18,000' },
+                { flag: '🇨🇦', country: 'Canada', cities: 'Toronto, Ottawa, Vancouver', est: '~15,000' },
+                { flag: '🇦🇺', country: 'Australia', cities: 'Sydney, Melbourne, Adelaide', est: '~12,000' },
+              ].map(d => `
+                <div class="bg-white rounded-xl border border-stone-200 shadow-sm p-4 flex items-start gap-3">
+                  <div class="text-3xl">${d.flag}</div>
                   <div>
-                    <div class="text-xl font-bold text-white">TigriConnect</div>
-                    <div class="text-sm text-stone-400">ትግሪኮነክት</div>
+                    <div class="font-bold text-stone-900">${d.country} <span class="text-xs font-normal text-stone-400">(est. ${d.est})</span></div>
+                    <div class="text-sm text-stone-500 mt-0.5">${d.cities}</div>
                   </div>
-                </div>
-                <p class="text-stone-400 mb-4">
-                  Learn Tigrinya, explore culture, and connect with the global diaspora community. Free and accessible to all.
-                </p>
-                <div class="flex items-center gap-2 text-xs text-stone-400 mb-4">
-                  <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                  </svg>
-                  <span>A Ternafit.org Initiative</span>
-                </div>
-                <a href="mailto:connect@ternafit.org" class="inline-flex items-center gap-2 text-sm text-stone-400 hover:text-white transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                  </svg>
-                  connect@ternafit.org
-                </a>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Platform</h3>
-                <ul class="space-y-3">
-                  <li><a href="#/lessons" class="text-sm text-stone-400 hover:text-white transition">Learn Tigrinya</a></li>
-                  <li><a href="#/stories" class="text-sm text-stone-400 hover:text-white transition">Stories & Culture</a></li>
-                  <li><a href="#/community" class="text-sm text-stone-400 hover:text-white transition">Community</a></li>
-                  <li><a href="#/news" class="text-sm text-stone-400 hover:text-white transition">News</a></li>
-                </ul>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Ternafit Ecosystem</h3>
-                <ul class="space-y-3">
-                  <li><a href="https://ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Ternafit.org
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tutor.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tutor Platform
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tigray.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tigray Information
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                </ul>
-                <p class="mt-4 text-xs text-stone-500 leading-relaxed">
-                  Part of a network of platforms serving the Tigrinya-speaking community worldwide.
-                </p>
+                </div>`).join('')}
+            </div>
+          </div>
+
+          <!-- Community Members (loaded async) -->
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-2xl font-bold text-stone-900 flex items-center gap-3">
+                <i class="fas fa-users text-amber-600"></i> Community Members
+              </h2>
+              <div class="flex gap-2">
+                <button id="filter-all" onclick="app._filterCommunity('all')" class="community-filter px-3 py-1.5 bg-amber-600 text-white rounded-lg text-sm">All</button>
+                <button id="filter-diaspora" onclick="app._filterCommunity('diaspora')" class="community-filter px-3 py-1.5 bg-stone-200 text-stone-700 rounded-lg text-sm hover:bg-stone-300">Diaspora</button>
               </div>
             </div>
-            
-            <div class="border-t border-stone-800 mt-8 pt-8">
-              <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-stone-500">
-                  <p>&copy; 2026 Ternafit.org</p>
-                  <span class="hidden sm:inline">•</span>
-                  <p>All rights reserved</p>
-                </div>
-                <div class="flex items-center gap-2 text-sm text-stone-500">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
-                  </svg>
-                  <span>Built for the global Tigrinya community</span>
-                </div>
+            <div id="community-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div class="col-span-full text-center py-12 text-stone-400">
+                <i class="fas fa-spinner fa-spin text-3xl mb-3 block"></i>
+                Loading members...
               </div>
             </div>
           </div>
-        </footer>
+
+          <!-- How to get involved -->
+          <div class="bg-gradient-to-r from-amber-50 to-stone-50 rounded-2xl border border-amber-200 p-8">
+            <h2 class="text-2xl font-bold text-stone-900 mb-2">Be Part of the Community</h2>
+            <p class="text-stone-600 mb-6">Create a free account to join the directory, share your story, and connect with Tigrinya speakers worldwide.</p>
+            <div class="flex flex-wrap gap-3">
+              ${this.currentUser ? `
+                <a href="#/profile" class="inline-flex items-center gap-2 bg-amber-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-amber-700 transition">
+                  <i class="fas fa-user-edit"></i> Update Your Profile
+                </a>` : `
+                <a href="#/register" class="inline-flex items-center gap-2 bg-amber-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-amber-700 transition">
+                  <i class="fas fa-user-plus"></i> Join Free
+                </a>
+                <a href="#/login" class="inline-flex items-center gap-2 bg-white border border-stone-300 text-stone-700 px-5 py-2.5 rounded-lg font-semibold hover:bg-stone-50 transition">
+                  Sign In
+                </a>`}
+              <a href="#/volunteer" class="inline-flex items-center gap-2 bg-stone-800 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-stone-700 transition">
+                <i class="fas fa-hands-helping"></i> Volunteer
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        ${this.renderFooter()}
       </div>
     `;
+  }
+
+  _filterCommunity(type) {
+    document.querySelectorAll('.community-filter').forEach(btn => {
+      btn.className = btn.className.replace(/bg-amber-600 text-white|bg-stone-200 text-stone-700 hover:bg-stone-300/g, '').trim();
+      btn.classList.add(...(btn.id === `filter-${type}` ? ['bg-amber-600','text-white'] : ['bg-stone-200','text-stone-700','hover:bg-stone-300']));
+    });
   }
 
   renderNews() {
     return `
-      <div class="min-h-screen">
-        <!-- Hero Section -->
-        <section class="relative bg-gradient-to-b from-stone-50 to-white overflow-hidden py-12 px-4">
-          <!-- Subtle pattern overlay -->
-          <div
-            class="absolute inset-0 opacity-[0.03]"
-            style="background-image: radial-gradient(circle at 1px 1px, #78350f 1px, transparent 0); background-size: 24px 24px;"
-          ></div>
+      <div class="min-h-screen bg-stone-50">
 
-          <div class="relative max-w-7xl mx-auto">
-            <div class="text-center mb-12">
-              <h1 class="text-4xl font-bold text-stone-900 mb-4">
-                <span class="tigrinya-text">ዜና</span> • Community News
-              </h1>
-              <p class="text-xl text-stone-600">
-                Stay updated with the latest from the Tigrinya community
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Content Section -->
-        <section class="py-16 bg-white">
-          <div class="max-w-7xl mx-auto px-4">
-            <!-- News Grid -->
-            <div id="news-container" class="space-y-6">
-              <div class="text-center py-8">
-                <i class="fas fa-spinner fa-spin text-4xl text-amber-600"></i>
-                <p class="mt-4 text-stone-600">Loading news...</p>
+        <!-- Hero -->
+        <section class="bg-gradient-to-b from-stone-800 to-stone-900 text-white py-14 px-4">
+          <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-2 bg-stone-700 text-stone-300 px-4 py-1.5 rounded-full text-sm mb-4">
+                  <i class="fas fa-newspaper"></i> ዜና · Community News
+                </div>
+                <h1 class="text-4xl font-bold">Tigrinya World News</h1>
+                <p class="text-stone-400 mt-2">Eritrea, Ethiopia, and the global diaspora — curated for our community.</p>
               </div>
+              <a href="#/news-tip" class="shrink-0 inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-500 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition">
+                <i class="fas fa-lightbulb"></i> Submit a Tip
+              </a>
             </div>
           </div>
         </section>
 
-        <!-- Footer -->
-        <footer class="bg-stone-900 text-stone-300 py-12">
-          <div class="max-w-7xl mx-auto px-4">
-            <div class="grid md:grid-cols-4 gap-8">
-              <div class="md:col-span-2">
-                <div class="flex items-center space-x-2 mb-4">
-                  <img src="/static/logo.svg" alt="TigriConnect Logo" class="w-10 h-10">
+        <!-- Category tabs -->
+        <div class="bg-white border-b border-stone-200 sticky top-0 z-10">
+          <div class="max-w-5xl mx-auto px-4">
+            <div class="flex gap-1 overflow-x-auto py-3 scrollbar-hide">
+              ${['All','Politics','Diaspora','Culture','Human Rights','Sports','Economy','Religion'].map((cat, i) => `
+                <button onclick="app._filterNews('${cat}')"
+                  class="news-cat-btn shrink-0 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition
+                    ${i === 0 ? 'bg-stone-800 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}"
+                  data-cat="${cat}">
+                  ${cat}
+                </button>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 py-8">
+
+          <!-- Editorial notice -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-8 flex gap-3">
+            <i class="fas fa-info-circle text-amber-600 mt-0.5 shrink-0"></i>
+            <p class="text-sm text-stone-700">
+              News articles are submitted and reviewed by the TigriConnect editorial team. 
+              <a href="#/news-tip" class="text-amber-700 font-semibold underline">Submit a news tip</a> if you know something the community should hear about.
+            </p>
+          </div>
+
+          <!-- News grid -->
+          <div id="news-container" class="space-y-6">
+            <div class="text-center py-16 text-stone-400">
+              <i class="fas fa-spinner fa-spin text-4xl mb-4 block"></i>
+              Loading news...
+            </div>
+          </div>
+
+          <!-- External resources for now -->
+          <div class="mt-12 bg-white rounded-2xl border border-stone-200 shadow-sm p-8">
+            <h2 class="text-xl font-bold text-stone-900 mb-2 flex items-center gap-2">
+              <i class="fas fa-external-link-alt text-amber-600"></i> Trusted External Sources
+            </h2>
+            <p class="text-stone-500 text-sm mb-5">While our editorial team builds up local coverage, these are trusted sources covering Eritrea, Ethiopia, and the diaspora:</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${[
+                { name: 'Asmarino.com', desc: 'Independent Eritrean news & commentary', url: 'https://asmarino.com' },
+                { name: 'Awate.com', desc: 'Analysis & news on Eritrea and the Horn', url: 'https://awate.com' },
+                { name: 'Shabait.com', desc: 'Eritrean government news (official)', url: 'https://shabait.com' },
+                { name: 'Tigrai Online', desc: 'News from Tigray and the region', url: 'https://tigraionline.com' },
+                { name: 'Horn of Africa Hub', desc: 'Regional news aggregator', url: 'https://hornofafricahub.com' },
+                { name: 'Africa News — Eritrea', desc: 'Pan-African Eritrea coverage', url: 'https://www.africanews.com/tag/eritrea/' },
+              ].map(s => `
+                <a href="${s.url}" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-between p-3 border border-stone-200 rounded-lg hover:bg-stone-50 transition group">
                   <div>
-                    <div class="text-xl font-bold text-white">TigriConnect</div>
-                    <div class="text-sm text-stone-400">ትግሪኮነክት</div>
+                    <div class="font-semibold text-stone-900 text-sm group-hover:text-amber-700">${s.name}</div>
+                    <div class="text-xs text-stone-500">${s.desc}</div>
                   </div>
-                </div>
-                <p class="text-stone-400 mb-4">
-                  Learn Tigrinya, explore culture, and connect with the global diaspora community. Free and accessible to all.
-                </p>
-                <div class="flex items-center gap-2 text-xs text-stone-400 mb-4">
-                  <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                  </svg>
-                  <span>A Ternafit.org Initiative</span>
-                </div>
-                <a href="mailto:connect@ternafit.org" class="inline-flex items-center gap-2 text-sm text-stone-400 hover:text-white transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                  </svg>
-                  connect@ternafit.org
-                </a>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Platform</h3>
-                <ul class="space-y-3">
-                  <li><a href="#/lessons" class="text-sm text-stone-400 hover:text-white transition">Learn Tigrinya</a></li>
-                  <li><a href="#/stories" class="text-sm text-stone-400 hover:text-white transition">Stories & Culture</a></li>
-                  <li><a href="#/community" class="text-sm text-stone-400 hover:text-white transition">Community</a></li>
-                  <li><a href="#/news" class="text-sm text-stone-400 hover:text-white transition">News</a></li>
-                </ul>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Ternafit Ecosystem</h3>
-                <ul class="space-y-3">
-                  <li><a href="https://ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Ternafit.org
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tutor.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tutor Platform
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tigray.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tigray Information
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                </ul>
-                <p class="mt-4 text-xs text-stone-500 leading-relaxed">
-                  Part of a network of platforms serving the Tigrinya-speaking community worldwide.
-                </p>
-              </div>
-            </div>
-            
-            <div class="border-t border-stone-800 mt-8 pt-8">
-              <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-stone-500">
-                  <p>&copy; 2026 Ternafit.org</p>
-                  <span class="hidden sm:inline">•</span>
-                  <p>All rights reserved</p>
-                </div>
-                <div class="flex items-center gap-2 text-sm text-stone-500">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
-                  </svg>
-                  <span>Built for the global Tigrinya community</span>
-                </div>
-              </div>
+                  <i class="fas fa-external-link-alt text-stone-300 group-hover:text-amber-600 text-xs shrink-0 ml-2"></i>
+                </a>`).join('')}
             </div>
           </div>
-        </footer>
+        </div>
+
+        ${this.renderFooter()}
       </div>
     `;
   }
 
-  renderNewsDetail(id) {
-    return `
-      <div class="min-h-screen">
-        <!-- Hero Section -->
-        <section class="relative bg-gradient-to-b from-stone-50 to-white overflow-hidden py-12 px-4">
-          <!-- Subtle pattern overlay -->
-          <div
-            class="absolute inset-0 opacity-[0.03]"
-            style="background-image: radial-gradient(circle at 1px 1px, #78350f 1px, transparent 0); background-size: 24px 24px;"
-          ></div>
-
-          <div class="relative max-w-4xl mx-auto">
-            <div class="text-center mb-12">
-              <h1 class="text-4xl font-bold text-stone-900 mb-4">
-                <span class="tigrinya-text">ዜና</span> • News Article
-              </h1>
-              <p class="text-xl text-stone-600">
-                Community news and updates
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Content Section -->
-        <section class="py-16 bg-white">
-          <div class="max-w-4xl mx-auto px-4">
-            <div id="news-detail-container">
-              <div class="text-center py-8">
-                <i class="fas fa-spinner fa-spin text-4xl text-amber-600"></i>
-                <p class="mt-4 text-stone-600">Loading news...</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="bg-stone-900 text-stone-300 py-12">
-          <div class="max-w-7xl mx-auto px-4">
-            <div class="grid md:grid-cols-4 gap-8">
-              <div class="md:col-span-2">
-                <div class="flex items-center space-x-2 mb-4">
-                  <img src="/static/logo.svg" alt="TigriConnect Logo" class="w-10 h-10">
-                  <div>
-                    <div class="text-xl font-bold text-white">TigriConnect</div>
-                    <div class="text-sm text-stone-400">ትግሪኮነክት</div>
-                  </div>
-                </div>
-                <p class="text-stone-400 mb-4">
-                  Learn Tigrinya, explore culture, and connect with the global diaspora community. Free and accessible to all.
-                </p>
-                <div class="flex items-center gap-2 text-xs text-stone-400 mb-4">
-                  <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                  </svg>
-                  <span>A Ternafit.org Initiative</span>
-                </div>
-                <a href="mailto:connect@ternafit.org" class="inline-flex items-center gap-2 text-sm text-stone-400 hover:text-white transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                  </svg>
-                  connect@ternafit.org
-                </a>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Platform</h3>
-                <ul class="space-y-3">
-                  <li><a href="#/lessons" class="text-sm text-stone-400 hover:text-white transition">Learn Tigrinya</a></li>
-                  <li><a href="#/stories" class="text-sm text-stone-400 hover:text-white transition">Stories & Culture</a></li>
-                  <li><a href="#/community" class="text-sm text-stone-400 hover:text-white transition">Community</a></li>
-                  <li><a href="#/news" class="text-sm text-stone-400 hover:text-white transition">News</a></li>
-                </ul>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Ternafit Ecosystem</h3>
-                <ul class="space-y-3">
-                  <li><a href="https://ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Ternafit.org
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tutor.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tutor Platform
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tigray.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tigray Information
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                </ul>
-                <p class="mt-4 text-xs text-stone-500 leading-relaxed">
-                  Part of a network of platforms serving the Tigrinya-speaking community worldwide.
-                </p>
-              </div>
-            </div>
-            
-            <div class="border-t border-stone-800 mt-8 pt-8">
-              <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-stone-500">
-                  <p>&copy; 2026 Ternafit.org</p>
-                  <span class="hidden sm:inline">•</span>
-                  <p>All rights reserved</p>
-                </div>
-                <div class="flex items-center gap-2 text-sm text-stone-500">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
-                  </svg>
-                  <span>Built for the global Tigrinya community</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </footer>
-      </div>
-    `;
+  _filterNews(cat) {
+    document.querySelectorAll('.news-cat-btn').forEach(btn => {
+      const active = btn.dataset.cat === cat;
+      btn.className = btn.className.replace(/bg-stone-800 text-white|bg-stone-100 text-stone-600 hover:bg-stone-200/g, '').trim();
+      btn.classList.add(...(active ? ['bg-stone-800','text-white'] : ['bg-stone-100','text-stone-600','hover:bg-stone-200']));
+    });
   }
 
   renderStories() {
@@ -1518,90 +1394,7 @@ class TigriConnect {
           </div>
         </section>
 
-        <!-- Footer -->
-        <footer class="bg-stone-900 text-stone-300 py-12">
-          <div class="max-w-7xl mx-auto px-4">
-            <div class="grid md:grid-cols-4 gap-8">
-              <div class="md:col-span-2">
-                <div class="flex items-center space-x-2 mb-4">
-                  <img src="/static/logo.svg" alt="TigriConnect Logo" class="w-10 h-10">
-                  <div>
-                    <div class="text-xl font-bold text-white">TigriConnect</div>
-                    <div class="text-sm text-stone-400">ትግሪኮነክት</div>
-                  </div>
-                </div>
-                <p class="text-stone-400 mb-4">
-                  Learn Tigrinya, explore culture, and connect with the global diaspora community. Free and accessible to all.
-                </p>
-                <div class="flex items-center gap-2 text-xs text-stone-400 mb-4">
-                  <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                  </svg>
-                  <span>A Ternafit.org Initiative</span>
-                </div>
-                <a href="mailto:connect@ternafit.org" class="inline-flex items-center gap-2 text-sm text-stone-400 hover:text-white transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                  </svg>
-                  connect@ternafit.org
-                </a>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Platform</h3>
-                <ul class="space-y-3">
-                  <li><a href="#/lessons" class="text-sm text-stone-400 hover:text-white transition">Learn Tigrinya</a></li>
-                  <li><a href="#/stories" class="text-sm text-stone-400 hover:text-white transition">Stories & Culture</a></li>
-                  <li><a href="#/community" class="text-sm text-stone-400 hover:text-white transition">Community</a></li>
-                  <li><a href="#/news" class="text-sm text-stone-400 hover:text-white transition">News</a></li>
-                </ul>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Ternafit Ecosystem</h3>
-                <ul class="space-y-3">
-                  <li><a href="https://ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Ternafit.org
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tutor.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tutor Platform
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tigray.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tigray Information
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                </ul>
-                <p class="mt-4 text-xs text-stone-500 leading-relaxed">
-                  Part of a network of platforms serving the Tigrinya-speaking community worldwide.
-                </p>
-              </div>
-            </div>
-            
-            <div class="border-t border-stone-800 mt-8 pt-8">
-              <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-stone-500">
-                  <p>&copy; 2026 Ternafit.org</p>
-                  <span class="hidden sm:inline">•</span>
-                  <p>All rights reserved</p>
-                </div>
-                <div class="flex items-center gap-2 text-sm text-stone-500">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
-                  </svg>
-                  <span>Built for the global Tigrinya community</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </footer>
+        ${this.renderFooter()}
       </div>
     `;
   }
@@ -1641,90 +1434,7 @@ class TigriConnect {
           </div>
         </section>
 
-        <!-- Footer -->
-        <footer class="bg-stone-900 text-stone-300 py-12">
-          <div class="max-w-7xl mx-auto px-4">
-            <div class="grid md:grid-cols-4 gap-8">
-              <div class="md:col-span-2">
-                <div class="flex items-center space-x-2 mb-4">
-                  <img src="/static/logo.svg" alt="TigriConnect Logo" class="w-10 h-10">
-                  <div>
-                    <div class="text-xl font-bold text-white">TigriConnect</div>
-                    <div class="text-sm text-stone-400">ትግሪኮነክት</div>
-                  </div>
-                </div>
-                <p class="text-stone-400 mb-4">
-                  Learn Tigrinya, explore culture, and connect with the global diaspora community. Free and accessible to all.
-                </p>
-                <div class="flex items-center gap-2 text-xs text-stone-400 mb-4">
-                  <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                  </svg>
-                  <span>A Ternafit.org Initiative</span>
-                </div>
-                <a href="mailto:connect@ternafit.org" class="inline-flex items-center gap-2 text-sm text-stone-400 hover:text-white transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                  </svg>
-                  connect@ternafit.org
-                </a>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Platform</h3>
-                <ul class="space-y-3">
-                  <li><a href="#/lessons" class="text-sm text-stone-400 hover:text-white transition">Learn Tigrinya</a></li>
-                  <li><a href="#/stories" class="text-sm text-stone-400 hover:text-white transition">Stories & Culture</a></li>
-                  <li><a href="#/community" class="text-sm text-stone-400 hover:text-white transition">Community</a></li>
-                  <li><a href="#/news" class="text-sm text-stone-400 hover:text-white transition">News</a></li>
-                </ul>
-              </div>
-              
-              <div>
-                <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Ternafit Ecosystem</h3>
-                <ul class="space-y-3">
-                  <li><a href="https://ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Ternafit.org
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tutor.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tutor Platform
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                  <li><a href="https://tigray.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                    Tigray Information
-                    <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                  </a></li>
-                </ul>
-                <p class="mt-4 text-xs text-stone-500 leading-relaxed">
-                  Part of a network of platforms serving the Tigrinya-speaking community worldwide.
-                </p>
-              </div>
-            </div>
-            
-            <div class="border-t border-stone-800 mt-8 pt-8">
-              <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-stone-500">
-                  <p>&copy; 2026 Ternafit.org</p>
-                  <span class="hidden sm:inline">•</span>
-                  <p>All rights reserved</p>
-                </div>
-                <div class="flex items-center gap-2 text-sm text-stone-500">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
-                  </svg>
-                  <span>Built for the global Tigrinya community</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </footer>
+        ${this.renderFooter()}
       </div>
     `;
   }
@@ -1845,90 +1555,7 @@ class TigriConnect {
         </div>
       </div>
 
-      <!-- Footer -->
-      <footer class="bg-stone-900 text-stone-300 py-12">
-        <div class="max-w-7xl mx-auto px-4">
-          <div class="grid md:grid-cols-4 gap-8">
-            <div class="md:col-span-2">
-              <div class="flex items-center space-x-2 mb-4">
-                <img src="/static/logo.svg" alt="TigriConnect Logo" class="w-10 h-10">
-                <div>
-                  <div class="text-xl font-bold text-white">TigriConnect</div>
-                  <div class="text-sm text-stone-400">ትግሪኮነክት</div>
-                </div>
-              </div>
-              <p class="text-stone-400 mb-4">
-                Learn Tigrinya, explore culture, and connect with the global diaspora community. Free and accessible to all.
-              </p>
-              <div class="flex items-center gap-2 text-xs text-stone-400 mb-4">
-                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                </svg>
-                <span>A Ternafit.org Initiative</span>
-              </div>
-              <a href="mailto:connect@ternafit.org" class="inline-flex items-center gap-2 text-sm text-stone-400 hover:text-white transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                </svg>
-                connect@ternafit.org
-              </a>
-            </div>
-            
-            <div>
-              <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Platform</h3>
-              <ul class="space-y-3">
-                <li><a href="#/lessons" class="text-sm text-stone-400 hover:text-white transition">Learn Tigrinya</a></li>
-                <li><a href="#/stories" class="text-sm text-stone-400 hover:text-white transition">Stories & Culture</a></li>
-                <li><a href="#/community" class="text-sm text-stone-400 hover:text-white transition">Community</a></li>
-                <li><a href="#/news" class="text-sm text-stone-400 hover:text-white transition">News</a></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Ternafit Ecosystem</h3>
-              <ul class="space-y-3">
-                <li><a href="https://ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                  Ternafit.org
-                  <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                  </svg>
-                </a></li>
-                <li><a href="https://tutor.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                  Tutor Platform
-                  <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                  </svg>
-                </a></li>
-                <li><a href="https://tigray.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                  Tigray Information
-                  <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                  </svg>
-                </a></li>
-              </ul>
-              <p class="mt-4 text-xs text-stone-500 leading-relaxed">
-                Part of a network of platforms serving the Tigrinya-speaking community worldwide.
-              </p>
-            </div>
-          </div>
-          
-          <div class="border-t border-stone-800 mt-8 pt-8">
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-              <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-stone-500">
-                <p>&copy; 2026 Ternafit.org</p>
-                <span class="hidden sm:inline">•</span>
-                <p>All rights reserved</p>
-              </div>
-              <div class="flex items-center gap-2 text-sm text-stone-500">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
-                </svg>
-                <span>Built for the global Tigrinya community</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
+      ${this.renderFooter()}
     `;
   }
 
@@ -2051,6 +1678,634 @@ class TigriConnect {
       </div>
       ${this.renderFooter()}
     `;
+  }
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  RESOURCE HUB
+  // ══════════════════════════════════════════════════════════════════════
+  async renderResources() {
+    const categories = [
+      { key: 'all',            label: 'All',              icon: 'fa-th-large' },
+      { key: 'language_tools', label: 'Language Tools',   icon: 'fa-language' },
+      { key: 'legal',          label: 'Legal & Rights',   icon: 'fa-balance-scale' },
+      { key: 'health',         label: 'Health',           icon: 'fa-heartbeat' },
+      { key: 'education',      label: 'Education',        icon: 'fa-graduation-cap' },
+      { key: 'diaspora_orgs',  label: 'Diaspora Orgs',   icon: 'fa-globe' },
+      { key: 'media',          label: 'Media',            icon: 'fa-newspaper' },
+      { key: 'culture',        label: 'Culture',          icon: 'fa-drum' },
+      { key: 'business',       label: 'Business',         icon: 'fa-briefcase' },
+    ];
+
+    let resources = [];
+    try {
+      const res = await axios.get('/api/resources');
+      resources = res.data?.resources || [];
+    } catch (e) { /* show empty state */ }
+
+    const renderCard = r => `
+      <div class="bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow p-5 flex flex-col gap-3" data-cat="${r.category}">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap mb-1">
+              ${r.is_verified ? '<span class="inline-flex items-center gap-1 text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full px-2 py-0.5"><i class="fas fa-check-circle text-xs"></i> Verified</span>' : '<span class="text-xs bg-stone-100 text-stone-500 rounded-full px-2 py-0.5">Community</span>'}
+            </div>
+            <h3 class="font-semibold text-stone-900 text-base leading-snug">${r.title}</h3>
+          </div>
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer"
+             class="shrink-0 bg-amber-600 text-white text-xs px-3 py-1.5 rounded-lg hover:bg-amber-700 transition flex items-center gap-1">
+            <i class="fas fa-external-link-alt text-xs"></i> Visit
+          </a>
+        </div>
+        <p class="text-stone-600 text-sm leading-relaxed">${r.description || ''}</p>
+        <div class="flex items-center justify-between mt-auto pt-2 border-t border-stone-100">
+          <span class="text-xs text-stone-400 capitalize">${(r.category || '').replace(/_/g, ' ')}${r.country ? ' · ' + r.country : ''}</span>
+          <button onclick="app._upvoteResource(${r.id}, this)" class="text-xs text-stone-400 hover:text-amber-600 flex items-center gap-1 transition">
+            <i class="fas fa-thumbs-up"></i> <span>${r.upvotes || 0}</span>
+          </button>
+        </div>
+      </div>`;
+
+    const grouped = {};
+    resources.forEach(r => {
+      if (!grouped[r.category]) grouped[r.category] = [];
+      grouped[r.category].push(r);
+    });
+
+    return `
+      <div class="min-h-screen bg-stone-50">
+        <!-- Header -->
+        <section class="bg-gradient-to-b from-amber-900 to-stone-800 text-white py-14 px-4">
+          <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-amber-800 bg-opacity-60 text-amber-200 px-4 py-1.5 rounded-full text-sm font-medium mb-5">
+              <i class="fas fa-archive"></i> ጸጋታት · Resource Hub
+            </div>
+            <h1 class="text-4xl font-bold mb-3">Community Resource Hub</h1>
+            <p class="text-amber-100 text-lg max-w-2xl mx-auto">Curated tools, services, and organisations for the global Tigrinya-speaking community.</p>
+            ${this.currentUser ? `
+            <button onclick="app._showResourceSubmitForm()"
+              class="mt-6 inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-white font-semibold px-5 py-2.5 rounded-lg transition">
+              <i class="fas fa-plus"></i> Submit a Resource
+            </button>` : `
+            <p class="mt-4 text-amber-300 text-sm"><a href="#/login" class="underline">Sign in</a> to submit a resource.</p>`}
+          </div>
+        </section>
+
+        <!-- Category Tabs -->
+        <div class="sticky top-0 z-20 bg-white border-b border-stone-200 shadow-sm">
+          <div class="max-w-6xl mx-auto px-4">
+            <div class="flex gap-1 overflow-x-auto py-3 scrollbar-hide">
+              ${categories.map(cat => `
+                <button onclick="app._switchResourceCat('${cat.key}')"
+                  class="resource-tab shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition whitespace-nowrap
+                    ${cat.key === 'all' ? 'bg-amber-600 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}"
+                  data-cat="${cat.key}">
+                  <i class="fas ${cat.icon} text-xs"></i> ${cat.label}
+                </button>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="max-w-6xl mx-auto px-4 py-10">
+          ${resources.length === 0 ? `
+            <div class="text-center py-20 text-stone-400">
+              <i class="fas fa-inbox text-5xl mb-4 block"></i>
+              <p class="text-lg">No resources yet — be the first to submit one!</p>
+            </div>` : `
+            <div id="resource-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${resources.map(renderCard).join('')}
+            </div>
+            <p id="resource-empty" class="hidden text-center py-16 text-stone-400 text-lg">No resources in this category yet.</p>`}
+        </div>
+
+        ${this.renderFooter()}
+      </div>
+
+      <!-- Submit Resource Modal (hidden) -->
+      <div id="resource-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold text-stone-900">Submit a Resource</h2>
+            <button onclick="document.getElementById('resource-modal').classList.add('hidden')" class="text-stone-400 hover:text-stone-600 text-2xl leading-none">&times;</button>
+          </div>
+          <form id="resource-form" onsubmit="app._submitResource(event)" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-stone-700 mb-1">Title *</label>
+              <input name="title" required placeholder="e.g. Keyman Tigrinya Keyboard"
+                class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-stone-700 mb-1">URL *</label>
+              <input name="url" type="url" required placeholder="https://"
+                class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-stone-700 mb-1">Description *</label>
+              <textarea name="description" required rows="2" placeholder="Brief description of what this resource offers"
+                class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-stone-700 mb-1">Category *</label>
+              <select name="category" required class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                <option value="">Select category…</option>
+                <option value="language_tools">Language Tools</option>
+                <option value="legal">Legal &amp; Rights</option>
+                <option value="health">Health</option>
+                <option value="education">Education</option>
+                <option value="diaspora_orgs">Diaspora Organisations</option>
+                <option value="media">Media</option>
+                <option value="culture">Culture</option>
+                <option value="business">Business</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-stone-700 mb-1">Country (optional)</label>
+              <input name="country" placeholder="e.g. US, UK, AU"
+                class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+            </div>
+            <button type="submit" class="w-full bg-amber-600 text-white py-2.5 rounded-lg font-semibold hover:bg-amber-700 transition">
+              Submit for Review
+            </button>
+          </form>
+        </div>
+      </div>`;
+  }
+
+  _switchResourceCat(key) {
+    // Update tab styles
+    document.querySelectorAll('.resource-tab').forEach(btn => {
+      const active = btn.dataset.cat === key;
+      btn.className = btn.className
+        .replace(/bg-amber-600 text-white|bg-stone-100 text-stone-600 hover:bg-stone-200/g, '')
+        .trim();
+      btn.classList.add(...(active
+        ? ['bg-amber-600', 'text-white']
+        : ['bg-stone-100', 'text-stone-600', 'hover:bg-stone-200']));
+    });
+    // Filter cards
+    const cards = document.querySelectorAll('#resource-grid > div[data-cat]');
+    let visible = 0;
+    cards.forEach(card => {
+      const show = key === 'all' || card.dataset.cat === key;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    const empty = document.getElementById('resource-empty');
+    if (empty) empty.classList.toggle('hidden', visible > 0);
+  }
+
+  _showResourceSubmitForm() {
+    const modal = document.getElementById('resource-modal');
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  async _submitResource(e) {
+    e.preventDefault();
+    if (!this.currentUser) { this.showNotification('Please sign in first.', 'error'); return; }
+    const form = e.target;
+    const data = {
+      title:       form.title.value.trim(),
+      url:         form.url.value.trim(),
+      description: form.description.value.trim(),
+      category:    form.category.value,
+      country:     form.country.value.trim() || null,
+    };
+    try {
+      await axios.post('/api/resources', data, {
+        headers: { Authorization: `Bearer ${this.token}` }
+      });
+      document.getElementById('resource-modal').classList.add('hidden');
+      form.reset();
+      this.showNotification('Resource submitted — thank you! It will appear after review.', 'success');
+    } catch (err) {
+      this.showNotification(err.response?.data?.error || 'Failed to submit resource.', 'error');
+    }
+  }
+
+  async _upvoteResource(id, btn) {
+    if (!this.currentUser) { this.showNotification('Sign in to upvote resources.', 'error'); return; }
+    try {
+      const res = await axios.post(`/api/resources/${id}/upvote`, {}, {
+        headers: { Authorization: `Bearer ${this.token}` }
+      });
+      const span = btn.querySelector('span');
+      if (span) span.textContent = res.data.upvotes ?? (parseInt(span.textContent) + 1);
+    } catch (e) { /* silent */ }
+  }
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  PHRASEBOOK
+  // ══════════════════════════════════════════════════════════════════════
+  renderPhrasebook() {
+    const sections = [
+      { title: 'Greetings · ሰላምታ', icon: 'fa-hand-wave', phrases: [
+        { ti: 'ሰላም',              tr: 'Selam',              en: 'Hello / Peace' },
+        { ti: 'ከመይ ኣለኻ?',        tr: 'Kemey alekha?',      en: 'How are you? (to m)' },
+        { ti: 'ከመይ ኣለኺ?',        tr: 'Kemey alekhi?',      en: 'How are you? (to f)' },
+        { ti: 'ጽቡቕ ኣለኹ',         tr: 'Tsbuq alekhu',       en: 'I am fine' },
+        { ti: 'ምስጋና',             tr: 'Misgana',            en: 'Thank you' },
+        { ti: 'ይቕሬታ',            tr: 'Yiqreta',            en: 'Sorry / Excuse me' },
+        { ti: 'ሕያው ኩን',          tr: 'Hiyaw kun',          en: 'Goodbye (stay well)' },
+      ]},
+      { title: 'Introductions · ምቕራብ ርእሰ-ብርእሲ', icon: 'fa-user', phrases: [
+        { ti: 'ስመይ ... እዩ',       tr: 'Ismey … eyu',        en: 'My name is …' },
+        { ti: 'ካበይ ኢኻ?',         tr: 'Kabeyi ikha?',       en: 'Where are you from?' },
+        { ti: 'ካብ ኤርትራ እየ',      tr: 'Kab Eritrea eye',    en: 'I am from Eritrea' },
+        { ti: 'ትግርኛ ትዛረብ ዶ?',    tr: 'Tigrinya tzareb do?',en: 'Do you speak Tigrinya?' },
+        { ti: 'ቁሩብ ትግርኛ እፈልጥ',  tr: 'Qurub Tigrinya efelt',en: 'I know a little Tigrinya' },
+      ]},
+      { title: 'Food & Drink · መግቢ', icon: 'fa-utensils', phrases: [
+        { ti: 'ጥዑም እዩ',           tr: 'Tsuem eyu',          en: 'It is delicious' },
+        { ti: 'ዳቦ',               tr: 'Dabo',               en: 'Bread' },
+        { ti: 'ሽሮ',               tr: 'Shiro',              en: 'Chickpea stew' },
+        { ti: 'ጽጌ',               tr: 'Tsige',              en: 'Tea' },
+        { ti: 'ማይ ደሊ ኢኻ?',       tr: 'May deli ikha?',     en: 'Do you want water?' },
+        { ti: 'ጽጉዕ ዝበለ',         tr: 'Tsigue zbele',       en: 'I am full / satisfied' },
+      ]},
+      { title: 'Emergency · ህጹጽ', icon: 'fa-ambulance', phrases: [
+        { ti: 'ሓግዙኒ!',           tr: 'Hagzuni!',           en: 'Help me!' },
+        { ti: 'ሓኪም ደሊ ኢኻ',       tr: 'Hakim deli ikha',    en: 'I need a doctor' },
+        { ti: 'ፖሊስ ጸዋዕ',          tr: 'Polis tsewaw',       en: 'Call the police' },
+        { ti: 'ሆስፒታል ናበይ እዩ?',   tr: 'Hospital nabey eyu?',en: 'Where is the hospital?' },
+      ]},
+      { title: 'Travel · ጉዕዞ', icon: 'fa-plane', phrases: [
+        { ti: 'ናበይ ትኸይድ?',       tr: 'Nabey tkheyd?',      en: 'Where are you going?' },
+        { ti: 'ባቡር ምዓት ይምጻእ?',   tr: 'Babur mueat yimtsae?',en: 'When does the train come?' },
+        { ti: 'ክሳብ ክንደይ እዩ?',    tr: 'Kisab kindey eyu?',  en: 'How much is it?' },
+        { ti: 'ካርታ ኣለካ ዶ?',      tr: 'Karta aleka do?',    en: 'Do you have a map?' },
+      ]},
+      { title: 'Numbers · ቁጽርታት', icon: 'fa-sort-numeric-up', phrases: [
+        { ti: 'ሓደ',    tr: 'Hade',   en: 'One' },
+        { ti: 'ክልተ',   tr: 'Kilte',  en: 'Two' },
+        { ti: 'ሰለስተ',  tr: 'Seleste',en: 'Three' },
+        { ti: 'ኣርባዕተ', tr: 'Arbaete',en: 'Four' },
+        { ti: 'ሓሙሽተ',  tr: 'Hamushte',en: 'Five' },
+        { ti: 'ሽድሽተ',  tr: 'Shidishte',en: 'Six' },
+        { ti: 'ሸውዓተ',  tr: 'Shewate',en: 'Seven' },
+        { ti: 'ሸሞንተ',  tr: 'Shemonte',en: 'Eight' },
+        { ti: 'ትሽዓተ',  tr: 'Tishate',en: 'Nine' },
+        { ti: 'ዓሰርተ',  tr: 'Aserte', en: 'Ten' },
+      ]},
+    ];
+
+    return `
+      <div class="min-h-screen bg-stone-50">
+        <section class="bg-gradient-to-b from-amber-900 to-stone-800 text-white py-14 px-4">
+          <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-amber-800 bg-opacity-60 text-amber-200 px-4 py-1.5 rounded-full text-sm font-medium mb-5">
+              <i class="fas fa-book-open"></i> ሓረጋት · Phrasebook
+            </div>
+            <h1 class="text-4xl font-bold mb-3">Tigrinya Phrasebook</h1>
+            <p class="text-amber-100 text-lg">Essential phrases for everyday use — with Ge'ez script, romanisation, and English.</p>
+            <button onclick="window.print()" class="mt-5 inline-flex items-center gap-2 bg-white bg-opacity-10 hover:bg-opacity-20 border border-white border-opacity-30 text-white px-4 py-2 rounded-lg text-sm transition">
+              <i class="fas fa-print"></i> Print / Save as PDF
+            </button>
+          </div>
+        </section>
+
+        <div class="max-w-4xl mx-auto px-4 py-10 space-y-10">
+          ${sections.map(sec => `
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+              <div class="bg-stone-50 border-b border-stone-200 px-6 py-4 flex items-center gap-3">
+                <i class="fas ${sec.icon} text-amber-600 text-lg"></i>
+                <h2 class="text-lg font-bold text-stone-900">${sec.title}</h2>
+              </div>
+              <div class="divide-y divide-stone-100">
+                ${sec.phrases.map(p => `
+                  <div class="px-6 py-4 grid grid-cols-3 gap-4 hover:bg-stone-50 transition">
+                    <div class="tigrinya-text text-xl font-bold text-stone-900">${p.ti}</div>
+                    <div class="text-amber-700 italic text-sm self-center">${p.tr}</div>
+                    <div class="text-stone-600 text-sm self-center">${p.en}</div>
+                  </div>`).join('')}
+              </div>
+            </div>`).join('')}
+        </div>
+
+        ${this.renderFooter()}
+      </div>`;
+  }
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  ABOUT PAGE
+  // ══════════════════════════════════════════════════════════════════════
+  renderAbout() {
+    return `
+      <div class="min-h-screen bg-stone-50">
+        <section class="bg-gradient-to-b from-amber-900 to-stone-800 text-white py-16 px-4">
+          <div class="max-w-3xl mx-auto text-center">
+            <h1 class="text-4xl font-bold mb-4">About TigriConnect</h1>
+            <p class="text-amber-100 text-xl">Preserving language. Connecting community. Empowering the diaspora.</p>
+          </div>
+        </section>
+
+        <div class="max-w-3xl mx-auto px-4 py-12 space-y-10">
+
+          <!-- Mission -->
+          <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8">
+            <h2 class="text-2xl font-bold text-stone-900 mb-4 flex items-center gap-3">
+              <i class="fas fa-heart text-amber-600"></i> Our Mission
+            </h2>
+            <p class="text-stone-700 leading-relaxed text-lg">
+              TigriConnect is a free, community-powered platform for the global Tigrinya-speaking diaspora.
+              We believe that language is the heartbeat of culture — and that preserving Tigrinya for future
+              generations requires both digital tools and a living community of speakers, learners, and storytellers.
+            </p>
+            <p class="text-stone-700 leading-relaxed mt-4">
+              Built by and for the diaspora, TigriConnect offers interactive lessons, cultural stories, curated
+              resources, and a diaspora hub — all free, all bilingual, all rooted in community values.
+            </p>
+          </div>
+
+          <!-- Ternafit Connection -->
+          <div class="bg-amber-50 rounded-2xl border border-amber-200 p-8">
+            <h2 class="text-2xl font-bold text-stone-900 mb-4 flex items-center gap-3">
+              <i class="fas fa-link text-amber-600"></i> Part of the Ternafit Ecosystem
+            </h2>
+            <p class="text-stone-700 leading-relaxed">
+              TigriConnect is a sister project of <a href="https://ternafit.org" target="_blank" rel="noopener"
+              class="text-amber-700 font-semibold underline">Ternafit.org</a> — a Tigrinya digital content and
+              e-learning platform. Together, these projects form a growing ecosystem of Tigrinya digital resources
+              for learners and community members worldwide.
+            </p>
+          </div>
+
+          <!-- FAQ -->
+          <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8">
+            <h2 class="text-2xl font-bold text-stone-900 mb-6 flex items-center gap-3">
+              <i class="fas fa-question-circle text-amber-600"></i> Frequently Asked Questions
+            </h2>
+            <div class="space-y-6">
+              ${[
+                ['Is TigriConnect free?', 'Yes — completely free, for everyone, forever. No paywalls, no subscriptions.'],
+                ['Who can join?', 'Anyone interested in Tigrinya language and culture. Whether you are a heritage speaker, a diaspora learner, or simply curious — you are welcome.'],
+                ['How is my data used?', 'We collect only what is necessary to run the platform. We never sell your data. See our privacy commitment for details.'],
+                ['Can I submit content?', 'Yes! Registered users can submit community stories and news tips. All submissions are reviewed before publication.'],
+                ['How do I report inappropriate content?', 'Each story and news article has a Report button. Use it to flag content for our moderation team, who review all reports promptly.'],
+              ].map(([q, a]) => `
+                <div class="border-b border-stone-100 pb-5 last:border-0 last:pb-0">
+                  <h3 class="font-semibold text-stone-900 mb-2">${q}</h3>
+                  <p class="text-stone-600 text-sm leading-relaxed">${a}</p>
+                </div>`).join('')}
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="text-center py-4">
+            <p class="text-stone-600 mb-4">Want to contribute more directly?</p>
+            <a href="#/volunteer" class="inline-flex items-center gap-2 bg-amber-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-amber-700 transition">
+              <i class="fas fa-hands-helping"></i> Volunteer with Us
+            </a>
+          </div>
+        </div>
+
+        ${this.renderFooter()}
+      </div>`;
+  }
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  VOLUNTEER PAGE
+  // ══════════════════════════════════════════════════════════════════════
+  renderVolunteer() {
+    const roles = [
+      { icon: 'fa-pen',          title: 'Story Writer',       desc: 'Write cultural stories, articles, and educational content in Tigrinya or English.' },
+      { icon: 'fa-chalkboard-teacher', title: 'Educator',     desc: 'Help create or review Tigrinya language lessons and learning materials.' },
+      { icon: 'fa-microphone',   title: 'Voice Artist',       desc: 'Record audio pronunciations and story narrations in Tigrinya.' },
+      { icon: 'fa-shield-alt',   title: 'Moderator',          desc: 'Help review community submissions and keep the platform safe and welcoming.' },
+      { icon: 'fa-archive',      title: 'Resource Curator',   desc: 'Research and submit curated resources for the diaspora community.' },
+      { icon: 'fa-language',     title: 'Translator',         desc: 'Help translate platform content between Tigrinya, English, and Arabic.' },
+    ];
+
+    return `
+      <div class="min-h-screen bg-stone-50">
+        <section class="bg-gradient-to-b from-amber-900 to-stone-800 text-white py-16 px-4">
+          <div class="max-w-3xl mx-auto text-center">
+            <h1 class="text-4xl font-bold mb-4">Volunteer with TigriConnect</h1>
+            <p class="text-amber-100 text-xl">Your skills can help preserve Tigrinya culture for future generations.</p>
+          </div>
+        </section>
+
+        <div class="max-w-4xl mx-auto px-4 py-12">
+
+          <!-- Role Cards -->
+          <h2 class="text-2xl font-bold text-stone-900 mb-6">Open Volunteer Roles</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+            ${roles.map(r => `
+              <div class="bg-white rounded-xl border border-stone-200 shadow-sm p-5">
+                <div class="w-10 h-10 bg-amber-100 text-amber-700 rounded-lg flex items-center justify-center mb-3">
+                  <i class="fas ${r.icon}"></i>
+                </div>
+                <h3 class="font-bold text-stone-900 mb-1">${r.title}</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">${r.desc}</p>
+              </div>`).join('')}
+          </div>
+
+          <!-- Application Form -->
+          <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8">
+            <h2 class="text-2xl font-bold text-stone-900 mb-6 flex items-center gap-3">
+              <i class="fas fa-paper-plane text-amber-600"></i> Apply to Volunteer
+            </h2>
+            <form id="volunteer-form" onsubmit="app._submitVolunteer(event)" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-stone-700 mb-1">Your Name *</label>
+                  <input name="name" required placeholder="Full name"
+                    class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-stone-700 mb-1">Email *</label>
+                  <input name="email" type="email" required placeholder="your@email.com"
+                    class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-stone-700 mb-1">Role of Interest *</label>
+                <select name="role" required class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                  <option value="">Select a role…</option>
+                  ${roles.map(r => `<option value="${r.title}">${r.title}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-stone-700 mb-1">Tell us about yourself *</label>
+                <textarea name="bio" required rows="4" placeholder="Your background, skills, and why you'd like to volunteer…"
+                  class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition">
+                Submit Application
+              </button>
+            </form>
+          </div>
+        </div>
+
+        ${this.renderFooter()}
+      </div>`;
+  }
+
+  async _submitVolunteer(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = {
+      title: `[Volunteer Application] ${form.role.value} — ${form.name.value}`,
+      description: form.bio.value,
+      submitter_name: form.name.value,
+      submitter_email: form.email.value,
+    };
+    try {
+      const token = this.token;
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      await axios.post('/api/reports/news-tip', data, { headers });
+      form.reset();
+      this.showNotification('Application submitted — we will be in touch soon. Thank you!', 'success');
+    } catch (err) {
+      this.showNotification(err.response?.data?.error || 'Failed to submit — please try again.', 'error');
+    }
+  }
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  NEWS TIP PAGE
+  // ══════════════════════════════════════════════════════════════════════
+  renderNewsTip() {
+    return `
+      <div class="min-h-screen bg-stone-50">
+        <section class="bg-gradient-to-b from-amber-900 to-stone-800 text-white py-16 px-4">
+          <div class="max-w-3xl mx-auto text-center">
+            <h1 class="text-4xl font-bold mb-4">Submit a News Tip</h1>
+            <p class="text-amber-100 text-lg">Know something the community should hear about? Share it with our editorial team.</p>
+          </div>
+        </section>
+
+        <div class="max-w-2xl mx-auto px-4 py-12">
+          <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8">
+            <form id="news-tip-form" onsubmit="app._submitNewsTip(event)" class="space-y-5">
+              <div>
+                <label class="block text-sm font-medium text-stone-700 mb-1">Headline / Title *</label>
+                <input name="title" required placeholder="Brief headline describing the news"
+                  class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-stone-700 mb-1">Description *</label>
+                <textarea name="description" required rows="5" placeholder="Tell us what you know — the more detail, the better…"
+                  class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500"></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-stone-700 mb-1">Source URL (optional)</label>
+                <input name="source_url" type="url" placeholder="https://…"
+                  class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-stone-700 mb-1">Your Name (optional)</label>
+                  <input name="submitter_name" placeholder="Anonymous"
+                    class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-stone-700 mb-1">Your Email (optional)</label>
+                  <input name="submitter_email" type="email" placeholder="For follow-up"
+                    class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500">
+                </div>
+              </div>
+              <p class="text-xs text-stone-400">Tips may be submitted anonymously. Your contact details, if provided, are used only for editorial follow-up and are never published.</p>
+              <button type="submit" class="w-full bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition">
+                <i class="fas fa-paper-plane mr-2"></i> Submit Tip
+              </button>
+            </form>
+          </div>
+        </div>
+
+        ${this.renderFooter()}
+      </div>`;
+  }
+
+  async _submitNewsTip(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = {
+      title:           form.title.value.trim(),
+      description:     form.description.value.trim(),
+      source_url:      form.source_url.value.trim() || null,
+      submitter_name:  form.submitter_name.value.trim() || null,
+      submitter_email: form.submitter_email.value.trim() || null,
+    };
+    try {
+      const headers = this.token ? { Authorization: `Bearer ${this.token}` } : {};
+      await axios.post('/api/reports/news-tip', data, { headers });
+      form.reset();
+      this.showNotification('Thank you — your tip has been received!', 'success');
+    } catch (err) {
+      this.showNotification(err.response?.data?.error || 'Failed to submit — please try again.', 'error');
+    }
+  }
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  CONTENT REPORTING
+  // ══════════════════════════════════════════════════════════════════════
+  renderReportButton(contentType, contentId) {
+    if (!this.currentUser) return '';
+    return `<button onclick="app._showReportModal('${contentType}', ${contentId})"
+      class="inline-flex items-center gap-1 text-xs text-stone-400 hover:text-red-500 transition mt-1">
+      <i class="fas fa-flag text-xs"></i> Report
+    </button>`;
+  }
+
+  _showReportModal(contentType, contentId) {
+    const existing = document.getElementById('report-modal');
+    if (existing) existing.remove();
+
+    const reasons = [
+      ['spam',          'Spam'],
+      ['hate_speech',   'Hate Speech'],
+      ['misinformation','Misinformation'],
+      ['inappropriate', 'Inappropriate Content'],
+      ['other',         'Other'],
+    ];
+
+    const modal = document.createElement('div');
+    modal.id = 'report-modal';
+    modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4';
+    modal.innerHTML = `
+      <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-stone-900"><i class="fas fa-flag text-red-500 mr-2"></i>Report Content</h2>
+          <button onclick="document.getElementById('report-modal').remove()" class="text-stone-400 hover:text-stone-600 text-2xl leading-none">&times;</button>
+        </div>
+        <form onsubmit="app._submitReport(event, '${contentType}', ${contentId})" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-2">Reason *</label>
+            <div class="space-y-2">
+              ${reasons.map(([val, label]) => `
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="reason" value="${val}" required class="text-amber-600">
+                  <span class="text-sm text-stone-700">${label}</span>
+                </label>`).join('')}
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1">Additional details (optional)</label>
+            <textarea name="details" rows="3" placeholder="Describe the issue…"
+              class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-red-600 text-white py-2.5 rounded-lg font-semibold hover:bg-red-700 transition">
+            Submit Report
+          </button>
+        </form>
+      </div>`;
+    document.body.appendChild(modal);
+  }
+
+  async _submitReport(e, contentType, contentId) {
+    e.preventDefault();
+    const form = e.target;
+    try {
+      await axios.post('/api/reports', {
+        content_type: contentType,
+        content_id:   contentId,
+        reason:       form.reason.value,
+        details:      form.details.value.trim() || null,
+      }, { headers: { Authorization: `Bearer ${this.token}` } });
+      document.getElementById('report-modal')?.remove();
+      this.showNotification('Report submitted — thank you.', 'success');
+    } catch (err) {
+      this.showNotification(err.response?.data?.error || 'Failed to submit report.', 'error');
+    }
   }
 
   renderDevelopment() {
@@ -2319,6 +2574,79 @@ class TigriConnect {
       </div>
       ${this.renderFooter()}
     `;
+  }
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  SHARED FOOTER
+  // ══════════════════════════════════════════════════════════════════════
+  renderFooter() {
+    return `
+      <footer class="bg-stone-900 text-stone-300 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="grid md:grid-cols-4 gap-8">
+
+            <!-- Brand -->
+            <div class="md:col-span-1">
+              <div class="flex items-center gap-2 mb-4">
+                <img src="/static/logo.svg" alt="TigriConnect" class="w-8 h-8">
+                <div>
+                  <div class="text-base font-bold text-white">TigriConnect</div>
+                  <div class="text-xs text-stone-400 tigrinya-text">ትግሪኮነክት</div>
+                </div>
+              </div>
+              <p class="text-xs text-stone-500 leading-relaxed mb-4">Free language learning and cultural connection for the global Tigrinya-speaking community.</p>
+              <div class="flex items-center gap-1 text-xs text-stone-500 mb-2">
+                <i class="fas fa-shield-alt text-amber-600 text-xs"></i>
+                <span>A Ternafit.org Initiative</span>
+              </div>
+              <a href="mailto:connect@ternafit.org" class="text-xs text-stone-400 hover:text-white transition">connect@ternafit.org</a>
+            </div>
+
+            <!-- Platform -->
+            <div>
+              <h3 class="text-white font-semibold mb-4 text-xs uppercase tracking-widest">Platform</h3>
+              <ul class="space-y-2">
+                <li><a href="#/lessons"    class="text-sm text-stone-400 hover:text-white transition">Learn Tigrinya</a></li>
+                <li><a href="#/stories"    class="text-sm text-stone-400 hover:text-white transition">Stories &amp; Culture</a></li>
+                <li><a href="#/community"  class="text-sm text-stone-400 hover:text-white transition">Community</a></li>
+                <li><a href="#/news"       class="text-sm text-stone-400 hover:text-white transition">News</a></li>
+                <li><a href="#/resources"  class="text-sm text-stone-400 hover:text-white transition">Resources <span class="tigrinya-text text-xs">(ጸጋታት)</span></a></li>
+                <li><a href="#/phrasebook" class="text-sm text-stone-400 hover:text-white transition">Phrasebook <span class="tigrinya-text text-xs">(ሓረጋት)</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Get Involved -->
+            <div>
+              <h3 class="text-white font-semibold mb-4 text-xs uppercase tracking-widest">Get Involved</h3>
+              <ul class="space-y-2">
+                <li><a href="#/about"     class="text-sm text-stone-400 hover:text-white transition">About TigriConnect</a></li>
+                <li><a href="#/volunteer" class="text-sm text-stone-400 hover:text-white transition">Volunteer with Us</a></li>
+                <li><a href="#/news-tip"  class="text-sm text-stone-400 hover:text-white transition">Submit a News Tip</a></li>
+                <li><a href="https://ternafit.org" target="_blank" rel="noopener" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
+                  Ternafit.org <i class="fas fa-external-link-alt text-xs opacity-50"></i>
+                </a></li>
+              </ul>
+            </div>
+
+            <!-- Ecosystem -->
+            <div>
+              <h3 class="text-white font-semibold mb-4 text-xs uppercase tracking-widest">Ternafit Ecosystem</h3>
+              <ul class="space-y-2">
+                <li><a href="https://ternafit.org" target="_blank" rel="noopener" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">Ternafit.org <i class="fas fa-external-link-alt text-xs opacity-50"></i></a></li>
+                <li><a href="https://tutor.ternafit.org" target="_blank" rel="noopener" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">Tutor Platform <i class="fas fa-external-link-alt text-xs opacity-50"></i></a></li>
+                <li><a href="https://tigray.ternafit.org" target="_blank" rel="noopener" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">Tigray Information <i class="fas fa-external-link-alt text-xs opacity-50"></i></a></li>
+              </ul>
+              <p class="mt-4 text-xs text-stone-500 leading-relaxed">Part of a network of platforms serving the Tigrinya-speaking community worldwide.</p>
+            </div>
+
+          </div>
+
+          <div class="border-t border-stone-800 mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
+            <p>&copy; ${new Date().getFullYear()} Ternafit.org · All rights reserved</p>
+            <p><i class="fas fa-globe mr-1"></i> Built for the global Tigrinya community</p>
+          </div>
+        </div>
+      </footer>`;
   }
 
   render404() {
@@ -4609,90 +4937,7 @@ class TigriConnect {
         </div>
       </div>
 
-      <!-- Footer -->
-      <footer class="bg-stone-900 text-stone-300 py-12">
-        <div class="max-w-7xl mx-auto px-4">
-          <div class="grid md:grid-cols-4 gap-8">
-            <div class="md:col-span-2">
-              <div class="flex items-center space-x-2 mb-4">
-                <img src="/static/logo.svg" alt="TigriConnect Logo" class="w-10 h-10">
-                <div>
-                  <div class="text-xl font-bold text-white">TigriConnect</div>
-                  <div class="text-sm text-stone-400">ትግሪኮነክት</div>
-                </div>
-              </div>
-              <p class="text-stone-400 mb-4">
-                Learn Tigrinya, explore culture, and connect with the global diaspora community. Free and accessible to all.
-              </p>
-              <div class="flex items-center gap-2 text-xs text-stone-400 mb-4">
-                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                </svg>
-                <span>A Ternafit.org Initiative</span>
-              </div>
-              <a href="mailto:connect@ternafit.org" class="inline-flex items-center gap-2 text-sm text-stone-400 hover:text-white transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                </svg>
-                connect@ternafit.org
-              </a>
-            </div>
-            
-            <div>
-              <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Platform</h3>
-              <ul class="space-y-3">
-                <li><a href="#/lessons" class="text-sm text-stone-400 hover:text-white transition">Learn Tigrinya</a></li>
-                <li><a href="#/stories" class="text-sm text-stone-400 hover:text-white transition">Stories & Culture</a></li>
-                <li><a href="#/community" class="text-sm text-stone-400 hover:text-white transition">Community</a></li>
-                <li><a href="#/news" class="text-sm text-stone-400 hover:text-white transition">News</a></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Ternafit Ecosystem</h3>
-              <ul class="space-y-3">
-                <li><a href="https://ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                  Ternafit.org
-                  <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                  </svg>
-                </a></li>
-                <li><a href="https://tutor.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                  Tutor Platform
-                  <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                  </svg>
-                </a></li>
-                <li><a href="https://tigray.ternafit.org" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-white transition inline-flex items-center gap-1">
-                  Tigray Information
-                  <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                  </svg>
-                </a></li>
-              </ul>
-              <p class="mt-4 text-xs text-stone-500 leading-relaxed">
-                Part of a network of platforms serving the Tigrinya-speaking community worldwide.
-              </p>
-            </div>
-          </div>
-          
-          <div class="border-t border-stone-800 mt-8 pt-8">
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-              <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-stone-500">
-                <p>&copy; 2026 Ternafit.org</p>
-                <span class="hidden sm:inline">•</span>
-                <p>All rights reserved</p>
-              </div>
-              <div class="flex items-center gap-2 text-sm text-stone-500">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
-                </svg>
-                <span>Built for the global Tigrinya community</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
+      ${this.renderFooter()}
     `;
   }
 
