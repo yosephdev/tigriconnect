@@ -45,10 +45,10 @@ INSERT OR IGNORE INTO word_of_day (tigrinya_word, transliteration, english_meani
 
 -- ============================================================
 -- RESOURCES SEEDS (25 curated links across 8 categories)
--- Columns: title, description, url, category, country,
+-- Columns: title, description, url, category, country_tags,
 --          is_verified, submitted_by
 -- ============================================================
-INSERT OR IGNORE INTO resources (title, description, url, category, country, is_verified, submitted_by) VALUES
+INSERT OR IGNORE INTO resources (title, description, url, category, country_tags, is_verified, submitted_by) VALUES
   -- Language Tools
   ('Tigrinya Keyboard (Keyman)',
    'Free keyboard for typing Ge''ez script on Windows, Mac, iOS, and Android.',

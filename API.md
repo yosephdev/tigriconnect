@@ -371,10 +371,10 @@ Get token by logging in via `/api/auth/login` or registering via `/api/auth/regi
   "stories": [
     {
       "id": 1,
-      "title": "The Legend of Queen Yodit",
-      "title_ti": "መፍትሒ ንግስቲ ዮዲት",
-      "content": "Queen Yodit...",
-      "content_ti": "ንግስቲ ዮዲት...",
+      "title": "The Legend of Queen of Sheba",
+      "title_ti": "መፍትሒ ንግስቲ ሰበ",
+      "content": "Queen of Sheba...",
+      "content_ti": "ንግስቲ ሰበ...",
       "author_id": 1,
       "author_name": "Admin User",
       "story_type": "article",

@@ -1431,10 +1431,11 @@ class TigriConnect {
 
             <!-- Filter bar -->
             <div class="flex flex-wrap gap-3 mb-10">
-              <button data-type="" class="story-filter px-5 py-2 bg-amber-600 text-white rounded-xl font-semibold text-sm hover:bg-amber-700 transition">All</button>
-              <button data-type="article" class="story-filter px-5 py-2 bg-stone-100 text-stone-600 rounded-xl font-semibold text-sm hover:bg-stone-200 transition">Articles</button>
-              <button data-type="audio_story" class="story-filter px-5 py-2 bg-stone-100 text-stone-600 rounded-xl font-semibold text-sm hover:bg-stone-200 transition">Audio Stories</button>
+              <button data-type="article" class="story-filter px-5 py-2 bg-amber-600 text-white rounded-xl font-semibold text-sm hover:bg-amber-700 transition">Cultural Articles</button>
+              <button data-type="" class="story-filter px-5 py-2 bg-stone-100 text-stone-600 rounded-xl font-semibold text-sm hover:bg-stone-200 transition">All</button>
               <button data-type="community_story" class="story-filter px-5 py-2 bg-stone-100 text-stone-600 rounded-xl font-semibold text-sm hover:bg-stone-200 transition">Community Stories</button>
+              <button data-type="audio_story" class="story-filter px-5 py-2 bg-stone-100 text-stone-600 rounded-xl font-semibold text-sm hover:bg-stone-200 transition">Audio Stories</button>
+              <button data-type="children" class="story-filter px-5 py-2 bg-stone-100 text-stone-600 rounded-xl font-semibold text-sm hover:bg-stone-200 transition">Children's Books</button>
             </div>
 
             <!-- Community-submitted stories from DB -->
@@ -2915,7 +2916,7 @@ class TigriConnect {
       const id = hash.split("/")[2];
       this.loadNewsDetail(id);
     } else if (hash === "/stories") {
-      this.loadStories();
+      this.loadStories('article');
       this.setupStoryFilters();
     } else if (hash.startsWith("/story/")) {
       const id = hash.split("/")[2];
@@ -3727,9 +3728,9 @@ class TigriConnect {
         .map((story) => {
           const tc = typeColors[story.story_type] || 'bg-amber-100 text-amber-700';
           const hasAudio = !!story.audio_url;
-          // Extract first image URL from markdown content
+          // Extract first image URL from markdown content, fall back to image_url field
           const imgMatch = story.content.match(/!\[([^\]]*)\]\(([^)]+)\)/);
-          const thumbUrl = imgMatch ? imgMatch[2] : null;
+          const thumbUrl = imgMatch ? imgMatch[2] : (story.image_url || null);
           // Strip markdown syntax for clean preview text
           const preview = story.content
             .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
@@ -3743,8 +3744,8 @@ class TigriConnect {
           return `
             <article class="bg-white border border-stone-200 rounded-2xl overflow-hidden hover:shadow-lg hover:border-amber-200 transition group">
               ${thumbUrl
-                ? `<img src="${thumbUrl}" alt="${story.title}" class="w-full h-44 object-cover">`
-                : `<div class="bg-stone-50 px-6 pt-6 pb-2"></div>`}
+                ? `<img src="${thumbUrl}" alt="${story.title}" class="w-full h-44 object-cover" onerror="this.parentElement.innerHTML='<div class=\'h-44 bg-gradient-to-br from-amber-50 to-stone-100 flex items-center justify-center\'><span class=\'text-5xl\'>📜</span></div>'">`
+                : `<div class="h-44 bg-gradient-to-br from-amber-50 to-stone-100 flex items-center justify-center"><span class="text-5xl">📜</span></div>`}
               <div class="px-6 pt-4 pb-2">
                 <div class="flex items-center justify-between mb-2">
                   <span class="text-xs font-bold px-3 py-1 rounded-full ${tc}">
@@ -3850,6 +3851,8 @@ class TigriConnect {
             </a>
           </div>
 
+          ${story.image_url ? `<img src="${story.image_url}" alt="${story.title}" class="w-full h-64 object-cover" onerror="this.style.display='none'">` : ''}
+
           <div class="p-8 pb-4">
             <span class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-4 ${tc}">
               ${story.story_type.replace(/_/g, " ")}
@@ -3857,7 +3860,7 @@ class TigriConnect {
             ${story.title_ti ? `<div class="tigrinya-text text-stone-500 text-sm mb-1">${story.title_ti}</div>` : ''}
             <h1 class="text-3xl font-bold text-stone-900 mb-3">${story.title}</h1>
             <div class="flex items-center gap-3 text-stone-500 text-sm mb-6">
-              <span class="flex items-center gap-1"><i class="fas fa-user"></i> ${story.author_name}</span>
+              <span class="flex items-center gap-1"><i class="fas fa-user"></i> ${story.author_name || 'TigriConnect Editorial'}</span>
               <span class="text-stone-300">·</span>
               <span>${new Date(story.published_at).toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'})}</span>
             </div>
