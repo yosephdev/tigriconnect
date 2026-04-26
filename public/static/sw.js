@@ -1,9 +1,10 @@
 // TigriConnect Service Worker v2.0.0
 // Provides offline support and caching for the PWA
+// Bump STATIC_CACHE / API_CACHE when you need to invalidate all clients after a deploy
 
 const CACHE_NAME = 'tigriconnect-v2';
-const STATIC_CACHE = 'tigriconnect-static-v2';
-const API_CACHE = 'tigriconnect-api-v2';
+const STATIC_CACHE = 'tigriconnect-static-v3';
+const API_CACHE = 'tigriconnect-api-v3';
 
 // Static assets to cache immediately
 const STATIC_ASSETS = [
@@ -130,30 +131,22 @@ async function handleApiRequest(request) {
   return cachedResponse || fetchPromise;
 }
 
-// Handle static assets with cache-first strategy
+// Network-first for static assets: ensures new deploys (same URLs) are not hidden behind stale cache
 async function handleStaticRequest(request) {
   const cache = await caches.open(STATIC_CACHE);
-  const cachedResponse = await cache.match(request);
-
-  if (cachedResponse) {
-    // Return cached version immediately, update in background
-    fetch(request)
-      .then((networkResponse) => {
-        if (networkResponse.ok) {
-          cache.put(request, networkResponse);
-        }
-      })
-      .catch(() => {});
-    
-    return cachedResponse;
+  try {
+    const networkResponse = await fetch(request);
+    if (networkResponse.ok) {
+      cache.put(request, networkResponse.clone());
+    }
+    return networkResponse;
+  } catch (e) {
+    const cachedResponse = await cache.match(request);
+    if (cachedResponse) {
+      return cachedResponse;
+    }
+    throw e;
   }
-
-  // Not in cache, fetch and cache
-  const networkResponse = await fetch(request);
-  if (networkResponse.ok) {
-    cache.put(request, networkResponse.clone());
-  }
-  return networkResponse;
 }
 
 // Handle navigation with network-first, fallback to cached index

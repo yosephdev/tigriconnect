@@ -692,7 +692,7 @@ class TigriConnect {
                     <div class="text-xs text-stone-500 mt-0.5">Lessons</div>
                   </div>
                   <div class="bg-stone-50 rounded-lg p-3">
-                    <div class="text-2xl font-bold text-amber-600" id="stat-resources-card">25+</div>
+                    <div class="text-2xl font-bold text-amber-600" id="stat-resources-card">22</div>
                     <div class="text-xs text-stone-500 mt-0.5">Resources</div>
                   </div>
                 </div>
@@ -1932,8 +1932,9 @@ class TigriConnect {
         <div class="max-w-6xl mx-auto px-4 py-10">
           ${resources.length === 0 ? `
             <div class="text-center py-20 text-stone-400">
-              <i class="fas fa-inbox text-5xl mb-4 block"></i>
-              <p class="text-lg">No resources yet — be the first to submit one!</p>
+              <div class="text-5xl mb-4">📂</div>
+              <p class="text-lg font-semibold text-stone-600 mb-2">No resources yet in this category</p>
+              <p class="text-stone-400">Be the first to submit one using the button above.</p>
             </div>` : `
             <div id="resource-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               ${resources.map(renderCard).join('')}
@@ -3574,7 +3575,30 @@ class TigriConnect {
           </div>
 
           <div class="prose max-w-none mb-8">
-            <p class="text-stone-700 text-lg leading-relaxed">${news.content}</p>
+            <div class="space-y-5">
+              ${(() => {
+                const text = news.content.trim();
+                // Split on double-newline first; fall back to sentence-boundary chunking
+                let paras = text.split(/\n\n+/).filter(p => p.trim());
+                if (paras.length === 1) {
+                  // Split into ~2-sentence chunks at sentence boundaries
+                  const sentences = text.match(/[^.!?]+[.!?]+["']?/g) || [text];
+                  const chunks = [];
+                  let chunk = '';
+                  sentences.forEach((s, i) => {
+                    chunk += s;
+                    if ((i + 1) % 2 === 0 || i === sentences.length - 1) {
+                      chunks.push(chunk.trim());
+                      chunk = '';
+                    }
+                  });
+                  paras = chunks.filter(Boolean);
+                }
+                return paras.map(p =>
+                  `<p class="text-stone-700 text-lg leading-relaxed">${p.trim()}</p>`
+                ).join('');
+              })()}
+            </div>
             ${
               news.content_ti
                 ? `
