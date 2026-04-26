@@ -3723,6 +3723,7 @@ class TigriConnect {
         article: 'bg-sky-100 text-sky-700',
         audio_story: 'bg-rose-100 text-rose-700',
         community_story: 'bg-violet-100 text-violet-700',
+        children: 'bg-emerald-100 text-emerald-800',
       };
       container.innerHTML = stories
         .map((story) => {
@@ -3753,8 +3754,8 @@ class TigriConnect {
                   </span>
                   ${hasAudio ? '<span title="Audio story" class="text-rose-500">🎙️</span>' : ''}
                 </div>
-                ${story.title_ti ? `<div class="tigrinya-text text-stone-400 text-sm mb-1">${story.title_ti}</div>` : ''}
-                <h3 class="text-lg font-bold text-stone-800 group-hover:text-amber-600 transition">${story.title}</h3>
+                ${story.story_type !== "children" && story.title_ti ? `<div class="tigrinya-text text-stone-400 text-sm mb-1">${story.title_ti}</div>` : ""}
+                <h3 class="text-lg font-bold text-stone-800 group-hover:text-amber-600 transition leading-snug">${this._formatChildrenBookTitle(story)}</h3>
               </div>
               <div class="px-6 pb-5">
                 <p class="text-stone-500 text-sm leading-relaxed mb-4">${preview}…</p>
@@ -3801,6 +3802,36 @@ class TigriConnect {
     });
   }
 
+  /**
+   * Children's African Storybook titles store Tigrinya · English · French in one field.
+   * When separated by " · ", render as stacked lines for readable headlines.
+   */
+  _formatChildrenBookTitle(story) {
+    const raw = story.title || "";
+    const esc = (s) =>
+      String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    if (story.story_type !== "children" || !raw.includes(" · ")) {
+      return esc(raw);
+    }
+    const parts = raw.split(" · ").map((p) => p.trim()).filter(Boolean);
+    return parts
+      .map((part, i) => {
+        const safe = esc(part);
+        if (i === 0) {
+          return `<span class="tigrinya-text block leading-snug">${safe}</span>`;
+        }
+        if (i === 1) {
+          return `<span class="block text-stone-800 text-lg font-semibold mt-2 leading-snug">${safe}</span>`;
+        }
+        return `<span class="block text-stone-600 text-base font-medium mt-1.5 leading-snug">${safe}</span>`;
+      })
+      .join("");
+  },
+
   _parseStoryMarkdown(md) {
     if (!md) return '';
     return md
@@ -3840,8 +3871,9 @@ class TigriConnect {
       const comments = response.data.comments;
 
       const container = document.getElementById("story-detail-container");
-      const typeColors = {article:'bg-sky-100 text-sky-700',audio_story:'bg-rose-100 text-rose-700',community_story:'bg-violet-100 text-violet-700'};
+      const typeColors = {article:'bg-sky-100 text-sky-700',audio_story:'bg-rose-100 text-rose-700',community_story:'bg-violet-100 text-violet-700',children:'bg-emerald-100 text-emerald-800'};
       const tc = typeColors[story.story_type] || 'bg-amber-100 text-amber-700';
+      const titlePlain = (story.title || "").replace(/"/g, "&quot;");
       container.innerHTML = `
         <div class="bg-white rounded-2xl shadow-soft border border-stone-200 overflow-hidden">
           <div class="p-6 border-b border-stone-100">
@@ -3851,14 +3883,14 @@ class TigriConnect {
             </a>
           </div>
 
-          ${story.image_url ? `<img src="${story.image_url}" alt="${story.title}" class="w-full h-64 object-cover" onerror="this.style.display='none'">` : ''}
+          ${story.image_url ? `<img src="${story.image_url}" alt="${titlePlain}" class="w-full h-64 object-cover" onerror="this.style.display='none'">` : ''}
 
           <div class="p-8 pb-4">
             <span class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-4 ${tc}">
               ${story.story_type.replace(/_/g, " ")}
             </span>
-            ${story.title_ti ? `<div class="tigrinya-text text-stone-500 text-sm mb-1">${story.title_ti}</div>` : ''}
-            <h1 class="text-3xl font-bold text-stone-900 mb-3">${story.title}</h1>
+            ${story.story_type !== "children" && story.title_ti ? `<div class="tigrinya-text text-stone-500 text-sm mb-1">${story.title_ti}</div>` : ""}
+            <h1 class="text-3xl font-bold text-stone-900 mb-3">${this._formatChildrenBookTitle(story)}</h1>
             <div class="flex items-center gap-3 text-stone-500 text-sm mb-6">
               <span class="flex items-center gap-1"><i class="fas fa-user"></i> ${story.author_name || 'TigriConnect Editorial'}</span>
               <span class="text-stone-300">·</span>

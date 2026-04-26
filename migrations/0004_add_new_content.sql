@@ -206,7 +206,7 @@ The Android or iPhone app ‘Learn 50 languages’ is ideal for all those who wa
 Please wait…', NULL, 107, 1, datetime('now'), datetime('now'));
 
 -- Insert new stories
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ነዞም እንስሳታት ርኣይዎምLook at the animalsRegardez les animaux', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ነዞም እንስሳታት ርኣይዎም · Look at the animals · Regardez les animaux', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0002/02.jpg)
 ### ነዞም እንስሳታት ርኣይዎም።
 ### Look at the animals.
@@ -260,7 +260,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Look at the animals](https://africanstorybook.org/reader.php?id=1221) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ኣዝዩ ቈማት ሰብኣይA very tall manUn homme très grand', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ኣዝዩ ቈማት ሰብኣይ · A very tall man · Un homme très grand', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0001/02.jpg)
 ### ጭዃሮኡ ኣዝያ ሓጺራቶ ኔራ።
 ### His hoe was too short.
@@ -332,7 +332,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [A very tall man](https://africanstorybook.org/reader.php?id=918) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ደርሆን ዓረዛዘነንChicken and MillipedeLa poule et le millepatte', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ደርሆን ዓረዛዘነን · Chicken and Millipede · La poule et le millepatte', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0141/02.jpg)
 ### ደርሆን ዓረዛዘነን መሓዙት እዮም ኔሮም። እንተኾነ ግና ኵሉ ግዜ ንሓድሕዶም ይወዳደሩ ነበሩ። ሓደ መዓልቲ መኖም ዝበለጸ ተጻዋታይ ከምዝኾነ ንምርኣይ ኵዕሶ እግሪ ክጻወቱ ወሰኑ።
 ### Chicken and Millipede were friends. But they were always competing with each other. One day they decided to play football to see who the best player was.
@@ -410,7 +410,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Chicken and Millipede](https://africanstorybook.org/reader.php?id=9094) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ማጎዝወMagozweMagozwe', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ማጎዝወ · Magozwe · Magozwe', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0262/02.jpg)
 ### ኣብታ ዕምርቲ ከተማ ናይሮቢ፡ ሓልዮት ካብ ዘለዎ ህይወት ቤቶም ኣዝዮም ርሒቖም፡ ብሓባር ዝነብሩ ጕጅለ ተናበይቲ ጐደና ነበሩ። ንነፍሲወከፍ መዓልቲ ከምዝመጸታ ይገጥምዋ። ሓደ ንግሆ፡ እዞም ኣወዳት ኣብቲ ቈራሪ መገዲ-ኣጋር ደቂሶም ድሕሪ ምሕዳር መንጸፎም ይጠራንፉ ነበሩ። ካብ ቍሪ ንምክልኻል ጓሓፍ ኣራርዮም ሓዊ ኣናኸሱ። ኣብ መንጎ’ዞም ጕጅለ ኣወዳት ማጎዝወ ነበረ። ንሱ ካብ ኵሎም ዝነኣሰ እዩ።
 ### In the busy city of Nairobi, far away from a caring life at home, lived a group of homeless boys. They welcomed each day just as it came.  On one morning, the boys were packing their mats after sleeping on cold pavements. To chase away the cold they lit a fire with rubbish.  Among the group of boys was Magozwe. He was the youngest.
@@ -511,7 +511,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Magozwe](https://africanstorybook.org/reader.php?id=13213) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ጸጕሪHairCheveux', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ጸጕሪ · Hair · Cheveux', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0120/02.jpg)
 ### ቱሊ ሓጺር ጸጕሪ ኣለዋ።
 ### Thuli has short hair.
@@ -565,7 +565,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Hair](https://africanstorybook.org/reader.php?id=1746) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ቶም እቲ ሸያጢ ባናናTom the banana sellerTom le vendeur de bananes', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ቶም እቲ ሸያጢ ባናና · Tom the banana seller · Tom le vendeur de bananes', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0296/02.jpg)
 ### ቶም ዝበሰለ ባናና ብካሴታ ይስከም።
 ### Tom carries a tray of ripe bananas.
@@ -643,7 +643,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Tom the banana seller](https://africanstorybook.org/reader.php?id=13627) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ክልተTwoDeux', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ክልተ · Two · Deux', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0271/02.jpg)
 ### ክልተ ንኣሽቱ ኣእዳው ክንሕዘለን።
 ### Two little hands to hold.
@@ -679,7 +679,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Two](https://africanstorybook.org/reader.php?id=3072) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('እቲ ጥሙይ ሓርገጽThe hungry crocodileLe crocodile qui avait très faim', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('እቲ ጥሙይ ሓርገጽ · The hungry crocodile · Le crocodile qui avait très faim', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0156/02.jpg)
 ### ሓደ እዋን ኣዝዩ ዝጠመየ ሓርገጽ ነበረ።
 ### Once there was a very hungry crocodile.
@@ -715,7 +715,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [The hungry crocodile](https://africanstorybook.org/reader.php?id=7043) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ዱመይ ኣበይ ኣላ?Where is my cat?Où est mon chat ?', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ዱመይ ኣበይ ኣላ? · Where is my cat? · Où est mon chat ?', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0009/02.jpg)
 ### ዱመይ ኣበይ ኣላ?
 ### Where is my cat?
@@ -769,7 +769,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Where is my cat?](https://africanstorybook.org/reader.php?id=1825) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ኣካላተይMy bodyMon corps', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ኣካላተይ · My body · Mon corps', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0112/02.jpg)
 ### ብእኡ ክጐይይ እኽእል እየ።
 ### I can run with it.
@@ -823,7 +823,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [My body](https://africanstorybook.org/reader.php?id=1790) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ካላይ ንኣትክልቲ ትዛረቦምKhalai talks to plantsKhalai parle aux plantes', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ካላይ ንኣትክልቲ ትዛረቦም · Khalai talks to plants · Khalai parle aux plantes', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0089/02.jpg)
 ### እዚኣ ካላይ ትብሃል። ካላይ ሸውዓተ ዓመት እዩ ዕድሚኣ። ብቋንቋኣ፡ ቋንቋ ሉቡኩሱ ትርጉም ናይ ስማ ‘እታ ሕያወይቲ’ ማለት እዩ።
 ### This is Khalai. She is seven years old. Her name means ‘the good one’ in her language, Lubukusu.
@@ -877,7 +877,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Khalai talks to plants](https://africanstorybook.org/reader.php?id=13545) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('እንታይ ትገብር ኣለኻ?What are you doing?Qu''est-ce que tu fais ?', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('እንታይ ትገብር ኣለኻ? · What are you doing? · Qu''est-ce que tu fais ?', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0008/02.jpg)
 ### ኣነ እዝምር ኣለኹ።
 ### I am singing.
@@ -931,7 +931,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [What are you doing?](https://africanstorybook.org/reader.php?id=7292) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ሓፍቲ ቩሲ እንታይ በለትWhat Vusi''s sister saidQue va dire la sœur de Vusi ?', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ሓፍቲ ቩሲ እንታይ በለት · What Vusi''s sister said · Que va dire la sœur de Vusi ?', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0291/02.jpg)
 ### ሓደ ንግሆ ብጊሓቱ፡ ንቩሲ ዓባዩ ጸውዓቶ’ሞ፡ “ቩሲ ነዛ እንቋቝሖ እንዶ ግዳ ናብ ወለድኻ ውሰዳ። ንመርዓ ሓፍትኻ ዓቢ ቶርታ ክሰርሑ ደልዮም ኣለዉ።” በለቶ።
 ### Early one morning Vusi’s granny called him, “Vusi, please take this egg to your parents. They want to make a large cake for your sister’s wedding.”
@@ -1015,7 +1015,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [What Vusi''s sister said](https://africanstorybook.org/reader.php?id=6895) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ኖዚበለን እተን ሰለስተ ጸጕርታትንNozibele and the three hairsNozibele et les trois cheveux', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ኖዚበለን እተን ሰለስተ ጸጕርታትን · Nozibele and the three hairs · Nozibele et les trois cheveux', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0066/02.jpg)
 ### ቅድሚ ነዊሕ ዘመን፡ ሰለስተ ኣዋልድ ዕንጸይቲ ክኣርያ ንበረኻ ወፈራ።
 ### A long time ago, three girls went out to collect wood.
@@ -1099,7 +1099,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Nozibele and the three hairs](https://africanstorybook.org/reader.php?id=1880) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('መቕጻዕቲPunishmentPunition', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('መቕጻዕቲ · Punishment · Punition', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0342/02.jpg)
 ### ሓደ መዓልቲ፡ ኣደይ ብዙሕ ፍረታት ኣምጺኣ።
 ### One day, mama got a lot of fruit.
@@ -1177,7 +1177,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Punishment](https://africanstorybook.org/reader.php?id=11989) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ብስምዒ ዝተሰርሑ ቆልዑትChildren of waxLes enfants de cire', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ብስምዒ ዝተሰርሑ ቆልዑት · Children of wax · Les enfants de cire', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0337/02.jpg)
 ### ሓደ እዋን፡ ሓንቲ ሕጕስቲ ስድራ ነበረት።
 ### Once upon a time, there lived a happy family.
@@ -1249,7 +1249,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Children of wax](https://africanstorybook.org/reader.php?id=2181) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ሓዊFireLe feu', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ሓዊ · Fire · Le feu', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0302/02.jpg)
 ### ርአ፡ ሓዊ!
 ### Look, fire!
@@ -1303,7 +1303,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Fire](https://africanstorybook.org/reader.php?id=8565) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('እታ ቤተይ ገዲፈ ንከተማ ዝወጻኹላ ዕለትThe day I left home for the cityLe jour où je quittai la maison pour la ville', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('እታ ቤተይ ገዲፈ ንከተማ ዝወጻኹላ ዕለት · The day I left home for the city · Le jour où je quittai la maison pour la ville', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0324/02.jpg)
 ### እታ ኣብ ዓድና ዘላ ንእሽቶ መዕረፍ ኣውቶቡሳት ብህዝብን ልዕሊ ዓቕመን ብዝጸዓና ኣውቶቡሳትን ኣዕለቕሊቓ ነበረት። ዋላ ኣብ ባይታ ኻኣ ዝጸዓን ተወሳኺ ንብረት ነበረ። ተመትቲ ኣስማት ናይቲ ኣውቶቡሳቶም ዝኸድኦ ቦታታት ይጭድሩ ነበሩ።
 ### The small bus stop in my village was busy with people and overloaded buses. On the ground were even more things to load. Touts were shouting the names where their buses were going.
@@ -1405,7 +1405,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [The day I left home for the city](https://africanstorybook.org/reader.php?id=15029) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ምፍቃድ እንስሳታትCounting animalsCompter les animaux', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ምፍቃድ እንስሳታት · Counting animals · Compter les animaux', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0327/02.jpg)
 ### ሓደ ሓርማዝ ማይ ክሰቲ ኢዩ።
 ### One elephant is going to drink water.
@@ -1459,7 +1459,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Counting animals](https://africanstorybook.org/reader.php?id=9671) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ዛማ ንፍዕቲ እያ!Zama is great!Zama est formidable !', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ዛማ ንፍዕቲ እያ! · Zama is great! · Zama est formidable !', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0095/02.jpg)
 ### ንእሽቶ ሓወይ ደቂሱ የርፍድ። ኣነ ቀልጢፈ እትንስእ፡ ምኽንያቱ ኣነ ንፍዕቲ እየ።
 ### My little brother sleeps very late. I wake early, because I am great!
@@ -1537,7 +1537,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Zama is great!](https://africanstorybook.org/reader.php?id=9984) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ናይ ቤት-ትምህርቲ ክዳውንቲSchool clothesLes vêtements d''école', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ናይ ቤት-ትምህርቲ ክዳውንቲ · School clothes · Les vêtements d''école', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0003/02.jpg)
 ### እዛ ቀምሽ ነዋሕ እያ።
 ### This dress is long.
@@ -1591,7 +1591,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [School clothes](https://africanstorybook.org/reader.php?id=1794) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ፍዳ’ታ ቅርቅረThe Honeyguide''s revengeLa revanche de l''indicateur', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ፍዳ’ታ ቅርቅረ · The Honeyguide''s revenge · La revanche de l''indicateur', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0072/02.jpg)
 ### እዚ ዛንታ ናይ ንገደ፡ እታ ቅርቅረን፡ ጊንጊለ ዝተብሃለ ስሱዕ መንእሰይን እዩ። ሓደ መዓልቲ ጊንጊለ ክሃድን ወፊሩ ከሎ ናይ ንገደ ፋጻ ሰምዐ። ጊንጊለ መዓር ተራእይዎ ኣፉ ማይ መልአ። ደው ኢሉ ተጠንቂቑ ኣዳሚጹ፡ ነታ ዑፍ ደልዩ ደልዩ ኣብቲ ኣብ ልዕሊኡ ዝነበረ ጨንፈር ናይ ገረብ ርኣያ። “ጩቕ-ጩቕ-ጩቕ፡” ኢላ እናፋጸየት እታ ንእሽቶ ዑፍ ካብ ገረብ ናብ ገረብ ነፈረት። ጊንጊለ ይስዕባ ከምዘሎ ንምርግጋጽ ነናሻዕ ደው እናበለት፡ “ጩቕ-ጩቕ-ጩቕ፡” ፋጸየት።
 ### This is the story of Ngede, the Honeyguide, and a greedy young man named Gingile.  One day while Gingile was out hunting he heard the call of Ngede. Gingile’s mouth began to water at the thought of honey. He stopped and listened carefully, searching until he saw the bird in the branches above his head.  “Chitik-chitik-chitik,” the little bird rattled, as he flew to the next tree, and the next.  “Chitik, chitik, chitik,” he called, stopping from time to time to be sure that Gingile followed.
@@ -1663,7 +1663,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [The Honeyguide''s revenge](https://africanstorybook.org/reader.php?id=2099) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ናይ ሳኪማ መዝሙርSakima''s songLa chanson de Sakima', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ናይ ሳኪማ መዝሙር · Sakima''s song · La chanson de Sakima', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0315/02.jpg)
 ### ሳኪማ ምስ ወለዱን ኣርባዕተ ዓመት ዝዕድሚኣ ሓፍቱን ይነብር ነበረ። ኣብ መሬት ናይ ሓደ ሃብታም ሰብኣይ ይነብሩ ነበሩ። እታ ብሳዕሪ ዝተኸፍከፈት ኣጕዶኦም ኣብ መወዳእታ ናይ መስርዕ ኣግራብ እያ ተደኵና።
 ### Sakima lived with his parents and his four year old sister.  They lived on a rich man’s land.  Their grass-thatched hut was at the end of a row of trees.
@@ -1777,7 +1777,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Sakima''s song](https://africanstorybook.org/reader.php?id=13244) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('እታ ደቃቕ ዘርኢ፡ ዛንታ ዋንጋሪ ማታይA Tiny Seed: The Story of Wangari MaathaiUne petite graine : l''histoire de Wangari Maathai', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('እታ ደቃቕ ዘርኢ፡ ዛንታ ዋንጋሪ ማታይ · A Tiny Seed: The Story of Wangari Maathai · Une petite graine : l''histoire de Wangari Maathai', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0110/02.jpg)
 ### ኣብ ምብራቕ ኣፍሪቃ ኣብ ዝባን ናይ እምባ ኬንያ ኣብ እትርከብ ሓንቲ ዓዲ፡ ሓንቲ ንእሽቶ ጓል ምስ ኣዲኣ ኣብቲ ግራውቲ ትሰርሕ ነበረት። ስማ ዋንጋሪ ትበሃል።
 ### In a village on the slopes of Mount Kenya in East Africa, a little girl worked in the fields with her mother. Her name was Wangari.
@@ -1855,7 +1855,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [A Tiny Seed: The Story of Wangari Maathai](https://africanstorybook.org/reader.php?id=9809) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ምኽሻንCookingCuisiner', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ምኽሻን · Cooking · Cuisiner', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0067/02.jpg)
 ### ነቲ ድንሽ እቐርፎ።
 ### I peel the potatoes.
@@ -1909,7 +1909,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Cooking](https://africanstorybook.org/reader.php?id=2795) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ደርሆን ንስርንHen and EaglePoule et Aigle', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ደርሆን ንስርን · Hen and Eagle · Poule et Aigle', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0158/02.jpg)
 ### ሓደ ግዜ፡ ደርሆን ንስርን መሓዙት ነበራ። ምስ ኵለን ካልኦት ኣዕዋፍ ብሰላም ይነብራ ነበራ። ካብኣተን ሓደ’ኳ ክነፍር ዝኽእል ኣይነበረን።
 ### Once upon a time, Hen and Eagle were friends. They lived in peace with all the other birds. None of them could fly.
@@ -1975,7 +1975,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Hen and Eagle](https://africanstorybook.org/reader.php?id=2084) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ንጕማረታት ጸጕሪ ኣልቦ ዝገበሮም ምኽንያትWhy hippos have no hairPourquoi les hippopotames n''ont pas de poils', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ንጕማረታት ጸጕሪ ኣልቦ ዝገበሮም ምኽንያት · Why hippos have no hair · Pourquoi les hippopotames n''ont pas de poils', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0111/02.jpg)
 ### ሓደ መዓልቲ፡ ማንቲለ በቲ ገምገም ፈለግ ይዛውን ነበረ።
 ### One day, Rabbit was walking by the riverside.
@@ -2029,7 +2029,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Why hippos have no hair](https://africanstorybook.org/reader.php?id=6160) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ኣድጊ ዀይኑ ዝተወልደ ቈልዓDonkey ChildL''enfant-âne', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ኣድጊ ዀይኑ ዝተወልደ ቈልዓ · Donkey Child · L''enfant-âne', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0201/02.jpg)
 ### ፈለማ ሓንቲ ንእሽቶ ቈልዓ እያ ነቲ ምስጢራዊ ቅርጺ ብርሑቕ ዝርኣየት።
 ### It was a little girl who first saw the mysterious shape in the distance.
@@ -2155,7 +2155,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Donkey Child](https://africanstorybook.org/reader.php?id=15028) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ምንባብ ይፈቱ እየI like to read!J''aime lire', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ምንባብ ይፈቱ እየ · I like to read! · J''aime lire', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0087/02.jpg)
 ### ምንባብ ይፈቱ እየ።
 ### I like to read.
@@ -2209,7 +2209,7 @@ enfr
 ##### Translated by: Letta Machoga, Bathokwa book club, ራህዋእዝጊ ገብረክርስቶስ
 ##### Source: [I like to read](https://africanstorybook.org/reader.php?id=10547) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ስምዒታትFeelingsLes sentiments', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ስምዒታት · Feelings · Les sentiments', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0030/02.jpg)
 ### ኣብ ልበይ ብዙሕ ነገር ይስምዓኒ።
 ### My heart feels a lot of things.
@@ -2245,7 +2245,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Feelings](https://africanstorybook.org/reader.php?id=2884) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('መጽሓፍ ኵነታት-ኣየርWeather bookLe livre de la météo', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('መጽሓፍ ኵነታት-ኣየር · Weather book · Le livre de la météo', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0231/02.jpg)
 ### ድሩቕ ኢዩ ዘሎ።
 ### It is dry.
@@ -2299,7 +2299,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Weather book](https://africanstorybook.org/reader.php?id=1861) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ኣናንሲን ጥበብንAnansi and WisdomAnansi et la sagesse', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ኣናንሲን ጥበብን · Anansi and Wisdom · Anansi et la sagesse', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0006/02.jpg)
 ### ቅድሚ ነዊሕ ዘመን ሰባት ዋላሓደ ኣይፈልጡን ነበሩ። ናይ ኣዝርእቲ ምብቋል፡ ክዳውንቲ ምስፋይ ኮነ ምቕጥቃጥ ሓጺን ኣፍልጦ ኣይነበሮምን። ኵሉ እቲ ጥበብ ናይ ዓለም ምስቲ ኣብ ሰማይ ዝነብር ኣምላኽ ንያመ ጥራይ ነበረ። ንሱ ነቲ ጥበብ ኣብ ሓንቲ ናይ ካይላ ዕትሮ ብስቱር ዓቂብዎ ነበረ።
 ### Long long ago people didn’t know anything. They didn’t know how to plant crops, or how to weave cloth, or how to make iron tools. The god Nyame up in the sky had all the wisdom of the world. He kept it safe in a clay pot.
@@ -2341,7 +2341,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Anansi and Wisdom](https://africanstorybook.org/reader.php?id=1938) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ውሳነDecisionLa décision', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ውሳነ · Decision · La décision', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0027/02.jpg)
 ### ኣብ ዓድና ብዙሕ ጸገማት ኔሩ። ማይ ካብ ሓንቲ ቡምባ ክንቀድሕ ነዊሕ መስርዕ ንገብር ኔርና።
 ### My village had many problems.  We made a long line to fetch water from one tap.
@@ -2443,7 +2443,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Decision](https://africanstorybook.org/reader.php?id=13304) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ጤል፡ ከልብን ላምንGoat, Dog, and CowChèvre, Chien et Vache', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ጤል፡ ከልብን ላምን · Goat, Dog, and Cow · Chèvre, Chien et Vache', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0004/02.jpg)
 ### ጤል፡ ከልብን ላምን ግርም መሓዙት ነበሩ። ሓደ መዓልቲ ታክሲ ተሳፊሮም ንመገሻ ነቐሉ።
 ### Goat, Dog, and Cow were great friends. One day they went on a journey in a taxi.
@@ -2497,7 +2497,7 @@ enfr
 ##### Translated by: Daniel Berhane Habte
 ##### Source: [Goat, Dog and Cow](https://africanstorybook.org/reader.php?id=6380) from [African Storybook](https://africanstorybook.org/)
 ##### Options', '', 1, 'children', NULL, NULL, 1, datetime('now'), datetime('now'), datetime('now'));
-INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ሲምበግዊረSimbegwireSimbegwire', '', '* * *
+INSERT INTO stories (title, title_ti, content, content_ti, author_id, story_type, audio_url, image_url, is_published, published_at, created_at, updated_at) VALUES ('ሲምበግዊረ · Simbegwire · Simbegwire', '', '* * *
 ![](https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0052/02.jpg)
 ### ሲምበግዊረ ኣዲኣ ምስሞተት፡ ኣዝያ ሓዘነት። ኣቦ ሲምበግዊረ ንጓሉ ክከናኸን ኵሉ ዝከኣሎ ገበረ። ቀስ ብቐስ፡ ብዘይ ኣደ ሲምበግዊረ፡ ከምቀደሞም ናብራኦም ብሓጐስ ክመርሑ ጀመሩ። ንግሆ ንግሆ ኮፍ ኢሎም ብዛዕባ እታ መዓልቲ መደቦም ይሰርዑ። ምሸት ምሸት ብሓደ ይድረሩ። ኣቝሑ ምስሓጻጸቡ ኣቦ ሲምበግዊረ ዕዮ ገዝኣ ኣብ ምስራሕ ይሕግዛ።
 ### When Simbegwire’s mother died, she was very sad. Simbegwire’s father did his best to take care of his daughter. Slowly, they learned to feel happy again, without Simbegwire’s mother. Every morning they sat and talked about the day ahead. Every evening they made dinner together. After they washed the dishes, Simbegwire’s father helped her with homework.
