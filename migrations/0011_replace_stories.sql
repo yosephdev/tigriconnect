@@ -37,7 +37,7 @@ Legend holds that Emperor Gebre Meskel was so moved by Yared''s singing that he 
 Yared''s compositions were transcribed using the ancient Ge''ez script and a system of musical notation he created himself — a remarkable intellectual achievement in the 6th century. His legacy lives on in every church choir in Tigray and Ethiopia, in every Timkat procession and Meskel celebration, wherever Tigrinya and Amharic Christians gather to praise God in the ancient way.',
   'article',
   3,
-  '/images/saint-yared.jpg',
+  '/static/images/saint-yared.png',
   '2025-01-10 09:00:00'
 );
 
@@ -58,7 +58,7 @@ Alula was not only a warrior but an administrator and diplomat. He governed the 
 Ras Alula died in Asmara in 1897. His legacy endures as a symbol of Tigrayan pride, African resistance to colonialism, and the unbreakable courage of the people of Tigray. His name is still spoken with reverence across Tigray and Eritrea — a reminder that the people of the Tigrinya language have always defended their dignity.',
   'article',
   3,
-  '/images/ras-alula.jpg',
+  '/static/images/ras-alula.png',
   '2025-01-15 09:00:00'
 );
 
@@ -81,7 +81,7 @@ The Axumite Empire also became the first African state to mint its own gold, sil
 Though the empire eventually declined due to shifting trade routes and environmental changes, its legacy never died. The language, the church, the script, the music, the identity — all flowed from Aksum into the Tigrinya people and their descendants across the centuries.',
   'article',
   3,
-  '/images/axum-obelisk.jpg',
+  '/static/images/old-axum.png',
   '2025-01-20 09:00:00'
 );
 
@@ -104,7 +104,7 @@ Coffee is served in small handleless cups (finjal/ፊንጃል) on a tray with s
 In the diaspora, the coffee ceremony has become one of the most important ways Tigrinya families maintain their cultural identity — a living connection to the homeland, performed in apartments in Stockholm, Washington, Melbourne, and Frankfurt.',
   'article',
   3,
-  '/images/coffee-ceremony.jpg',
+  '/static/images/coffee-ceremony.png',
   '2025-01-25 09:00:00'
 );
 
@@ -127,7 +127,7 @@ On March 10, 1889, Emperor Yohannes IV was killed at the Battle of Metemma (Gall
 He was 52 years old. His death left Ethiopia temporarily leaderless at a critical moment — paving the way for the rise of Menelik II of Shewa. But in Tigray, Yohannes IV remains the greatest of all emperors: a king who came from their soil, spoke their language, and died defending their nation.',
   'article',
   3,
-  '/images/emperor-yohannes.jpg',
+  '/static/images/emperor-yohannes.png',
   '2025-02-01 09:00:00'
 );
 
@@ -150,7 +150,7 @@ In the diaspora, Tigrayan weavers and designers are finding new ways to keep tib
 To wear tibeb is to carry Tigray with you wherever you go.',
   'article',
   3,
-  '/images/tibeb-weaving.jpg',
+  '/static/images/art-of-tibeb.png',
   '2025-02-10 09:00:00'
 );
 
@@ -171,7 +171,7 @@ In Aksum, Timkat carries extra weight. The Church of Our Lady Mary of Zion (ቅ�
 UNESCO recognized Timkat as Intangible Cultural Heritage of Humanity in 2019. In Tigray, even after years of devastating war, communities gathered to observe Timkat — a testament to the indestructible spirit of the Tigrinya people.',
   'article',
   3,
-  '/images/timkat-festival.jpg',
+  '/static/images/timkat.png',
   '2025-02-15 09:00:00'
 );
 
@@ -192,7 +192,7 @@ Tigrinya music is built on pentatonic scales and uses rhythms that differ signif
 Today, Tigrinya musicians in the diaspora are blending traditional krar and masinko with modern production, keeping the ancient music alive in new forms while reaching audiences across the world.',
   'article',
   3,
-  '/images/krar-music.jpg',
+  '/static/images/krar-and-masinko.png',
   '2025-02-20 09:00:00'
 );
 
@@ -213,7 +213,7 @@ Ge''ez is the classical language of the Ethiopian Orthodox Church — still used
 For the Tigrinya diaspora, learning Fidel is one of the most important ways to maintain connection to language and heritage. Many diaspora parents enroll their children in weekend Tigrinya schools specifically so they can read and write in the ancient script. Every character is a link to a 2,000-year-old civilization.',
   'article',
   3,
-  '/images/geez-script.jpg',
+  '/static/images/geez-script.png',
   '2025-03-01 09:00:00'
 );
 
@@ -234,6 +234,6 @@ The Church of Our Lady Mary of Zion (ቤተ ክርስቲያን ቅድስት ማ�
 Despite the devastating war of 2020–2022, Aksum endures. Its stones have outlasted empires, invasions, and famines. They will outlast this suffering too.',
   'article',
   3,
-  '/images/aksum-city.jpg',
+  '/static/images/axum.png',
   '2025-03-10 09:00:00'
 );
