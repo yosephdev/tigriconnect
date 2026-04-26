@@ -332,7 +332,7 @@ class TigriConnect {
       <div class="min-h-screen">
 
         <!-- ══ ZONE B: Ethiopian Calendar + Word of Day Strip ══ -->
-        <section class="bg-gradient-to-r from-amber-900 via-amber-800 to-stone-800 text-white">
+        <section class="bg-stone-900 text-white">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
 
@@ -392,7 +392,7 @@ class TigriConnect {
         </section>
 
         <!-- Hero Section -->
-        <section class="relative bg-gradient-to-b from-stone-50 to-white overflow-hidden">
+        <section class="relative bg-white overflow-hidden">
           <!-- Subtle pattern overlay -->
           <div
             class="absolute inset-0 opacity-[0.03]"
@@ -547,7 +547,7 @@ class TigriConnect {
 
             <div class="grid md:grid-cols-3 gap-6">
               <!-- Lessons -->
-              <a href="#/lessons" class="group block bg-gradient-to-br from-amber-50 to-orange-50 p-7 rounded-2xl border border-amber-100 hover:border-amber-300 hover:shadow-lg transition-all">
+              <a href="#/lessons" class="group block bg-white p-7 rounded-2xl border border-stone-200 hover:border-amber-400 hover:shadow-lg transition-all">
                 <div class="w-12 h-12 bg-amber-500 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                   <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
@@ -559,7 +559,7 @@ class TigriConnect {
               </a>
 
               <!-- Phrasebook -->
-              <a href="#/phrasebook" class="group block bg-gradient-to-br from-stone-50 to-stone-100 p-7 rounded-2xl border border-stone-200 hover:border-amber-300 hover:shadow-lg transition-all">
+              <a href="#/phrasebook" class="group block bg-white p-7 rounded-2xl border border-stone-200 hover:border-amber-400 hover:shadow-lg transition-all">
                 <div class="w-12 h-12 bg-stone-700 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                   <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
@@ -571,7 +571,7 @@ class TigriConnect {
               </a>
 
               <!-- Stories -->
-              <a href="#/stories" class="group block bg-gradient-to-br from-rose-50 to-orange-50 p-7 rounded-2xl border border-rose-100 hover:border-amber-300 hover:shadow-lg transition-all">
+              <a href="#/stories" class="group block bg-white p-7 rounded-2xl border border-stone-200 hover:border-amber-400 hover:shadow-lg transition-all">
                 <div class="w-12 h-12 bg-rose-500 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                   <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7 7 0 010 14 7 7 0 010-14zm0 0V2m0 4l-2-2m2 2l2-2"/>
@@ -583,19 +583,19 @@ class TigriConnect {
               </a>
 
               <!-- Community -->
-              <a href="#/community" class="group block bg-gradient-to-br from-sky-50 to-blue-50 p-7 rounded-2xl border border-sky-100 hover:border-amber-300 hover:shadow-lg transition-all">
+              <a href="#/community" class="group block bg-white p-7 rounded-2xl border border-stone-200 hover:border-amber-400 hover:shadow-lg transition-all">
                 <div class="w-12 h-12 bg-sky-600 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                   <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
                   </svg>
                 </div>
                 <h3 class="text-xl font-bold text-stone-800 mb-2">Diaspora Community</h3>
-                <p class="text-stone-500 text-sm mb-3">Connect with Tigrinya speakers across 9 countries. Find local groups, share your story, and stay linked to the global Eritrean &amp; Ethiopian Tigrinya diaspora.</p>
+                <p class="text-stone-500 text-sm mb-3">Connect with Tigrinya speakers across the globe. Find local groups, share your story, and stay linked to the worldwide Tigrinya-speaking diaspora from Tigray and beyond.</p>
                 <span class="text-amber-600 font-semibold text-sm inline-flex items-center">Find your community →</span>
               </a>
 
               <!-- Resources -->
-              <a href="#/resources" class="group block bg-gradient-to-br from-emerald-50 to-teal-50 p-7 rounded-2xl border border-emerald-100 hover:border-amber-300 hover:shadow-lg transition-all">
+              <a href="#/resources" class="group block bg-white p-7 rounded-2xl border border-stone-200 hover:border-amber-400 hover:shadow-lg transition-all">
                 <div class="w-12 h-12 bg-emerald-600 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                   <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
@@ -607,14 +607,14 @@ class TigriConnect {
               </a>
 
               <!-- News -->
-              <a href="#/news" class="group block bg-gradient-to-br from-violet-50 to-purple-50 p-7 rounded-2xl border border-violet-100 hover:border-amber-300 hover:shadow-lg transition-all">
+              <a href="#/news" class="group block bg-white p-7 rounded-2xl border border-stone-200 hover:border-amber-400 hover:shadow-lg transition-all">
                 <div class="w-12 h-12 bg-violet-600 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                   <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
                   </svg>
                 </div>
                 <h3 class="text-xl font-bold text-stone-800 mb-2">News &amp; Updates</h3>
-                <p class="text-stone-500 text-sm mb-3">Stay informed with curated news from trusted Eritrean and Tigrinya-language media. 8 categories covering politics, culture, business, and diaspora life.</p>
+                <p class="text-stone-500 text-sm mb-3">Stay informed with curated news from trusted Tigrinya-language and Horn of Africa media. 8 categories covering politics, culture, business, and diaspora life.</p>
                 <span class="text-amber-600 font-semibold text-sm inline-flex items-center">Read latest news →</span>
               </a>
             </div>
@@ -656,7 +656,7 @@ class TigriConnect {
                   </div>
                   <div class="flex items-center gap-3">
                     <span class="w-7 h-7 rounded-full bg-amber-400 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">5</span>
-                    <span class="text-stone-700 font-medium">Food, Cuisine &amp; Eritrean culture</span>
+                    <span class="text-stone-700 font-medium">Food, Cuisine &amp; Tigrinya culture</span>
                     <span class="ml-auto text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">Elementary</span>
                   </div>
                   <div class="flex items-center gap-3 opacity-60">
@@ -702,28 +702,28 @@ class TigriConnect {
         </section>
 
         <!-- Why Tigrinya Facts -->
-        <section class="py-16 bg-amber-600 text-white">
+        <section class="py-16 bg-stone-800 text-white">
           <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-10">
               <h2 class="text-3xl font-bold mb-2">Why Tigrinya matters</h2>
-              <p class="text-amber-100">The language of millions — spoken across continents</p>
+              <p class="text-stone-300">The language of millions — spoken across continents</p>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               <div class="bg-white bg-opacity-10 rounded-2xl p-6 text-center">
                 <div class="text-4xl font-bold mb-1">9M+</div>
-                <div class="text-amber-100 text-sm">Native Tigrinya speakers worldwide</div>
+                <div class="text-stone-300 text-sm">Native Tigrinya speakers worldwide</div>
               </div>
               <div class="bg-white bg-opacity-10 rounded-2xl p-6 text-center">
-                <div class="text-4xl font-bold mb-1">2</div>
-                <div class="text-amber-100 text-sm">Countries where Tigrinya is an official language</div>
+                <div class="text-4xl font-bold mb-1">7M+</div>
+                <div class="text-stone-300 text-sm">Tigrinya speakers in Tigray and the diaspora</div>
               </div>
               <div class="bg-white bg-opacity-10 rounded-2xl p-6 text-center">
                 <div class="text-4xl font-bold mb-1">2,500+</div>
-                <div class="text-amber-100 text-sm">Years of Ge'ez script literary tradition</div>
+                <div class="text-stone-300 text-sm">Years of Ge'ez script literary tradition</div>
               </div>
               <div class="bg-white bg-opacity-10 rounded-2xl p-6 text-center">
                 <div class="text-4xl font-bold mb-1">500k+</div>
-                <div class="text-amber-100 text-sm">Tigrinya diaspora in Europe, USA &amp; Australia</div>
+                <div class="text-stone-300 text-sm">Tigrinya diaspora in Europe, USA &amp; Australia</div>
               </div>
             </div>
           </div>
@@ -737,7 +737,7 @@ class TigriConnect {
                 <span class="inline-block bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-4">For the Diaspora</span>
                 <h2 class="text-3xl font-bold mb-4">New to a country? We've got you.</h2>
                 <p class="text-stone-300 mb-6">
-                  The Resource Hub has verified links to legal aid, immigration support, mental health services, and community organisations — curated for Tigrinya speakers in the US, UK, Europe, Australia, and Canada.
+                  The Resource Hub has verified links to legal aid, immigration support, mental health services, and community organisations — curated for Tigrinya speakers from Tigray living in the US, UK, Europe, Australia, and Canada.
                 </p>
                 <div class="flex flex-wrap gap-2 mb-7">
                   <span class="bg-stone-700 text-stone-200 px-3 py-1 rounded-full text-xs">🇺🇸 United States</span>
@@ -779,11 +779,11 @@ class TigriConnect {
         </section>
 
         <!-- CTA Section -->
-        <section class="py-20 bg-gradient-to-br from-amber-500 via-amber-600 to-orange-600 text-white">
+        <section class="py-20 bg-stone-900 text-white">
           <div class="max-w-4xl mx-auto px-4 text-center">
-            <div class="tigrinya-text text-2xl mb-4 opacity-80">እንኳዕ ብደሓን መፃእኩም</div>
+            <div class="tigrinya-text text-2xl mb-4 text-amber-400">እንኳዕ ብደሓን መፃእኩም</div>
             <h2 class="text-4xl md:text-5xl font-bold mb-6">Join the TigriConnect community</h2>
-            <p class="text-xl mb-10 text-amber-100 max-w-2xl mx-auto">
+            <p class="text-xl mb-10 text-stone-300 max-w-2xl mx-auto">
               Free forever. No ads. Built by and for the Tigrinya-speaking diaspora worldwide.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -793,7 +793,7 @@ class TigriConnect {
                 </svg>
                 Create free account
               </a>
-              <a href="#/lessons" class="bg-amber-700 bg-opacity-50 hover:bg-opacity-70 border border-white border-opacity-30 text-white px-8 py-4 rounded-xl font-bold text-lg transition-colors inline-flex items-center justify-center gap-2">
+              <a href="#/lessons" class="bg-stone-700 hover:bg-stone-600 border border-stone-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition-colors inline-flex items-center justify-center gap-2">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -801,7 +801,7 @@ class TigriConnect {
                 Start lesson 1 — free
               </a>
             </div>
-            <p class="mt-6 text-amber-200 text-sm">
+            <p class="mt-6 text-stone-400 text-sm">
               Already have an account? <a href="#/login" class="underline font-semibold hover:text-white">Sign in</a>
             </p>
           </div>
@@ -1062,7 +1062,7 @@ class TigriConnect {
         <div class="bg-amber-50 border-b border-amber-200">
           <div class="max-w-5xl mx-auto px-4 py-5 flex flex-wrap items-center justify-center gap-6 text-sm text-stone-700">
             <div class="flex items-center gap-2"><i class="fas fa-users text-amber-600"></i> <span>Spoken by <strong>9+ million</strong> people worldwide</span></div>
-            <div class="flex items-center gap-2"><i class="fas fa-globe-africa text-amber-600"></i> <span>Official language of <strong>Eritrea</strong></span></div>
+            <div class="flex items-center gap-2"><i class="fas fa-globe-africa text-amber-600"></i> <span>Spoken in <strong>Tigray</strong>, northern Ethiopia</span></div>
             <div class="flex items-center gap-2"><i class="fas fa-star text-amber-600"></i> <span>Ancient <strong>Ge'ez script</strong> — one of the world's oldest alphabets</span></div>
             <div class="flex items-center gap-2"><i class="fas fa-heart text-amber-600"></i> <span>Connect with your <strong>heritage & diaspora</strong></span></div>
           </div>
@@ -1117,9 +1117,13 @@ class TigriConnect {
         .replace(/bg-amber-600 text-white|bg-white border border-stone-200 text-stone-600 hover:bg-stone-50/g, '').trim();
       btn.classList.add(...(active ? ['bg-amber-600','text-white'] : ['bg-white','border','border-stone-200','text-stone-600','hover:bg-stone-50']));
     });
-    // Re-load with filter
-    const url = level ? `/api/lessons?level=${level}` : '/api/lessons';
-    this._loadLessonsIntoGrid(url);
+    this.loadLessons(level);
+  }
+
+  // Alias kept for compatibility
+  _loadLessonsIntoGrid(url) {
+    const level = new URL(url, 'http://x').searchParams.get('level') || '';
+    this.loadLessons(level);
   }
 
   renderCommunity() {
@@ -1130,7 +1134,7 @@ class TigriConnect {
         <section class="bg-gradient-to-b from-stone-800 to-stone-900 text-white py-16 px-4">
           <div class="max-w-4xl mx-auto text-center">
             <div class="inline-flex items-center gap-2 bg-stone-700 text-stone-300 px-4 py-1.5 rounded-full text-sm mb-5">
-              <i class="fas fa-globe-africa"></i> ሕብረተሰብ · Global Diaspora
+              <i class="fas fa-globe-africa"></i> ሕብረተሰብ · Tigrinya Diaspora
             </div>
             <h1 class="text-4xl font-bold mb-4">The Tigrinya Diaspora</h1>
             <p class="text-stone-300 text-xl max-w-2xl mx-auto">
@@ -1178,23 +1182,22 @@ class TigriConnect {
             </div>
           </div>
 
-          <!-- Community Members (loaded async) -->
-          <div>
-            <div class="flex items-center justify-between mb-6">
-              <h2 class="text-2xl font-bold text-stone-900 flex items-center gap-3">
-                <i class="fas fa-users text-amber-600"></i> Community Members
-              </h2>
-              <div class="flex gap-2">
-                <button id="filter-all" onclick="app._filterCommunity('all')" class="community-filter px-3 py-1.5 bg-amber-600 text-white rounded-lg text-sm">All</button>
-                <button id="filter-diaspora" onclick="app._filterCommunity('diaspora')" class="community-filter px-3 py-1.5 bg-stone-200 text-stone-700 rounded-lg text-sm hover:bg-stone-300">Diaspora</button>
-              </div>
+          <!-- Community Directory (Coming Soon) -->
+          <div class="bg-white rounded-2xl border border-stone-200 p-8 text-center">
+            <div class="w-16 h-16 bg-amber-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-users text-amber-600 text-2xl"></i>
             </div>
-            <div id="community-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              <div class="col-span-full text-center py-12 text-stone-400">
-                <i class="fas fa-spinner fa-spin text-3xl mb-3 block"></i>
-                Loading members...
-              </div>
-            </div>
+            <h2 class="text-xl font-bold text-stone-900 mb-2">Member Directory — Coming Soon</h2>
+            <p class="text-stone-500 max-w-md mx-auto mb-6">
+              Create a free account to be listed in the community directory and connect directly with Tigrinya speakers near you.
+            </p>
+            ${this.currentUser ? `
+              <a href="#/profile" class="inline-flex items-center gap-2 bg-amber-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-amber-700 transition">
+                <i class="fas fa-user-edit"></i> Complete Your Profile
+              </a>` : `
+              <a href="#/register" class="inline-flex items-center gap-2 bg-amber-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-amber-700 transition">
+                <i class="fas fa-user-plus"></i> Create Free Account
+              </a>`}
           </div>
 
           <!-- How to get involved -->
@@ -1245,7 +1248,7 @@ class TigriConnect {
                   <i class="fas fa-newspaper"></i> ዜና · Community News
                 </div>
                 <h1 class="text-4xl font-bold">Tigrinya World News</h1>
-                <p class="text-stone-400 mt-2">Eritrea, Ethiopia, and the global diaspora — curated for our community.</p>
+                <p class="text-stone-400 mt-2">Tigray, Ethiopia, and the global diaspora — curated for our community.</p>
               </div>
               <a href="#/news-tip" class="shrink-0 inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-500 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition">
                 <i class="fas fa-lightbulb"></i> Submit a Tip
@@ -1293,15 +1296,15 @@ class TigriConnect {
             <h2 class="text-xl font-bold text-stone-900 mb-2 flex items-center gap-2">
               <i class="fas fa-external-link-alt text-amber-600"></i> Trusted External Sources
             </h2>
-            <p class="text-stone-500 text-sm mb-5">While our editorial team builds up local coverage, these are trusted sources covering Eritrea, Ethiopia, and the diaspora:</p>
+            <p class="text-stone-500 text-sm mb-5">While our editorial team builds up local coverage, these are trusted sources covering Tigray, Ethiopia, and the diaspora:</p>
             <div class="grid sm:grid-cols-2 gap-3">
               ${[
-                { name: 'Asmarino.com', desc: 'Independent Eritrean news & commentary', url: 'https://asmarino.com' },
-                { name: 'Awate.com', desc: 'Analysis & news on Eritrea and the Horn', url: 'https://awate.com' },
-                { name: 'Shabait.com', desc: 'Eritrean government news (official)', url: 'https://shabait.com' },
                 { name: 'Tigrai Online', desc: 'News from Tigray and the region', url: 'https://tigraionline.com' },
-                { name: 'Horn of Africa Hub', desc: 'Regional news aggregator', url: 'https://hornofafricahub.com' },
-                { name: 'Africa News — Eritrea', desc: 'Pan-African Eritrea coverage', url: 'https://www.africanews.com/tag/eritrea/' },
+                { name: 'Addis Standard', desc: 'Independent Ethiopian news — Tigray coverage', url: 'https://addisstandard.com' },
+                { name: 'The Reporter Ethiopia', desc: 'English-language Ethiopian news', url: 'https://www.thereporterethiopia.com' },
+                { name: 'Horn Affairs', desc: 'Analysis & news on Ethiopia and the Horn', url: 'https://hornaffairs.com' },
+                { name: 'Africa News — Ethiopia', desc: 'Pan-African Ethiopia & Tigray coverage', url: 'https://www.africanews.com/tag/ethiopia/' },
+                { name: 'VOA Tigrinya', desc: 'Voice of America Tigrinya service', url: 'https://www.voatигрина.com' },
               ].map(s => `
                 <a href="${s.url}" target="_blank" rel="noopener noreferrer"
                    class="flex items-center justify-between p-3 border border-stone-200 rounded-lg hover:bg-stone-50 transition group">
@@ -1329,68 +1332,186 @@ class TigriConnect {
   }
 
   renderStories() {
+    const curated = [
+      {
+        type: 'folktale',
+        typeColor: 'bg-amber-100 text-amber-700',
+        icon: '📖',
+        titleTi: 'ዛንታ ኣንበሳን ድሙን',
+        title: 'The Lion and the Cat',
+        excerpt: 'A beloved Tigrinya folktale about wisdom and humility. Long ago, the lion — king of all animals — asked the cat to teach him how to climb trees. The cat agreed, but kept one secret lesson for himself...',
+        author: 'Traditional · Tigrinya Oral Tradition',
+        readTime: '4 min read',
+        img: 'https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0004/02.jpg'
+      },
+      {
+        type: 'article',
+        typeColor: 'bg-sky-100 text-sky-700',
+        icon: '✍️',
+        titleTi: 'ኣቦ ወልዱ ዝበሎ',
+        title: 'What Our Elders Taught Us',
+        excerpt: 'A collection of Tigrinya proverbs and the life lessons embedded in them. "ሰብ ዝሓዘ ዕዮ ይዕወት" — the person who holds on to their work will succeed. These phrases carry centuries of wisdom...',
+        author: 'TigriConnect Editorial',
+        readTime: '6 min read'
+      },
+      {
+        type: 'audio story',
+        typeColor: 'bg-rose-100 text-rose-700',
+        icon: '🎙️',
+        titleTi: 'ናፍቖት ሃገር',
+        title: 'Longing for Home',
+        excerpt: "A spoken-word piece by a Tigrinya speaker in Stockholm, Sweden, reflecting on what it means to carry your homeland in your language, your cooking, and the Ge'ez letters your mother taught you...",
+        author: 'Community Voice · Stockholm, Sweden',
+        readTime: '8 min listen'
+      },
+      {
+        type: 'history',
+        typeColor: 'bg-emerald-100 text-emerald-700',
+        icon: '🏛️',
+        titleTi: 'ታሪኽ ቋንቋ ትግርኛ',
+        title: 'The History of the Tigrinya Language',
+        excerpt: "Tigrinya evolved from Ge'ez, the ancient liturgical language of the Axumite Empire — rooted in Tigray, northern Ethiopia. Today it is spoken by millions across the globe. Here is its story...",
+        author: 'TigriConnect Editorial',
+        readTime: '10 min read'
+      },
+      {
+        type: 'community story',
+        typeColor: 'bg-violet-100 text-violet-700',
+        icon: '🌍',
+        titleTi: 'ሓዳር ኣብ ወጻኢ',
+        title: 'Building a Home Abroad',
+        excerpt: "From Tigray to Melbourne: one family's journey of rebuilding community in a new country. How the Tigrinya language became the thread that kept three generations connected across continents...",
+        author: 'Community Submission · Australia',
+        readTime: '7 min read'
+      },
+      {
+        type: 'culture',
+        typeColor: 'bg-orange-100 text-orange-700',
+        icon: '🎶',
+        titleTi: 'ሙዚቃ ትግርኛ',
+        title: 'The Soul of Tigrinya Music',
+        excerpt: 'From the traditional krar lute to modern diaspora hip-hop — how Tigrinya artists have carried their culture across generations and continents. A guide to the music that defines a people...',
+        author: 'TigriConnect Editorial',
+        readTime: '5 min read'
+      }
+    ];
+
     return `
       <div class="min-h-screen">
-        <!-- Hero Section -->
-        <section class="relative bg-gradient-to-b from-stone-50 to-white overflow-hidden py-12 px-4">
-          <!-- Subtle pattern overlay -->
-          <div
-            class="absolute inset-0 opacity-[0.03]"
-            style="background-image: radial-gradient(circle at 1px 1px, #78350f 1px, transparent 0); background-size: 24px 24px;"
-          ></div>
-
-          <div class="relative max-w-7xl mx-auto">
-            <div class="text-center mb-12">
-              <h1 class="text-4xl font-bold text-stone-900 mb-4">
-                <span class="tigrinya-text">ዛንታታት</span> • Cultural Stories
-              </h1>
-              <p class="text-xl text-stone-600">
-                Discover and share the rich heritage of Tigrinya culture
-              </p>
+        <!-- Hero -->
+        <section class="relative bg-gradient-to-br from-rose-900 via-stone-900 to-stone-800 text-white overflow-hidden py-20 px-4">
+          <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, #fff 1px, transparent 0); background-size: 32px 32px;"></div>
+          <div class="relative max-w-5xl mx-auto text-center">
+            <span class="inline-block bg-white bg-opacity-10 border border-white border-opacity-20 text-white text-sm font-semibold px-4 py-1 rounded-full mb-5">ዛንታታት</span>
+            <h1 class="text-5xl md:text-6xl font-bold mb-5">Cultural Stories</h1>
+            <p class="text-xl text-stone-300 max-w-2xl mx-auto mb-8">
+              Folktales, oral histories, diaspora voices, and cultural essays — preserving the Tigrinya heritage one story at a time.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+              ${this.currentUser ? `
+                <button id="create-story-btn" class="bg-amber-500 hover:bg-amber-600 text-white px-7 py-3 rounded-xl font-bold transition inline-flex items-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                  Share Your Story
+                </button>
+              ` : `
+                <a href="#/register" class="bg-amber-500 hover:bg-amber-600 text-white px-7 py-3 rounded-xl font-bold transition inline-flex items-center gap-2">
+                  Join to share your story
+                </a>
+              `}
+              <a href="#/phrasebook" class="bg-white bg-opacity-10 hover:bg-opacity-20 border border-white border-opacity-20 text-white px-7 py-3 rounded-xl font-bold transition">
+                Browse Phrasebook
+              </a>
             </div>
           </div>
         </section>
 
-        <!-- Content Section -->
+        <!-- Type Filters + Community Grid -->
         <section class="py-16 bg-white">
           <div class="max-w-7xl mx-auto px-4">
-            ${
-              this.currentUser
-                ? `
-            <div class="bg-stone-50 rounded-lg shadow-soft border border-stone-200 p-6 mb-8">
-              <button id="create-story-btn" class="bg-amber-600 text-white px-6 py-3 rounded-lg hover:bg-amber-700 transition">
-                <i class="fas fa-plus mr-2"></i> Share Your Story
+
+            <!-- Filter bar -->
+            <div class="flex flex-wrap gap-3 mb-10">
+              <button data-type="" class="story-filter px-5 py-2 bg-amber-600 text-white rounded-xl font-semibold text-sm hover:bg-amber-700 transition">All</button>
+              <button data-type="article" class="story-filter px-5 py-2 bg-stone-100 text-stone-600 rounded-xl font-semibold text-sm hover:bg-stone-200 transition">Articles</button>
+              <button data-type="audio_story" class="story-filter px-5 py-2 bg-stone-100 text-stone-600 rounded-xl font-semibold text-sm hover:bg-stone-200 transition">Audio Stories</button>
+              <button data-type="community_story" class="story-filter px-5 py-2 bg-stone-100 text-stone-600 rounded-xl font-semibold text-sm hover:bg-stone-200 transition">Community Stories</button>
+            </div>
+
+            <!-- Community-submitted stories from DB -->
+            <div id="stories-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+              <div class="text-center py-8 col-span-full">
+                <div class="inline-block w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mb-3"></div>
+                <p class="text-stone-500">Loading community stories…</p>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-stone-100 pt-14 mb-10">
+              <div class="flex items-center gap-4 mb-8">
+                <h2 class="text-2xl font-bold text-stone-800">Editorial &amp; Curated Stories</h2>
+                <span class="bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full">Featured</span>
+              </div>
+            </div>
+
+            <!-- Curated 6-card grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${curated.map(s => `
+                <article class="bg-white border border-stone-200 rounded-2xl overflow-hidden hover:shadow-lg hover:border-amber-200 transition group">
+                  ${s.img ? `<img src="${s.img}" alt="${s.title}" class="w-full h-48 object-cover">` : `<div class="bg-stone-50 px-6 pt-6 pb-4"><div class="flex items-center justify-between mb-3"><span class="text-xs font-bold px-3 py-1 rounded-full ${s.typeColor}">${s.type}</span><span class="text-xl">${s.icon}</span></div></div>`}
+                  <div class="px-6 pt-4 pb-2">
+                    ${s.img ? `<div class="flex items-center justify-between mb-2"><span class="text-xs font-bold px-3 py-1 rounded-full ${s.typeColor}">${s.type}</span><span class="text-xl">${s.icon}</span></div>` : ''}
+                    <div class="tigrinya-text text-stone-500 text-sm mb-1">${s.titleTi}</div>
+                    <h3 class="text-lg font-bold text-stone-800 group-hover:text-amber-600 transition mb-3">${s.title}</h3>
+                  </div>
+                  <div class="px-6 pb-5">
+                    <p class="text-stone-500 text-sm leading-relaxed mb-4">${s.excerpt}</p>
+                    <div class="flex items-center justify-between text-xs text-stone-400">
+                      <span>${s.author}</span>
+                      <span class="font-medium">${s.readTime}</span>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- Proverbs strip -->
+        <section class="py-14 bg-stone-900 text-white">
+          <div class="max-w-5xl mx-auto px-4 text-center">
+            <div class="text-xs font-bold text-stone-400 uppercase tracking-widest mb-6">Tigrinya Proverbs · ምስሌታት ትግርኛ</div>
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-stone-800 rounded-xl p-6">
+                <div class="tigrinya-text text-amber-400 text-xl mb-2">ሓደ ምስ ሓደ ይወዳደር።</div>
+                <div class="text-stone-300 text-sm">"One competes with one's equal." — Know your strengths.</div>
+              </div>
+              <div class="bg-stone-800 rounded-xl p-6">
+                <div class="tigrinya-text text-amber-400 text-xl mb-2">ኢድ ምስ ኢድ ዝሓሸ ሓይሊ ኣለዎ።</div>
+                <div class="text-stone-300 text-sm">"Hand with hand has better strength." — Unity matters.</div>
+              </div>
+              <div class="bg-stone-800 rounded-xl p-6">
+                <div class="tigrinya-text text-amber-400 text-xl mb-2">ቋንቋና ክንሕልዎ ኣለና።</div>
+                <div class="text-stone-300 text-sm">"We must preserve our language." — Culture lives in words.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA to submit -->
+        <section class="py-14 bg-amber-50 border-t border-amber-100">
+          <div class="max-w-3xl mx-auto px-4 text-center">
+            <div class="text-3xl mb-3">✍️</div>
+            <h2 class="text-2xl font-bold text-stone-800 mb-3">Have a story to share?</h2>
+            <p class="text-stone-500 mb-6">Every voice matters. Share a folktale, a memory of home, a cultural piece, or an audio story. Your submission helps preserve Tigrinya heritage for the next generation.</p>
+            ${this.currentUser ? `
+              <button id="create-story-btn-2" onclick="document.getElementById('create-story-btn')?.click()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-8 py-3 rounded-xl transition">
+                Submit your story
               </button>
-            </div>
-            `
-                : ""
-            }
-
-            <!-- Filters -->
-            <div class="bg-stone-50 rounded-lg shadow-soft border border-stone-200 p-6 mb-8">
-              <div class="flex flex-wrap gap-4">
-                <button data-type="" class="story-filter px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition">
-                  All Stories
-                </button>
-                <button data-type="article" class="story-filter px-4 py-2 bg-stone-200 text-stone-700 rounded-lg hover:bg-stone-300 transition">
-                  Articles
-                </button>
-                <button data-type="audio_story" class="story-filter px-4 py-2 bg-stone-200 text-stone-700 rounded-lg hover:bg-stone-300 transition">
-                  Audio Stories
-                </button>
-                <button data-type="community_story" class="story-filter px-4 py-2 bg-stone-200 text-stone-700 rounded-lg hover:bg-stone-300 transition">
-                  Community Stories
-                </button>
-              </div>
-            </div>
-
-            <!-- Stories Grid -->
-            <div id="stories-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div class="text-center py-8">
-                <i class="fas fa-spinner fa-spin text-4xl text-amber-600"></i>
-                <p class="mt-4 text-stone-600">Loading stories...</p>
-              </div>
-            </div>
+            ` : `
+              <a href="#/register" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-8 py-3 rounded-xl transition inline-block">
+                Create a free account to submit
+              </a>
+            `}
           </div>
         </section>
 
@@ -1429,6 +1550,48 @@ class TigriConnect {
               <div class="text-center py-8">
                 <i class="fas fa-spinner fa-spin text-4xl text-amber-600"></i>
                 <p class="mt-4 text-stone-600">Loading story...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        ${this.renderFooter()}
+      </div>
+    `;
+  }
+
+  renderLessonDetail(id) {
+    return `
+      <div class="min-h-screen bg-stone-50">
+        <!-- Hero -->
+        <section class="relative bg-gradient-to-b from-amber-900 to-stone-800 text-white overflow-hidden py-10 px-4">
+          <div
+            class="absolute inset-0 opacity-[0.04]"
+            style="background-image: radial-gradient(circle at 1px 1px, #fbbf24 1px, transparent 0); background-size: 24px 24px;"
+          ></div>
+          <div class="relative max-w-4xl mx-auto">
+            <a href="#/lessons" class="text-amber-300 hover:text-white text-sm inline-flex items-center gap-1 mb-6 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+              </svg>
+              Back to Lessons
+            </a>
+            <div class="text-center">
+              <h1 class="text-3xl font-bold mb-2">
+                <span class="tigrinya-text">ትምህርቲ</span> • Lesson
+              </h1>
+              <p class="text-amber-200">Tigrinya Language Learning</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Content -->
+        <section class="py-12 px-4">
+          <div class="max-w-4xl mx-auto">
+            <div id="lesson-detail-container">
+              <div class="text-center py-16">
+                <div class="inline-block w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p class="text-stone-500">Loading lesson…</p>
               </div>
             </div>
           </div>
@@ -1910,7 +2073,7 @@ class TigriConnect {
       { title: 'Introductions · ምቕራብ ርእሰ-ብርእሲ', icon: 'fa-user', phrases: [
         { ti: 'ስመይ ... እዩ',       tr: 'Ismey … eyu',        en: 'My name is …' },
         { ti: 'ካበይ ኢኻ?',         tr: 'Kabeyi ikha?',       en: 'Where are you from?' },
-        { ti: 'ካብ ኤርትራ እየ',      tr: 'Kab Eritrea eye',    en: 'I am from Eritrea' },
+        { ti: 'ካብ ትግራይ እየ',     tr: 'Kab Tigray eye',     en: 'I am from Tigray' },
         { ti: 'ትግርኛ ትዛረብ ዶ?',    tr: 'Tigrinya tzareb do?',en: 'Do you speak Tigrinya?' },
         { ti: 'ቁሩብ ትግርኛ እፈልጥ',  tr: 'Qurub Tigrinya efelt',en: 'I know a little Tigrinya' },
       ]},
@@ -2707,8 +2870,6 @@ class TigriConnect {
       const id = hash.split("/")[2];
       this.loadLessonDetail(id);
     } else if (hash === "/community") {
-      this.loadCommunity();
-      this.setupCommunityFilters();
     } else if (hash === "/news") {
       this.loadNews();
     } else if (hash.startsWith("/news/")) {
@@ -3197,6 +3358,7 @@ class TigriConnect {
       const users = response.data.users;
 
       const container = document.getElementById("community-container");
+      if (!container) return;
       if (users.length === 0) {
         container.innerHTML = `
           <div class="col-span-full text-center py-8">
@@ -3307,34 +3469,29 @@ class TigriConnect {
       container.innerHTML = news
         .map(
           (item) => `
-        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition overflow-hidden">
+        <div class="bg-white rounded-2xl border border-stone-200 hover:shadow-lg hover:border-amber-200 transition overflow-hidden">
           <div class="p-6">
             <div class="flex items-center justify-between mb-4">
-              <span class="inline-block bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full font-semibold uppercase">
+              <span class="inline-block bg-amber-100 text-amber-800 text-xs px-3 py-1 rounded-full font-semibold uppercase">
                 ${item.category || "general"}
               </span>
-              <span class="text-gray-500 text-sm">
+              <span class="text-stone-500 text-sm">
                 ${new Date(item.published_at).toLocaleDateString()}
               </span>
             </div>
-            <h3 class="text-2xl font-bold text-gray-800 mb-2">${item.title}</h3>
+            <h3 class="text-xl font-bold text-stone-800 mb-2">${item.title}</h3>
             ${
               item.title_ti
-                ? `<p class="tigrinya-text text-lg text-gray-600 mb-3">${item.title_ti}</p>`
+                ? `<p class="tigrinya-text text-base text-stone-600 mb-3">${item.title_ti}</p>`
                 : ""
             }
-            <p class="text-gray-600 mb-4">${item.content.substring(
-              0,
-              150
-            )}...</p>
+            <p class="text-stone-600 mb-4">${item.content.substring(0, 180)}...</p>
             <div class="flex items-center justify-between">
-              <span class="text-gray-600 text-sm">
+              <span class="text-stone-500 text-sm">
                 <i class="fas fa-user mr-1"></i> ${item.author_name}
               </span>
-              <a href="#/news/${
-                item.id
-              }" class="text-blue-600 font-semibold hover:text-blue-700">
-                Read More <i class="fas fa-arrow-right ml-1"></i>
+              <a href="#/news/${item.id}" class="text-amber-600 font-semibold hover:text-amber-700 inline-flex items-center gap-1">
+                Read More <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </a>
             </div>
           </div>
@@ -3402,8 +3559,8 @@ class TigriConnect {
             }
           </div>
 
-          <div class="border-t pt-8">
-            <h3 class="text-2xl font-bold text-gray-800 mb-6">
+          <div class="border-t border-stone-200 p-8">
+            <h3 class="text-xl font-bold text-stone-800 mb-6">
               <i class="fas fa-comments mr-2"></i> Comments (${comments.length})
             </h3>
 
@@ -3419,7 +3576,7 @@ class TigriConnect {
               </form>
             `
                 : `
-              <div class="bg-gray-100 p-4 rounded-lg mb-8">
+              <div class="bg-stone-50 border border-stone-200 p-4 rounded-xl mb-8">
                 <p class="text-gray-600">
                   <a href="#/login" class="text-blue-600 font-semibold">Login</a> to add comments
                 </p>
@@ -3432,7 +3589,7 @@ class TigriConnect {
                 comments
                   .map(
                     (comment) => `
-                <div class="bg-gray-50 rounded-lg p-4">
+                <div class="bg-stone-50 border border-stone-100 rounded-xl p-4">
                   <div class="flex items-center mb-2">
                     <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white text-sm mr-3">
                       <i class="fas fa-user"></i>
@@ -3497,62 +3654,76 @@ class TigriConnect {
       const stories = response.data.stories;
 
       const container = document.getElementById("stories-container");
+      if (!container) return;
       if (stories.length === 0) {
         container.innerHTML = `
-          <div class="col-span-full text-center py-8">
-            <i class="fas fa-book-open text-6xl text-gray-300 mb-4"></i>
-            <p class="text-gray-600">No stories found</p>
+          <div class="col-span-full py-10 text-center">
+            <div class="text-5xl mb-4">📚</div>
+            <p class="text-stone-500 font-medium mb-2">No community stories yet — be the first!</p>
+            <p class="text-stone-400 text-sm">See the curated stories below while the community gets started.</p>
           </div>
         `;
         return;
       }
 
+      const typeColors = {
+        article: 'bg-sky-100 text-sky-700',
+        audio_story: 'bg-rose-100 text-rose-700',
+        community_story: 'bg-violet-100 text-violet-700',
+      };
       container.innerHTML = stories
-        .map(
-          (story) => `
-        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition overflow-hidden">
-          <div class="p-6">
-            <div class="flex items-center justify-between mb-4">
-              <span class="inline-block bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full font-semibold">
-                ${story.story_type.replace("_", " ")}
-              </span>
-              ${
-                story.audio_url
-                  ? '<i class="fas fa-volume-up text-green-600"></i>'
-                  : ""
-              }
-            </div>
-            <h3 class="text-xl font-bold text-gray-800 mb-2">${story.title}</h3>
-            ${
-              story.title_ti
-                ? `<p class="tigrinya-text text-gray-600 mb-3">${story.title_ti}</p>`
-                : ""
-            }
-            <p class="text-gray-600 mb-4">${story.content.substring(
-              0,
-              120
-            )}...</p>
-            <div class="flex items-center justify-between">
-              <span class="text-gray-600 text-sm">
-                <i class="fas fa-user mr-1"></i> ${story.author_name}
-              </span>
-              <a href="#/story/${
-                story.id
-              }" class="text-green-600 font-semibold hover:text-green-700">
-                Read More <i class="fas fa-arrow-right ml-1"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      `
-        )
+        .map((story) => {
+          const tc = typeColors[story.story_type] || 'bg-amber-100 text-amber-700';
+          const hasAudio = !!story.audio_url;
+          // Extract first image URL from markdown content
+          const imgMatch = story.content.match(/!\[([^\]]*)\]\(([^)]+)\)/);
+          const thumbUrl = imgMatch ? imgMatch[2] : null;
+          // Strip markdown syntax for clean preview text
+          const preview = story.content
+            .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+            .replace(/#{1,6}\s+/g, '')
+            .replace(/\*\*([^*]+)\*\*/g, '$1')
+            .replace(/\*([^*]+)\*/g, '$1')
+            .replace(/\* \* \*/g, '')
+            .replace(/\n+/g, ' ')
+            .trim()
+            .substring(0, 130);
+          return `
+            <article class="bg-white border border-stone-200 rounded-2xl overflow-hidden hover:shadow-lg hover:border-amber-200 transition group">
+              ${thumbUrl
+                ? `<img src="${thumbUrl}" alt="${story.title}" class="w-full h-44 object-cover">`
+                : `<div class="bg-stone-50 px-6 pt-6 pb-2"></div>`}
+              <div class="px-6 pt-4 pb-2">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full ${tc}">
+                    ${story.story_type.replace(/_/g, ' ')}
+                  </span>
+                  ${hasAudio ? '<span title="Audio story" class="text-rose-500">🎙️</span>' : ''}
+                </div>
+                ${story.title_ti ? `<div class="tigrinya-text text-stone-400 text-sm mb-1">${story.title_ti}</div>` : ''}
+                <h3 class="text-lg font-bold text-stone-800 group-hover:text-amber-600 transition">${story.title}</h3>
+              </div>
+              <div class="px-6 pb-5">
+                <p class="text-stone-500 text-sm leading-relaxed mb-4">${preview}…</p>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-stone-400">${story.author_name || 'Community'}</span>
+                  <a href="#/story/${story.id}" class="text-amber-600 font-semibold text-sm hover:text-amber-700 inline-flex items-center gap-1">
+                    Read more
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
         .join("");
     } catch (error) {
       console.error("Failed to load stories:", error);
-      document.getElementById("stories-container").innerHTML = `
-        <div class="col-span-full text-center py-8 text-red-600">
-          <i class="fas fa-exclamation-circle text-4xl mb-2"></i>
-          <p>Failed to load stories</p>
+      const c = document.getElementById("stories-container");
+      if (c) c.innerHTML = `
+        <div class="col-span-full py-8 text-center text-stone-400">
+          <div class="text-4xl mb-2">⚠️</div>
+          <p>Could not load stories right now. Please try again.</p>
         </div>
       `;
     }
@@ -3577,6 +3748,38 @@ class TigriConnect {
     });
   }
 
+  _parseStoryMarkdown(md) {
+    if (!md) return '';
+    return md
+      // Images: ![alt](url)
+      .replace(/!\[([^\]]*)\]\(([^)]+)\)/g,
+        '<img src="$2" alt="$1" class="w-full rounded-xl my-4 shadow-md object-cover" style="max-height:420px;">')
+      // H5: ##### text
+      .replace(/^#{5}\s+(.+)$/gm,
+        '<h5 class="text-xs font-semibold text-stone-500 uppercase tracking-wider mt-6 mb-1">$1</h5>')
+      // H4: #### text
+      .replace(/^#{4}\s+(.+)$/gm,
+        '<h4 class="text-sm font-bold text-stone-700 mt-5 mb-1">$1</h4>')
+      // H3: ### text
+      .replace(/^#{3}\s+(.+)$/gm,
+        '<h3 class="text-lg font-bold text-stone-800 mt-5 mb-2">$1</h3>')
+      // HR: * * *
+      .replace(/^\*\s\*\s\*$/gm,
+        '<hr class="my-6 border-stone-200">')
+      // Bold: **text**
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      // Italic: *text*
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      // Links: [text](url)
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener" class="text-amber-600 hover:underline">$1</a>')
+      // Blank lines → paragraph breaks
+      .replace(/\n{2,}/g, '</p><p class="text-stone-700 leading-relaxed my-3">')
+      // Wrap in paragraph
+      .replace(/^(.)/s, '<p class="text-stone-700 leading-relaxed my-3">$1')
+      + '</p>';
+  }
+
   async loadStoryDetail(id) {
     try {
       const response = await axios.get(`${this.apiBase}/stories/${id}`);
@@ -3584,48 +3787,38 @@ class TigriConnect {
       const comments = response.data.comments;
 
       const container = document.getElementById("story-detail-container");
+      const typeColors = {article:'bg-sky-100 text-sky-700',audio_story:'bg-rose-100 text-rose-700',community_story:'bg-violet-100 text-violet-700'};
+      const tc = typeColors[story.story_type] || 'bg-amber-100 text-amber-700';
       container.innerHTML = `
-        <div class="bg-white rounded-xl shadow-lg p-8">
-          <div class="mb-6">
-            <a href="#/stories" class="text-green-600 hover:text-green-700">
-              <i class="fas fa-arrow-left mr-2"></i> Back to Stories
+        <div class="bg-white rounded-2xl shadow-soft border border-stone-200 overflow-hidden">
+          <div class="p-6 border-b border-stone-100">
+            <a href="#/stories" class="text-amber-600 hover:text-amber-700 text-sm font-medium inline-flex items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+              Back to Stories
             </a>
           </div>
 
-          <div class="mb-8">
-            <span class="inline-block bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full font-semibold uppercase mb-4">
-              ${story.story_type.replace("_", " ")}
+          <div class="p-8 pb-4">
+            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-4 ${tc}">
+              ${story.story_type.replace(/_/g, " ")}
             </span>
-            <h1 class="text-4xl font-bold text-gray-800 mb-2">${
-              story.title
-            }</h1>
-            ${
-              story.title_ti
-                ? `<h2 class="tigrinya-text text-2xl text-gray-600 mb-4">${story.title_ti}</h2>`
-                : ""
-            }
-            <div class="flex items-center text-gray-600 mb-6">
-              <i class="fas fa-user mr-2"></i>
-              <span class="mr-4">${story.author_name}</span>
-              <i class="fas fa-calendar mr-2"></i>
-              <span>${new Date(story.published_at).toLocaleDateString()}</span>
+            ${story.title_ti ? `<div class="tigrinya-text text-stone-500 text-sm mb-1">${story.title_ti}</div>` : ''}
+            <h1 class="text-3xl font-bold text-stone-900 mb-3">${story.title}</h1>
+            <div class="flex items-center gap-3 text-stone-500 text-sm mb-6">
+              <span class="flex items-center gap-1"><i class="fas fa-user"></i> ${story.author_name}</span>
+              <span class="text-stone-300">·</span>
+              <span>${new Date(story.published_at).toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'})}</span>
             </div>
           </div>
 
           <div class="prose max-w-none mb-8">
-            <p class="text-gray-700 text-lg leading-relaxed whitespace-pre-wrap">${
-              story.content
-            }</p>
-            ${
-              story.content_ti
-                ? `
-              <div class="mt-6 p-6 bg-gray-50 rounded-lg">
-                <h3 class="tigrinya-text text-xl font-bold mb-4">ትግርኛ</h3>
-                <p class="tigrinya-text text-gray-700 text-lg leading-relaxed whitespace-pre-wrap">${story.content_ti}</p>
+            <div class="story-content text-stone-700 leading-relaxed">${this._parseStoryMarkdown(story.content)}</div>
+            ${story.content_ti ? `
+              <div class="mt-6 p-6 bg-stone-50 rounded-xl border border-stone-200">
+                <h3 class="tigrinya-text text-xl font-bold text-stone-800 mb-4">ትግርኛ ትሕዝቶ</h3>
+                <div class="tigrinya-text story-content text-stone-700 leading-relaxed">${this._parseStoryMarkdown(story.content_ti)}</div>
               </div>
-            `
-                : ""
-            }
+            ` : ''}
           </div>
 
           <div class="border-t pt-8">
@@ -3638,16 +3831,15 @@ class TigriConnect {
                 ? `
               <form id="comment-form" class="mb-8">
                 <textarea name="comment_text" required rows="3" placeholder="Add your comment..."
-                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 mb-4"></textarea>
-                <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition">
+                  class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber-500 mb-4 text-stone-800"></textarea>
+                <button type="submit" class="bg-amber-600 text-white px-6 py-2 rounded-lg hover:bg-amber-700 transition">
                   <i class="fas fa-paper-plane mr-2"></i> Post Comment
                 </button>
               </form>
             `
                 : `
               <div class="bg-gray-100 p-4 rounded-lg mb-8">
-                <p class="text-gray-600">
-                  <a href="#/login" class="text-green-600 font-semibold">Login</a> to add comments
+                <p class="text-stone-600"><a href="#/login" class="text-amber-600 font-semibold">Sign in</a> to leave a comment
                 </p>
               </div>
             `
