@@ -590,7 +590,7 @@ class TigriConnect {
                   </svg>
                 </div>
                 <h3 class="text-xl font-bold text-stone-800 mb-2">Diaspora Community</h3>
-                <p class="text-stone-500 text-sm mb-3">Connect with Tigrinya speakers across the globe. Find local groups, share your story, and stay linked to the worldwide Tigrinya-speaking diaspora from Tigray and beyond.</p>
+                <p class="text-stone-500 text-sm mb-3">Connect with Tigrinya speakers worldwide — from Tigray, Eritrea, and the global diaspora. Find local groups, share your story, and stay linked to your community.</p>
                 <span class="text-amber-600 font-semibold text-sm inline-flex items-center">Find your community →</span>
               </a>
 
@@ -614,7 +614,7 @@ class TigriConnect {
                   </svg>
                 </div>
                 <h3 class="text-xl font-bold text-stone-800 mb-2">News &amp; Updates</h3>
-                <p class="text-stone-500 text-sm mb-3">Stay informed with curated news from trusted Tigrinya-language and Horn of Africa media. 8 categories covering politics, culture, business, and diaspora life.</p>
+                <p class="text-stone-500 text-sm mb-3">Stay informed with curated news from trusted Tigrinya-language media covering Tigray, Eritrea, and the diaspora. Politics, culture, sports, and more.</p>
                 <span class="text-amber-600 font-semibold text-sm inline-flex items-center">Read latest news →</span>
               </a>
             </div>
@@ -714,8 +714,8 @@ class TigriConnect {
                 <div class="text-stone-300 text-sm">Native Tigrinya speakers worldwide</div>
               </div>
               <div class="bg-white bg-opacity-10 rounded-2xl p-6 text-center">
-                <div class="text-4xl font-bold mb-1">7M+</div>
-                <div class="text-stone-300 text-sm">Tigrinya speakers in Tigray and the diaspora</div>
+                <div class="text-4xl font-bold mb-1">2</div>
+                <div class="text-stone-300 text-sm">Countries where Tigrinya is an official language</div>
               </div>
               <div class="bg-white bg-opacity-10 rounded-2xl p-6 text-center">
                 <div class="text-4xl font-bold mb-1">2,500+</div>
@@ -1062,7 +1062,7 @@ class TigriConnect {
         <div class="bg-amber-50 border-b border-amber-200">
           <div class="max-w-5xl mx-auto px-4 py-5 flex flex-wrap items-center justify-center gap-6 text-sm text-stone-700">
             <div class="flex items-center gap-2"><i class="fas fa-users text-amber-600"></i> <span>Spoken by <strong>9+ million</strong> people worldwide</span></div>
-            <div class="flex items-center gap-2"><i class="fas fa-globe-africa text-amber-600"></i> <span>Spoken in <strong>Tigray</strong>, northern Ethiopia</span></div>
+            <div class="flex items-center gap-2"><i class="fas fa-globe-africa text-amber-600"></i> <span>Spoken in <strong>Tigray</strong> &amp; <strong>Eritrea</strong></span></div>
             <div class="flex items-center gap-2"><i class="fas fa-star text-amber-600"></i> <span>Ancient <strong>Ge'ez script</strong> — one of the world's oldest alphabets</span></div>
             <div class="flex items-center gap-2"><i class="fas fa-heart text-amber-600"></i> <span>Connect with your <strong>heritage & diaspora</strong></span></div>
           </div>
@@ -1248,7 +1248,7 @@ class TigriConnect {
                   <i class="fas fa-newspaper"></i> ዜና · Community News
                 </div>
                 <h1 class="text-4xl font-bold">Tigrinya World News</h1>
-                <p class="text-stone-400 mt-2">Tigray, Ethiopia, and the global diaspora — curated for our community.</p>
+                <p class="text-stone-400 mt-2">Tigray, Eritrea, and the global Tigrinya diaspora — curated for our community.</p>
               </div>
               <a href="#/news-tip" class="shrink-0 inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-500 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition">
                 <i class="fas fa-lightbulb"></i> Submit a Tip
@@ -1296,15 +1296,15 @@ class TigriConnect {
             <h2 class="text-xl font-bold text-stone-900 mb-2 flex items-center gap-2">
               <i class="fas fa-external-link-alt text-amber-600"></i> Trusted External Sources
             </h2>
-            <p class="text-stone-500 text-sm mb-5">While our editorial team builds up local coverage, these are trusted sources covering Tigray, Ethiopia, and the diaspora:</p>
+            <p class="text-stone-500 text-sm mb-5">While our editorial team builds up local coverage, these are trusted sources covering Tigray, Eritrea, and the Horn of Africa:</p>
             <div class="grid sm:grid-cols-2 gap-3">
               ${[
                 { name: 'Tigrai Online', desc: 'News from Tigray and the region', url: 'https://tigraionline.com' },
-                { name: 'Addis Standard', desc: 'Independent Ethiopian news — Tigray coverage', url: 'https://addisstandard.com' },
-                { name: 'The Reporter Ethiopia', desc: 'English-language Ethiopian news', url: 'https://www.thereporterethiopia.com' },
-                { name: 'Horn Affairs', desc: 'Analysis & news on Ethiopia and the Horn', url: 'https://hornaffairs.com' },
-                { name: 'Africa News — Ethiopia', desc: 'Pan-African Ethiopia & Tigray coverage', url: 'https://www.africanews.com/tag/ethiopia/' },
-                { name: 'VOA Tigrinya', desc: 'Voice of America Tigrinya service', url: 'https://www.voatигрина.com' },
+                { name: 'Addis Standard', desc: 'Independent Ethiopian & Tigray news', url: 'https://addisstandard.com' },
+                { name: 'Asmarino.com', desc: 'Independent Tigrinya-language news & commentary', url: 'https://asmarino.com' },
+                { name: 'Awate.com', desc: 'Analysis & news on the Horn of Africa', url: 'https://awate.com' },
+                { name: 'Horn Affairs', desc: 'Analysis of Ethiopia and the Horn', url: 'https://hornaffairs.com' },
+                { name: 'VOA Tigrinya', desc: 'Voice of America — Tigrinya service', url: 'https://www.voatигрина.com' },
               ].map(s => `
                 <a href="${s.url}" target="_blank" rel="noopener noreferrer"
                    class="flex items-center justify-between p-3 border border-stone-200 rounded-lg hover:bg-stone-50 transition group">
@@ -1360,7 +1360,7 @@ class TigriConnect {
         icon: '🎙️',
         titleTi: 'ናፍቖት ሃገር',
         title: 'Longing for Home',
-        excerpt: "A spoken-word piece by a Tigrinya speaker in Stockholm, Sweden, reflecting on what it means to carry your homeland in your language, your cooking, and the Ge'ez letters your mother taught you...",
+        excerpt: "A spoken-word piece by a Tigrinya diaspora member in Stockholm, Sweden, reflecting on what it means to carry your homeland in your language, your cooking, and the Ge'ez letters your mother taught you...",
         author: 'Community Voice · Stockholm, Sweden',
         readTime: '8 min listen'
       },
@@ -1370,7 +1370,7 @@ class TigriConnect {
         icon: '🏛️',
         titleTi: 'ታሪኽ ቋንቋ ትግርኛ',
         title: 'The History of the Tigrinya Language',
-        excerpt: "Tigrinya evolved from Ge'ez, the ancient liturgical language of the Axumite Empire — rooted in Tigray, northern Ethiopia. Today it is spoken by millions across the globe. Here is its story...",
+        excerpt: "Tigrinya evolved from Ge'ez, the ancient liturgical language of the Axumite Empire, shared by Tigray and Eritrea. Today it is spoken by over 9 million people across the globe. Here is its story...",
         author: 'TigriConnect Editorial',
         readTime: '10 min read'
       },
@@ -1380,7 +1380,7 @@ class TigriConnect {
         icon: '🌍',
         titleTi: 'ሓዳር ኣብ ወጻኢ',
         title: 'Building a Home Abroad',
-        excerpt: "From Tigray to Melbourne: one family's journey of rebuilding community in a new country. How the Tigrinya language became the thread that kept three generations connected across continents...",
+        excerpt: "From the Horn of Africa to Melbourne: one Tigrinya family's journey of rebuilding community abroad. How the language became the thread that kept three generations connected across continents...",
         author: 'Community Submission · Australia',
         readTime: '7 min read'
       },
@@ -2326,6 +2326,44 @@ class TigriConnect {
   // ══════════════════════════════════════════════════════════════════════
   //  NEWS TIP PAGE
   // ══════════════════════════════════════════════════════════════════════
+  renderNewsDetail(id) {
+    return `
+      <div class="min-h-screen bg-stone-50">
+        <!-- Hero -->
+        <section class="relative bg-gradient-to-b from-stone-800 to-stone-900 text-white py-10 px-4">
+          <div class="relative max-w-4xl mx-auto">
+            <a href="#/news" class="text-stone-300 hover:text-white text-sm inline-flex items-center gap-1 mb-6 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+              </svg>
+              Back to News
+            </a>
+            <div class="text-center">
+              <h1 class="text-3xl font-bold mb-2">
+                <span class="tigrinya-text">ዜና</span> · News
+              </h1>
+              <p class="text-stone-400">Tigrinya World News</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Content -->
+        <section class="py-12 px-4">
+          <div class="max-w-4xl mx-auto">
+            <div id="news-detail-container">
+              <div class="text-center py-16">
+                <div class="inline-block w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p class="text-stone-500">Loading article…</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        ${this.renderFooter()}
+      </div>
+    `;
+  }
+
   renderNewsTip() {
     return `
       <div class="min-h-screen bg-stone-50">
@@ -3518,41 +3556,31 @@ class TigriConnect {
 
       const container = document.getElementById("news-detail-container");
       container.innerHTML = `
-        <div class="bg-white rounded-xl shadow-lg p-8">
-          <div class="mb-6">
-            <a href="#/news" class="text-blue-600 hover:text-blue-700">
-              <i class="fas fa-arrow-left mr-2"></i> Back to News
-            </a>
-          </div>
-
+        <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8">
           <div class="mb-8">
-            <span class="inline-block bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full font-semibold uppercase mb-4">
+            <span class="inline-block bg-amber-100 text-amber-800 text-xs px-3 py-1 rounded-full font-semibold uppercase mb-4">
               ${news.category || "general"}
             </span>
-            <h1 class="text-4xl font-bold text-gray-800 mb-2">${news.title}</h1>
+            <h1 class="text-3xl font-bold text-stone-900 mb-3">${news.title}</h1>
             ${
               news.title_ti
-                ? `<h2 class="tigrinya-text text-2xl text-gray-600 mb-4">${news.title_ti}</h2>`
+                ? `<h2 class="tigrinya-text text-xl text-stone-600 mb-4">${news.title_ti}</h2>`
                 : ""
             }
-            <div class="flex items-center text-gray-600 mb-6">
-              <i class="fas fa-user mr-2"></i>
-              <span class="mr-4">${news.author_name}</span>
-              <i class="fas fa-calendar mr-2"></i>
-              <span>${new Date(news.published_at).toLocaleDateString()}</span>
+            <div class="flex flex-wrap items-center gap-4 text-stone-500 text-sm border-b border-stone-100 pb-6 mb-6">
+              <span class="inline-flex items-center gap-1"><i class="fas fa-user"></i> ${news.author_name || 'TigriConnect Editorial'}</span>
+              <span class="inline-flex items-center gap-1"><i class="fas fa-calendar"></i> ${new Date(news.published_at).toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'})}</span>
             </div>
           </div>
 
           <div class="prose max-w-none mb-8">
-            <p class="text-gray-700 text-lg leading-relaxed whitespace-pre-wrap">${
-              news.content
-            }</p>
+            <p class="text-stone-700 text-lg leading-relaxed">${news.content}</p>
             ${
               news.content_ti
                 ? `
-              <div class="mt-6 p-6 bg-gray-50 rounded-lg">
-                <h3 class="tigrinya-text text-xl font-bold mb-4">ትግርኛ</h3>
-                <p class="tigrinya-text text-gray-700 text-lg leading-relaxed whitespace-pre-wrap">${news.content_ti}</p>
+              <div class="mt-6 p-6 bg-stone-50 rounded-xl border border-stone-100">
+                <h3 class="tigrinya-text text-xl font-bold text-stone-800 mb-4">ትግርኛ</h3>
+                <p class="tigrinya-text text-stone-700 text-lg leading-relaxed">${news.content_ti}</p>
               </div>
             `
                 : ""
