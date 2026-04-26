@@ -83,8 +83,12 @@ const htmlTemplate = `
     <meta property="og:url" content="https://tigriconnect.pages.dev">
     
     <!-- PWA -->
+    <link rel="icon" type="image/png" href="/static/icon1.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+    <link rel="shortcut icon" href="/static/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Ternafit" />
     <link rel="manifest" href="/static/manifest.json">
-    <link rel="apple-touch-icon" href="/static/images/icon-192.png">
     
     <title>TigriConnect - ትግሪኮነክት</title>
     
