@@ -33,6 +33,10 @@ wrangler d1 migrations apply tigriconnect-production --remote
 
 Use this after pulling new migration files. Don’t rely on `d1 execute` alone to create tables — migrations do that.
 
+**`npm run dev` errors (e.g. `no such table: word_of_day`):** the local D1 in `.wrangler/state` is behind. Run the **local** `migrations apply` command above, then restart Vite. If the dev server is running, it may **lock** the D1 folder on Windows—stop `npm run dev` first if delete/reset fails.
+
+**Fresh DB order:** `0003_system_user_for_fk.sql` inserts a placeholder `users.id = 1` so `0004` story imports satisfy `FOREIGN KEY` (author_id). Without it, `0004` fails and later migrations (including `word_of_day` in `0006`) never run.
+
 ## One-off SQL files (seeds, ad-hoc)
 
 ```bash
