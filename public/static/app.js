@@ -3830,7 +3830,7 @@ class TigriConnect {
         return `<span class="block text-stone-600 text-base font-medium mt-1.5 leading-snug">${safe}</span>`;
       })
       .join("");
-  },
+  }
 
   _parseStoryMarkdown(md) {
     if (!md) return '';
